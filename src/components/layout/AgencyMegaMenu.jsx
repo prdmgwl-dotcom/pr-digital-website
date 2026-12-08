@@ -2,34 +2,40 @@ const menuGroups = [
   {
     title: "DIGITAL MARKETING",
     items: [
-      "SEO Services",
-      "Local SEO & Google Business",
-      "Social Media Marketing",
-      "Google Ads / PPC",
-      "Meta Ads & Lead Generation",
-      "Content Marketing",
-      "AI Marketing & Automation",
+      { name: "SEO Services", link: "/agency#digital-marketing" },
+      {
+        name: "Local SEO & Google Business",
+        link: "/agency#digital-marketing",
+      },
+      { name: "Social Media Marketing", link: "/agency#digital-marketing" },
+      { name: "Google Ads / PPC", link: "/agency#digital-marketing" },
+      { name: "Meta Ads & Lead Generation", link: "/agency#digital-marketing" },
+      { name: "Content Marketing", link: "/agency#digital-marketing" },
+      { name: "AI Marketing & Automation", link: "/agency#digital-marketing" },
     ],
   },
   {
     title: "WEBSITE & TECHNOLOGY",
     items: [
-      "Website Design",
-      "WordPress Development",
-      "Shopify & eCommerce",
-      "Custom Website Development",
-      "Mobile App Development",
-      "Website Maintenance",
+      { name: "Website Design", link: "/agency#website-technology" },
+      { name: "WordPress Development", link: "/agency#website-technology" },
+      { name: "Shopify & eCommerce", link: "/agency#website-technology" },
+      {
+        name: "Custom Website Development",
+        link: "/agency#website-technology",
+      },
+      { name: "Mobile App Development", link: "/agency#website-technology" },
+      { name: "Website Maintenance", link: "/agency#website-technology" },
     ],
   },
   {
     title: "CREATIVE & GROWTH",
     items: [
-      "Branding & Graphic Design",
-      "Reels & Video Editing",
-      "Marketing Packages",
-      "Industries We Serve",
-      "Our Projects",
+      { name: "Branding & Graphic Design", link: "/agency#creative-growth" },
+      { name: "Reels & Video Editing", link: "/agency#creative-growth" },
+      { name: "Marketing Packages", link: "/agency#creative-growth" },
+      { name: "Industries We Serve", link: "/clientele" },
+      { name: "Our Projects", link: "/projects" },
     ],
   },
 ];
@@ -62,11 +68,11 @@ function AgencyMegaMenu() {
             <div className="space-y-1">
               {group.items.map((item) => (
                 <a
-                  key={item}
-                  href="/agency"
+                  key={item.name}
+                  href={item.link}
                   className="group flex items-center justify-between rounded-md px-3 py-3 text-sm text-gray-300 transition hover:bg-yellow-400/10 hover:text-yellow-400"
                 >
-                  {item}
+                  {item.name}
                   <span className="opacity-0 transition group-hover:translate-x-1 group-hover:opacity-100">
                     ↗
                   </span>
@@ -77,6 +83,7 @@ function AgencyMegaMenu() {
         ))}
       </div>
 
+      {/* SMART BUSINESS TECHNOLOGY */}
       <div className="mt-8 border-t border-white/10 pt-7">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -89,7 +96,7 @@ function AgencyMegaMenu() {
           </div>
 
           <a
-            href="/agency"
+            href="/agency#smart-business-technology"
             className="rounded-md border border-yellow-500/40 px-4 py-2 text-xs font-bold text-yellow-400 transition hover:bg-yellow-400 hover:text-black"
           >
             Explore Solutions ↗
@@ -100,7 +107,7 @@ function AgencyMegaMenu() {
           {smartSolutions.map((solution, index) => (
             <a
               key={solution}
-              href="/agency"
+              href="/agency#smart-business-technology"
               className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-3 text-xs text-gray-300 transition hover:border-yellow-500/50 hover:text-yellow-400"
             >
               <span className="mr-2 font-bold text-yellow-400">
@@ -112,6 +119,7 @@ function AgencyMegaMenu() {
         </div>
       </div>
 
+      {/* BOTTOM CTA */}
       <div className="mt-7 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-gradient-to-r from-[#241d06] to-[#111111] p-5">
         <div>
           <h3 className="font-bold text-white">Ready to grow your business?</h3>

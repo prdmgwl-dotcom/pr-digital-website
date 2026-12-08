@@ -12,7 +12,12 @@ import Clients from "./components/layout/Clients";
 import Footer from "./components/layout/Footer";
 
 import AgencyPage from "./pages/Agency";
+import AboutPage from "./pages/About";
 import AcademyPage from "./pages/Academy";
+import ClientelePage from "./pages/Clientele";
+import ProjectsPage from "./pages/Projects";
+import BlogsPage from "./pages/Blogs";
+import ContactPage from "./pages/Contact";
 
 function Home() {
   return (
@@ -37,8 +42,13 @@ function App() {
 
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/about" element={<AboutPage />} />
           <Route path="/agency" element={<AgencyPage />} />
           <Route path="/academy" element={<AcademyPage />} />
+          <Route path="/clientele" element={<ClientelePage />} />
+          <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/blogs" element={<BlogsPage />} />
+          <Route path="/contact" element={<ContactPage />} />
         </Routes>
 
         <Footer />

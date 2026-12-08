@@ -106,14 +106,14 @@ function Agency() {
 
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <a
-              href="/#contact"
+              href="/contact"
               className="rounded-lg bg-[#ffc900] px-8 py-4 font-bold text-black transition hover:bg-white"
             >
               Get Free Consultation ↗
             </a>
 
             <a
-              href="#agency-services"
+              href="#digital-marketing"
               className="rounded-lg border border-white/20 px-8 py-4 font-bold transition hover:border-[#ffc900] hover:text-[#ffc900]"
             >
               Explore Our Services ↓
@@ -123,12 +123,15 @@ function Agency() {
       </section>
 
       {/* DIGITAL MARKETING */}
-      <div id="agency-services">
+      <div id="digital-marketing">
         <AgencyServices />
       </div>
 
       {/* WEBSITE & TECHNOLOGY */}
-      <section className="px-5 py-24 md:px-10">
+      <section
+        id="website-technology"
+        className="scroll-mt-28 px-5 py-24 md:px-10"
+      >
         <div className="mx-auto max-w-7xl">
           <div className="mb-14 text-center">
             <p className="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-[#ffc900]">
@@ -184,7 +187,10 @@ function Agency() {
       </section>
 
       {/* CREATIVE & BRAND SOLUTIONS */}
-      <section className="bg-[#101010] px-5 py-24 md:px-10">
+      <section
+        id="creative-growth"
+        className="scroll-mt-28 bg-[#101010] px-5 py-24 md:px-10"
+      >
         <div className="mx-auto max-w-7xl">
           <div className="mb-14 text-center">
             <p className="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-[#ffc900]">
@@ -229,7 +235,10 @@ function Agency() {
       </section>
 
       {/* SMART BUSINESS TECHNOLOGY */}
-      <section className="px-5 py-24 md:px-10">
+      <section
+        id="smart-business-technology"
+        className="scroll-mt-28 px-5 py-24 md:px-10"
+      >
         <div className="mx-auto max-w-7xl">
           <div className="mb-14 text-center">
             <p className="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-[#ffc900]">
@@ -286,7 +295,7 @@ function Agency() {
           </p>
 
           <a
-            href="/#contact"
+            href="/contact"
             className="mt-9 inline-block rounded-lg bg-[#ffc900] px-9 py-4 font-bold text-black transition hover:bg-white"
           >
             Talk to Our Team ↗
