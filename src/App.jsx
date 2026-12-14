@@ -17,13 +17,14 @@ import AcademyPage from "./pages/Academy";
 import ClientelePage from "./pages/Clientele";
 import ProjectsPage from "./pages/Projects";
 import BlogsPage from "./pages/Blogs";
+import BlogDetails from "./pages/BlogDetails";
 import ContactPage from "./pages/Contact";
 
-import SEO from "./pages/SEO";
+import SeoServicesPage from "./pages/SeoServices";
+
 import ServicePage from "./pages/ServicePage";
 import serviceData from "./pages/serviceData";
 
-// Home Page
 function Home() {
   return (
     <>
@@ -38,7 +39,6 @@ function Home() {
   );
 }
 
-// Dynamic Service Page
 function ServiceRoute() {
   const { slug } = useParams();
   const data = serviceData[slug];
@@ -65,21 +65,23 @@ function App() {
         <Header />
 
         <Routes>
-          {/* Main Pages */}
           <Route path="/" element={<Home />} />
+
           <Route path="/about" element={<AboutPage />} />
           <Route path="/agency" element={<AgencyPage />} />
           <Route path="/academy" element={<AcademyPage />} />
           <Route path="/clientele" element={<ClientelePage />} />
           <Route path="/projects" element={<ProjectsPage />} />
-          <Route path="/blogs" element={<BlogsPage />} />
           <Route path="/contact" element={<ContactPage />} />
 
-          {/* SEO Page - Existing Custom Page */}
-          <Route path="/seo-services" element={<SEO />} />
-          <Route path="/agency/seo-services" element={<SEO />} />
+          <Route path="/blogs" element={<BlogsPage />} />
+          <Route path="/blog" element={<BlogsPage />} />
+          <Route path="/blog/category/:category" element={<BlogsPage />} />
+          <Route path="/blog/:slug" element={<BlogDetails />} />
 
-          {/* Other Dynamic Service Pages */}
+          <Route path="/seo-services" element={<SeoServicesPage />} />
+          <Route path="/agency/seo-services" element={<SeoServicesPage />} />
+
           <Route path="/agency/:slug" element={<ServiceRoute />} />
         </Routes>
 

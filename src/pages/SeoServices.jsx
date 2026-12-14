@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const phoneNumber = "+9179053336924";
+const phoneNumber = "+917905336924";
 const whatsappLink = `https://wa.me/${phoneNumber.replace("+", "")}`;
 
 const mainServices = [
@@ -706,6 +706,116 @@ export default function SeoServicesPage() {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* SEO PROCESS */}
+      <section className="border-y border-white/10 bg-[#101010] px-5 py-20">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeading
+            eyebrow="How We Work"
+            title="Our SEO Process"
+            description="A clear, practical workflow focused on improving your website's search visibility and attracting relevant visitors."
+          />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              [
+                "01",
+                "SEO Audit",
+                "Review website health, indexing, content, performance and current search visibility.",
+              ],
+              [
+                "02",
+                "Keyword Research",
+                "Identify relevant keywords based on search intent, competition and business goals.",
+              ],
+              [
+                "03",
+                "Strategy & Planning",
+                "Create a prioritized roadmap for technical, on-page, local and content SEO.",
+              ],
+              [
+                "04",
+                "Implementation",
+                "Apply agreed website improvements, content updates and local SEO optimizations.",
+              ],
+              [
+                "05",
+                "Monitoring",
+                "Track organic performance, keyword visibility, technical health and important landing pages.",
+              ],
+              [
+                "06",
+                "Continuous Improvement",
+                "Use performance insights to refine the strategy and identify new opportunities.",
+              ],
+            ].map(([number, title, description]) => (
+              <article
+                key={number}
+                className="rounded-2xl border border-white/10 bg-[#080808] p-7 transition hover:border-yellow-400/50"
+              >
+                <p className="mb-4 text-sm font-black tracking-[0.2em] text-yellow-400">
+                  {number}
+                </p>
+                <h3 className="mb-3 text-xl font-bold text-white">{title}</h3>
+                <p className="text-sm leading-7 text-gray-400">{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SEO FAQ */}
+      <section className="mx-auto max-w-5xl px-5 py-20">
+        <SectionHeading
+          eyebrow="Frequently Asked Questions"
+          title="SEO Services – FAQs"
+          description="Answers to common questions about SEO services, timelines and the way we work."
+        />
+        <div className="space-y-3">
+          {[
+            [
+              "What are SEO services?",
+              "SEO services improve a website's visibility in organic search through technical improvements, useful content, keyword strategy, on-page optimization and relevant authority building.",
+            ],
+            [
+              "How long does SEO take to show results?",
+              "SEO timelines vary by website condition, competition, industry and the work required. Meaningful progress usually takes consistent effort over several months; rankings cannot be guaranteed.",
+            ],
+            [
+              "Do you provide Local SEO in Gwalior?",
+              "Yes. Local SEO support can include Google Business Profile optimization, local keyword research, location-focused website content and guidance on business citations and reviews.",
+            ],
+            [
+              "Can you work with Shopify and WordPress websites?",
+              "Yes. SEO work can be planned for platforms such as Shopify and WordPress, including site structure, metadata, content, product or service pages and technical improvements.",
+            ],
+            [
+              "Do you guarantee first-page Google rankings?",
+              "No ethical SEO provider can guarantee a specific Google ranking. We focus on sound SEO practices, measurable improvements and transparent reporting.",
+            ],
+            [
+              "How can I get an SEO consultation?",
+              "Contact PR Digital Marketing Agency through the consultation or WhatsApp buttons on this page to discuss your website, target locations and business goals.",
+            ],
+          ].map(([question, answer]) => (
+            <details
+              key={question}
+              className="group rounded-xl border border-white/10 bg-[#111111] p-5 open:border-yellow-400/40"
+            >
+              <summary className="cursor-pointer list-none pr-8 font-bold text-white marker:hidden">
+                <span className="flex items-center justify-between gap-4">
+                  {question}
+                  <span className="text-xl text-yellow-400 transition group-open:rotate-45">
+                    +
+                  </span>
+                </span>
+              </summary>
+              <p className="mt-4 border-t border-white/10 pt-4 text-sm leading-7 text-gray-400">
+                {answer}
+              </p>
+            </details>
+          ))}
         </div>
       </section>
 

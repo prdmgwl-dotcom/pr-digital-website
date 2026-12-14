@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useParams } from "react-router-dom";
 
 const phoneNumber = "+917905336924";
 const whatsappLink = "https://wa.me/917905336924";
 
-const blogPosts = [
+export const blogPosts = [
   {
     number: "01",
     category: "SEO",
@@ -228,361 +229,468 @@ const blogPosts = [
   },
 ];
 
-function BlogCard({ post, onReadMore }) {
+const categories = [
+  {
+    slug: "seo-local-seo",
+    name: "SEO & Local SEO",
+    eyebrow: "GET FOUND ON GOOGLE",
+    description:
+      "Explore SEO strategies, Google rankings, keyword research and local search visibility to help customers discover your business.",
+    icon: "⌕",
+  },
+  {
+    slug: "website-development",
+    name: "Website Development",
+    eyebrow: "BUILD YOUR DIGITAL IDENTITY",
+    description:
+      "Discover website design, development, user experience and technology insights for building a powerful online presence.",
+    icon: "⌘",
+  },
+  {
+    slug: "digital-marketing",
+    name: "Digital Marketing",
+    eyebrow: "GROW YOUR BRAND",
+    description:
+      "Learn about digital marketing, Meta Ads, Google Ads, social media and practical strategies to reach more customers.",
+    icon: "↗",
+  },
+  {
+    slug: "ai-automation",
+    name: "AI & Automation",
+    eyebrow: "EXPLORE WHAT'S NEXT",
+    description:
+      "Understand AI tools, marketing automation and emerging technologies that can make business workflows smarter.",
+    icon: "✳",
+  },
+];
+
+function createSlug(title) {
+  return title
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+function getCategorySlug(category) {
+  if (category === "SEO" || category === "LOCAL SEO") {
+    return "seo-local-seo";
+  }
+  if (category === "WEBSITE") {
+    return "website-development";
+  }
+  if (category === "DIGITAL MARKETING" || category === "META ADS") {
+    return "digital-marketing";
+  }
+  if (category === "AI & TECHNOLOGY") {
+    return "ai-automation";
+  }
+  return "digital-marketing";
+}
+
+function BlogCard({ post, featured = false }) {
+  const articleUrl = `/blog/${createSlug(post.title)}`;
+
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111111] transition duration-300 hover:-translate-y-2 hover:border-yellow-500/50 hover:shadow-2xl hover:shadow-yellow-500/5">
-      <div className="relative h-56 overflow-hidden">
+    <article
+      className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111111] transition duration-500 hover:-translate-y-2 hover:border-yellow-400/50 hover:shadow-2xl hover:shadow-yellow-500/10 ${
+        featured ? "md:flex-row" : ""
+      }`}
+    >
+      <Link
+        to={articleUrl}
+        aria-label={`Read ${post.title}`}
+        className={`relative block overflow-hidden ${
+          featured ? "h-64 md:h-auto md:w-1/2" : "h-56"
+        }`}
+      >
         <img
           src={post.image}
           alt={post.title}
           loading="lazy"
           className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
         />
-
-        <span className="absolute right-4 top-4 rounded-xl bg-yellow-400 px-4 py-2 text-center text-sm font-black leading-tight text-black shadow-lg">
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+        <span className="absolute left-4 top-4 rounded-full border border-yellow-400/30 bg-black/70 px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-yellow-400 backdrop-blur-md">
+          {post.category}
+        </span>
+        <span className="absolute bottom-4 left-4 text-xs font-bold text-white">
           {post.date}
         </span>
+      </Link>
 
-        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-      </div>
-
-      <div className="flex flex-1 flex-col p-6">
-        <div className="mb-4 flex items-center justify-between gap-3">
-          <span className="rounded-full border border-yellow-500/30 bg-yellow-400/10 px-4 py-2 text-xs font-bold tracking-wide text-yellow-400">
-            {post.category}
+      <div className="flex flex-1 flex-col p-6 md:p-7">
+        <div className="mb-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-gray-400">
+          <span className="inline-flex items-center gap-2">
+            <span className="text-yellow-400" aria-hidden="true">
+              ✍
+            </span>
+            <span>
+              <span className="text-gray-500">Author:</span> PR Digital
+              Marketing Agency
+            </span>
           </span>
-          <span className="text-xs text-gray-500">{post.readTime}</span>
+          <span className="inline-flex items-center gap-2">
+            <span className="text-yellow-400" aria-hidden="true">
+              ▦
+            </span>
+            <span>
+              <span className="text-gray-500">Date:</span> {post.date}
+            </span>
+          </span>
+          <span className="text-[10px] font-bold uppercase tracking-wider text-yellow-400">
+            {post.readTime}
+          </span>
         </div>
 
-        <h3 className="text-xl font-extrabold leading-snug text-white transition group-hover:text-yellow-400">
-          {post.title}
-        </h3>
+        <Link to={articleUrl}>
+          <h2
+            className={`font-extrabold leading-snug text-white transition group-hover:text-yellow-400 ${
+              featured ? "text-2xl md:text-3xl" : "text-xl"
+            }`}
+          >
+            {post.title}
+          </h2>
+        </Link>
 
         <p className="mt-4 flex-1 text-sm leading-7 text-gray-400">
           {post.description}
         </p>
 
         <div className="mt-7 border-t border-white/10 pt-5">
-          <button
-            type="button"
-            onClick={() => onReadMore(post)}
-            className="flex w-full items-center justify-between text-sm font-bold text-yellow-400"
+          <Link
+            to={articleUrl}
+            className="flex w-full items-center justify-between text-xs font-black tracking-widest text-yellow-400"
           >
-            <span>READ MORE</span>
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-yellow-400 text-xl text-black transition group-hover:rotate-45">
+            <span>READ FULL ARTICLE</span>
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-yellow-400 text-xl text-black transition duration-300 group-hover:rotate-45">
               ↗
             </span>
-          </button>
+          </Link>
         </div>
       </div>
     </article>
   );
 }
 
-function BlogSection({ id, eyebrow, title, description, posts, onReadMore }) {
-  return (
-    <section id={id} className="scroll-mt-28 px-5 py-20 md:py-24">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-12">
-          <p className="mb-3 text-xs font-bold tracking-[0.3em] text-yellow-400">
-            {eyebrow}
-          </p>
+function Blogs() {
+  const { category: categoryParam } = useParams();
+  const [search, setSearch] = useState("");
+  const [visibleCount, setVisibleCount] = useState(6);
 
-          <h2 className="text-3xl font-black md:text-5xl">{title}</h2>
+  const activeCategory = categories.find((item) => item.slug === categoryParam);
 
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-gray-400">
-            {description}
-          </p>
-        </div>
+  const categoryPosts = useMemo(() => {
+    if (!activeCategory) return blogPosts;
+    return blogPosts.filter(
+      (post) => getCategorySlug(post.category) === activeCategory.slug,
+    );
+  }, [activeCategory]);
 
-        {posts.length > 0 ? (
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {posts.map((post) => (
-              <BlogCard key={post.number} post={post} onReadMore={onReadMore} />
-            ))}
-          </div>
-        ) : (
-          <div className="rounded-2xl border border-dashed border-yellow-500/30 bg-[#111111] p-10 text-center">
-            <h3 className="text-xl font-bold">Articles Coming Soon</h3>
-            <p className="mt-3 text-sm text-gray-400">
-              Relevant articles will be added here soon.
-            </p>
-          </div>
-        )}
-      </div>
-    </section>
-  );
-}
+  const filteredPosts = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    if (!query) return categoryPosts;
 
-function BlogDetails({ post, onClose }) {
+    return categoryPosts.filter((post) =>
+      [post.title, post.description, post.category, post.intro]
+        .join(" ")
+        .toLowerCase()
+        .includes(query),
+    );
+  }, [categoryPosts, search]);
+
+  // Feature the first article only on the main Blog page when no search is active.
+  const featuredPost = !activeCategory && !search ? filteredPosts[0] : null;
+  const remainingPosts = featuredPost ? filteredPosts.slice(1) : filteredPosts;
+  const visiblePosts = remainingPosts.slice(0, visibleCount);
+
   useEffect(() => {
-    document.body.style.overflow = "hidden";
+    setVisibleCount(6);
+    setSearch("");
+  }, [categoryParam]);
 
-    const handleEscape = (event) => {
-      if (event.key === "Escape") onClose();
-    };
+  useEffect(() => {
+    const pageTitle = activeCategory
+      ? `${activeCategory.name} Blogs & Insights | PR Digital Marketing`
+      : "Digital Marketing, SEO & Technology Blogs | PR Digital Marketing";
 
-    window.addEventListener("keydown", handleEscape);
+    const pageDescription = activeCategory
+      ? activeCategory.description
+      : "Explore SEO guides, digital marketing strategies, website development tips, Meta Ads and AI technology insights from PR Digital Marketing Agency & Academy.";
 
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", handleEscape);
-    };
-  }, [onClose]);
+    document.title = pageTitle;
+
+    let descriptionTag = document.querySelector('meta[name="description"]');
+    if (!descriptionTag) {
+      descriptionTag = document.createElement("meta");
+      descriptionTag.name = "description";
+      document.head.appendChild(descriptionTag);
+    }
+    descriptionTag.content = pageDescription;
+
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
+    }
+    canonical.href = `${window.location.origin}${
+      activeCategory ? `/blog/category/${activeCategory.slug}` : "/blog"
+    }`;
+  }, [activeCategory]);
 
   return (
-    <div
-      className="fixed inset-0 z-[100] overflow-y-auto bg-black/90 p-3 backdrop-blur-sm md:p-8"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
-    >
-      <article className="relative mx-auto my-5 max-w-4xl overflow-hidden rounded-3xl border border-white/10 bg-[#101010] shadow-2xl md:my-10">
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close article"
-          className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-black/70 text-2xl text-white transition hover:bg-yellow-400 hover:text-black"
-        >
-          ×
-        </button>
+    <main className="min-h-screen overflow-hidden bg-[#080808] text-white">
+      {/* HERO */}
+      <section className="relative border-b border-white/10 px-5 pb-20 pt-24 md:pb-28 md:pt-32">
+        <div className="absolute -right-32 top-0 h-96 w-96 rounded-full bg-yellow-500/10 blur-[120px]" />
+        <div className="absolute -left-32 bottom-0 h-72 w-72 rounded-full bg-yellow-500/5 blur-[100px]" />
 
-        <div className="relative h-64 md:h-[420px]">
-          <img
-            src={post.image}
-            alt={post.title}
-            className="h-full w-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
+        <div className="relative mx-auto max-w-7xl">
+          <div className="mb-8 flex items-center gap-3 text-[10px] font-black tracking-[0.3em] text-yellow-400">
+            <span>PR DIGITAL</span>
+            <span className="h-px w-10 bg-yellow-400/50" />
+            <span>KNOWLEDGE HUB</span>
+          </div>
 
-          <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10">
-            <span className="rounded-full bg-yellow-400 px-4 py-2 text-xs font-black text-black">
-              {post.category}
-            </span>
-            <h1 className="mt-5 text-3xl font-black leading-tight text-white md:text-5xl">
-              {post.title}
-            </h1>
-            <p className="mt-4 text-sm text-gray-300">
-              {post.date} · {post.readTime}
-            </p>
+          <div className="grid items-end gap-10 lg:grid-cols-[1.3fr_0.7fr]">
+            <div>
+              <h1 className="max-w-5xl text-4xl font-black leading-[1.08] md:text-6xl lg:text-7xl">
+                {activeCategory ? (
+                  <>
+                    {activeCategory.name}
+                    <span className="mt-2 block text-yellow-400">
+                      INSIGHTS.
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    IDEAS THAT
+                    <span className="mt-2 block text-yellow-400">
+                      INSPIRE GROWTH.
+                    </span>
+                  </>
+                )}
+              </h1>
+
+              <p className="mt-7 max-w-2xl text-sm leading-8 text-gray-400 md:text-base">
+                {activeCategory
+                  ? activeCategory.description
+                  : "Explore expert insights, practical digital marketing strategies, SEO guides and technology trends to take your business forward."}
+              </p>
+
+              <a
+                href="#all-blogs"
+                className="mt-9 inline-block rounded-full bg-yellow-400 px-7 py-4 text-xs font-black tracking-wider text-black transition hover:bg-white"
+              >
+                EXPLORE ARTICLES ↘
+              </a>
+            </div>
+
+            <div className="relative overflow-hidden rounded-3xl border border-yellow-500/20 bg-gradient-to-br from-[#211b08] to-[#111111] p-7 md:p-9">
+              <span className="text-[10px] font-black tracking-[0.3em] text-yellow-400">
+                KNOWLEDGE THAT MOVES BUSINESS
+              </span>
+              <div className="mt-8 flex items-end gap-3">
+                <span className="text-6xl font-black text-white">
+                  {blogPosts.length.toString().padStart(2, "0")}
+                </span>
+                <span className="pb-2 text-xs font-bold uppercase tracking-widest text-gray-400">
+                  Published Articles
+                </span>
+              </div>
+              <div className="mt-7 h-px bg-white/10" />
+              <p className="mt-6 text-sm leading-7 text-gray-400">
+                Ideas, strategies and practical knowledge for businesses
+                building their digital future.
+              </p>
+              <div className="absolute -bottom-16 -right-10 h-40 w-40 rounded-full border border-yellow-400/10" />
+            </div>
           </div>
         </div>
+      </section>
 
-        <div className="px-6 py-9 md:px-12 md:py-12">
-          <p className="border-l-4 border-yellow-400 pl-5 text-lg leading-8 text-gray-200">
-            {post.intro}
-          </p>
-
-          <div className="mt-10 space-y-9">
-            {post.sections.map((section, index) => (
-              <section key={section.heading}>
-                <h2 className="text-xl font-extrabold text-yellow-400 md:text-2xl">
-                  {section.heading}
-                </h2>
-                <p className="mt-4 leading-8 text-gray-400">{section.text}</p>
-              </section>
-            ))}
+      {/* CATEGORY NAVIGATION */}
+      <section className="border-b border-white/10 bg-[#0d0d0d] px-5 py-7">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-5 flex items-center justify-between gap-4">
+            <p className="text-[10px] font-black tracking-[0.25em] text-gray-500">
+              EXPLORE BY CATEGORY
+            </p>
+            <Link
+              to="/blog"
+              className="text-xs font-bold text-yellow-400 transition hover:text-white"
+            >
+              VIEW ALL ARTICLES ↗
+            </Link>
           </div>
 
-          <div className="mt-10 rounded-2xl border border-yellow-500/20 bg-yellow-400/5 p-6">
-            <h2 className="text-xl font-bold text-white">Final Thoughts</h2>
-            <p className="mt-3 leading-8 text-gray-300">{post.conclusion}</p>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {categories.map((item) => {
+              const isActive = activeCategory?.slug === item.slug;
+              return (
+                <Link
+                  key={item.slug}
+                  to={`/blog/category/${item.slug}`}
+                  className={`group flex items-center justify-between rounded-xl border p-5 transition duration-300 ${
+                    isActive
+                      ? "border-yellow-400 bg-yellow-400 text-black"
+                      : "border-white/10 bg-[#141414] text-white hover:border-yellow-400/50 hover:bg-[#1a1a1a]"
+                  }`}
+                >
+                  <div>
+                    <p
+                      className={`text-[9px] font-bold tracking-[0.2em] ${
+                        isActive ? "text-black/60" : "text-gray-500"
+                      }`}
+                    >
+                      {item.eyebrow}
+                    </p>
+                    <h2 className="mt-2 text-sm font-extrabold">{item.name}</h2>
+                  </div>
+                  <span className="text-2xl transition group-hover:translate-x-1">
+                    {item.icon}
+                  </span>
+                </Link>
+              );
+            })}
           </div>
+        </div>
+      </section>
 
-          <div className="mt-10 rounded-2xl bg-gradient-to-br from-[#28200a] to-[#151515] p-7 text-center md:p-10">
-            <p className="text-xs font-bold tracking-[0.25em] text-yellow-400">
-              NEED DIGITAL GROWTH SUPPORT?
-            </p>
-            <h2 className="mt-4 text-2xl font-black text-white md:text-3xl">
-              Let's Grow Your Business Together
-            </h2>
-            <p className="mt-4 text-sm leading-7 text-gray-400">
-              Connect with PR Digital Marketing Agency & Academy for website
-              development, SEO and digital marketing solutions.
-            </p>
+      {/* ARTICLE LIST */}
+      <section id="all-blogs" className="scroll-mt-24 px-5 py-20 md:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 flex flex-col justify-between gap-7 lg:flex-row lg:items-end">
+            <div>
+              <p className="mb-3 text-[10px] font-black tracking-[0.3em] text-yellow-400">
+                {activeCategory
+                  ? activeCategory.eyebrow
+                  : "LATEST INSIGHTS & IDEAS"}
+              </p>
+              <h2 className="text-3xl font-black md:text-5xl">
+                {activeCategory ? activeCategory.name : "EXPLORE OUR BLOGS"}
+                <span className="text-yellow-400">.</span>
+              </h2>
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-gray-400">
+                {activeCategory
+                  ? activeCategory.description
+                  : "Knowledge, ideas and strategies to help your business grow in the digital world."}
+              </p>
+            </div>
 
-            <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-              <a
-                href={whatsappLink}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full bg-yellow-400 px-7 py-3 font-bold text-black transition hover:bg-white"
+            <div className="w-full lg:max-w-sm">
+              <label
+                htmlFor="blog-search"
+                className="mb-2 block text-[10px] font-bold tracking-[0.2em] text-gray-500"
               >
-                WhatsApp Us
-              </a>
-              <a
-                href={`tel:${phoneNumber}`}
-                className="rounded-full border border-yellow-400 px-7 py-3 font-bold text-yellow-400 transition hover:bg-yellow-400 hover:text-black"
-              >
-                Call Our Team
-              </a>
+                SEARCH ARTICLES
+              </label>
+              <div className="flex items-center rounded-full border border-white/10 bg-[#141414] px-5 transition focus-within:border-yellow-400/60">
+                <span className="text-lg text-yellow-400">⌕</span>
+                <input
+                  id="blog-search"
+                  type="search"
+                  value={search}
+                  onChange={(event) => setSearch(event.target.value)}
+                  placeholder="Search topics, SEO, marketing..."
+                  className="w-full bg-transparent px-3 py-4 text-sm text-white outline-none placeholder:text-gray-600"
+                />
+                {search && (
+                  <button
+                    type="button"
+                    onClick={() => setSearch("")}
+                    className="text-xs text-yellow-400"
+                  >
+                    CLEAR
+                  </button>
+                )}
+              </div>
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            className="mt-8 w-full rounded-full border border-white/20 px-6 py-4 text-sm font-bold text-white transition hover:border-yellow-400 hover:text-yellow-400"
-          >
-            ← BACK TO ALL ARTICLES
-          </button>
-        </div>
-      </article>
-    </div>
-  );
-}
+          {featuredPost && (
+            <div className="mb-14">
+              <div className="mb-5 flex items-center gap-3">
+                <span className="h-px w-8 bg-yellow-400" />
+                <p className="text-[10px] font-black tracking-[0.25em] text-yellow-400">
+                  FEATURED ARTICLE
+                </p>
+              </div>
+              <BlogCard post={featuredPost} featured />
+            </div>
+          )}
 
-function Blogs() {
-  const [selectedPost, setSelectedPost] = useState(null);
+          {visiblePosts.length > 0 ? (
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {visiblePosts.map((post) => (
+                <BlogCard key={post.number} post={post} />
+              ))}
+            </div>
+          ) : !featuredPost ? (
+            <div className="rounded-2xl border border-dashed border-yellow-500/30 bg-[#111111] px-6 py-16 text-center">
+              <span className="text-4xl text-yellow-400">⌕</span>
+              <h3 className="mt-5 text-xl font-bold text-white">
+                No Articles Found
+              </h3>
+              <p className="mt-3 text-sm text-gray-400">
+                Try another search term or explore a different category.
+              </p>
+              <button
+                type="button"
+                onClick={() => setSearch("")}
+                className="mt-6 rounded-full bg-yellow-400 px-6 py-3 text-xs font-black text-black"
+              >
+                CLEAR SEARCH
+              </button>
+            </div>
+          ) : null}
 
-  useEffect(() => {
-    document.title =
-      "Digital Marketing, SEO & Technology Blogs | PR Digital Marketing";
+          {remainingPosts.length > visibleCount && (
+            <div className="mt-12 text-center">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((count) => count + 6)}
+                className="rounded-full border border-yellow-400/50 px-8 py-4 text-xs font-black tracking-widest text-yellow-400 transition hover:bg-yellow-400 hover:text-black"
+              >
+                LOAD MORE ARTICLES +
+              </button>
+            </div>
+          )}
 
-    let description = document.querySelector('meta[name="description"]');
-
-    if (!description) {
-      description = document.createElement("meta");
-      description.name = "description";
-      document.head.appendChild(description);
-    }
-
-    description.content =
-      "Explore SEO guides, digital marketing strategies, website development tips, Meta Ads and AI technology insights from PR Digital Marketing Agency & Academy.";
-  }, []);
-
-  const seoPosts = blogPosts.filter(
-    (post) => post.category === "SEO" || post.category === "LOCAL SEO",
-  );
-
-  const websitePosts = blogPosts.filter((post) => post.category === "WEBSITE");
-
-  const marketingPosts = blogPosts.filter(
-    (post) =>
-      post.category === "DIGITAL MARKETING" || post.category === "META ADS",
-  );
-
-  const aiPosts = blogPosts.filter(
-    (post) => post.category === "AI & TECHNOLOGY",
-  );
-
-  return (
-    <main className="overflow-hidden bg-[#080808] text-white">
-      {/* HERO */}
-      <section className="relative border-b border-white/10 px-5 py-24 md:py-32">
-        <div className="absolute -right-32 top-0 h-96 w-96 rounded-full bg-yellow-500/10 blur-[120px]" />
-
-        <div className="relative mx-auto max-w-7xl">
-          <p className="mb-5 text-xs font-black tracking-[0.35em] text-yellow-400">
-            PR DIGITAL / KNOWLEDGE HUB
+          <p className="mt-10 text-center text-xs text-gray-600">
+            Showing {visiblePosts.length + (featuredPost ? 1 : 0)} of{" "}
+            {filteredPosts.length} articles
           </p>
-
-          <h1 className="max-w-5xl text-4xl font-black leading-tight md:text-7xl">
-            IDEAS THAT
-            <span className="block text-yellow-400">INSPIRE GROWTH.</span>
-          </h1>
-
-          <p className="mt-7 max-w-2xl text-base leading-8 text-gray-400 md:text-lg">
-            Explore expert insights, digital marketing strategies, SEO guides
-            and technology trends to take your business forward.
-          </p>
-
-          <a
-            href="#all-blogs"
-            className="mt-10 inline-block rounded-md bg-yellow-400 px-7 py-4 text-sm font-black text-black transition hover:bg-white"
-          >
-            EXPLORE ARTICLES ↘
-          </a>
         </div>
       </section>
-
-      {/* ALL BLOGS */}
-      <BlogSection
-        id="all-blogs"
-        eyebrow="LATEST INSIGHTS"
-        title="EXPLORE OUR BLOGS"
-        description="Knowledge and ideas to help your business grow in the digital world."
-        posts={blogPosts}
-        onReadMore={setSelectedPost}
-      />
-
-      {/* SEO & LOCAL SEO */}
-      <div className="bg-[#101010]">
-        <BlogSection
-          id="seo-local-seo"
-          eyebrow="SEARCH ENGINE OPTIMIZATION"
-          title="SEO & LOCAL SEO"
-          description="Explore search optimization, Google rankings and local business visibility."
-          posts={seoPosts}
-          onReadMore={setSelectedPost}
-        />
-      </div>
-
-      {/* WEBSITE DEVELOPMENT */}
-      <BlogSection
-        id="website-development"
-        eyebrow="WEB DESIGN & DEVELOPMENT"
-        title="WEBSITE DEVELOPMENT"
-        description="Insights about professional websites, responsive design and modern web development."
-        posts={websitePosts}
-        onReadMore={setSelectedPost}
-      />
-
-      {/* DIGITAL MARKETING */}
-      <div className="bg-[#101010]">
-        <BlogSection
-          id="digital-marketing"
-          eyebrow="ONLINE GROWTH STRATEGIES"
-          title="DIGITAL MARKETING"
-          description="Explore digital marketing strategies, paid advertising and business promotion."
-          posts={marketingPosts}
-          onReadMore={setSelectedPost}
-        />
-      </div>
-
-      {/* AI & AUTOMATION */}
-      <BlogSection
-        id="ai-automation"
-        eyebrow="FUTURE OF TECHNOLOGY"
-        title="AI & AUTOMATION"
-        description="Discover how artificial intelligence and automation are transforming business workflows."
-        posts={aiPosts}
-        onReadMore={setSelectedPost}
-      />
 
       {/* CTA */}
       <section className="px-5 pb-24">
-        <div className="mx-auto max-w-7xl rounded-3xl border border-yellow-500/20 bg-gradient-to-br from-[#211b08] to-[#101010] px-7 py-16 text-center md:px-16">
-          <p className="mb-4 text-xs font-bold tracking-[0.3em] text-yellow-400">
-            LET'S GROW TOGETHER
-          </p>
-
-          <h2 className="text-3xl font-black md:text-5xl">
-            READY TO GROW YOUR
-            <span className="block text-yellow-400">DIGITAL PRESENCE?</span>
-          </h2>
-
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-gray-400">
-            Connect with our team and discover the right digital growth
-            solutions for your business.
-          </p>
-
-          <a
-            href="/contact"
-            className="mt-9 inline-block rounded-md bg-yellow-400 px-8 py-4 text-sm font-black text-black transition hover:bg-white"
-          >
-            CONTACT OUR TEAM ↗
-          </a>
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-yellow-500/20 bg-gradient-to-br from-[#211b08] to-[#101010] px-7 py-16 text-center md:px-16">
+          <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-yellow-400/10" />
+          <div className="absolute -bottom-32 -left-16 h-64 w-64 rounded-full border border-yellow-400/10" />
+          <div className="relative">
+            <p className="mb-4 text-[10px] font-black tracking-[0.3em] text-yellow-400">
+              LET'S GROW TOGETHER
+            </p>
+            <h2 className="text-3xl font-black md:text-5xl">
+              READY TO GROW YOUR
+              <span className="block text-yellow-400">DIGITAL PRESENCE?</span>
+            </h2>
+            <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-gray-400">
+              Connect with our team and discover the right digital growth
+              solutions for your business.
+            </p>
+            <Link
+              to="/contact"
+              className="mt-9 inline-block rounded-full bg-yellow-400 px-8 py-4 text-xs font-black tracking-wider text-black transition hover:bg-white"
+            >
+              CONTACT OUR TEAM ↗
+            </Link>
+          </div>
         </div>
       </section>
-
-      {/* ARTICLE DETAILS */}
-      {selectedPost && (
-        <BlogDetails
-          post={selectedPost}
-          onClose={() => setSelectedPost(null)}
-        />
-      )}
     </main>
   );
 }

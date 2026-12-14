@@ -41,7 +41,7 @@ const navigation = [
   },
   {
     name: "Blogs",
-    link: "/blogs",
+    link: "/blog",
     submenu: [
       "All Blogs",
       "SEO & Local SEO",
@@ -83,11 +83,11 @@ function getSubmenuLink(menu, sub) {
     },
 
     Blogs: {
-      "All Blogs": "/blogs#all-blogs",
-      "SEO & Local SEO": "/blogs#seo-local-seo",
-      "Website Development": "/blogs#website-development",
-      "Digital Marketing": "/blogs#digital-marketing",
-      "AI & Automation": "/blogs#ai-automation",
+      "All Blogs": "/blog",
+      "SEO & Local SEO": "/blog/category/seo-local-seo",
+      "Website Development": "/blog/category/website-development",
+      "Digital Marketing": "/blog/category/digital-marketing",
+      "AI & Automation": "/blog/category/ai-automation",
     },
   };
 

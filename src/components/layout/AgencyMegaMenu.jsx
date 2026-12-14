@@ -5,34 +5,43 @@ const menuGroups = [
     title: "DIGITAL MARKETING",
     items: [
       { name: "SEO Services", link: "/seo-services" },
-      { name: "Local SEO & Google Business", link: "/seo-services" },
-      { name: "Social Media Marketing", link: "/agency#digital-marketing" },
-      { name: "Google Ads / PPC", link: "/agency#digital-marketing" },
-      { name: "Meta Ads & Lead Generation", link: "/agency#digital-marketing" },
-      { name: "Content Marketing", link: "/agency#digital-marketing" },
-      { name: "AI Marketing & Automation", link: "/agency#digital-marketing" },
+      { name: "Local SEO & Google Business", link: "/agency/local-seo" },
+      {
+        name: "Social Media Marketing",
+        link: "/agency/social-media-marketing",
+      },
+      { name: "Google Ads / PPC", link: "/agency/google-ads" },
+      { name: "Meta Ads & Lead Generation", link: "/agency/meta-ads" },
+      { name: "Content Marketing", link: "/agency/content-marketing" },
+      { name: "AI Marketing & Automation", link: "/agency/ai-marketing" },
     ],
   },
   {
     title: "WEBSITE & TECHNOLOGY",
     items: [
-      { name: "Website Design", link: "/agency#website-technology" },
-      { name: "WordPress Development", link: "/agency#website-technology" },
-      { name: "Shopify & eCommerce", link: "/agency#website-technology" },
+      { name: "Website Design", link: "/agency/website-design" },
+      { name: "WordPress Development", link: "/agency/wordpress-development" },
+      { name: "Shopify & eCommerce", link: "/agency/shopify-ecommerce" },
       {
         name: "Custom Website Development",
-        link: "/agency#website-technology",
+        link: "/agency/custom-website-development",
       },
-      { name: "Mobile App Development", link: "/agency#website-technology" },
-      { name: "Website Maintenance", link: "/agency#website-technology" },
+      {
+        name: "Mobile App Development",
+        link: "/agency/mobile-app-development",
+      },
+      { name: "Website Maintenance", link: "/agency/website-maintenance" },
     ],
   },
   {
     title: "CREATIVE & GROWTH",
     items: [
-      { name: "Branding & Graphic Design", link: "/agency#creative-growth" },
-      { name: "Reels & Video Editing", link: "/agency#creative-growth" },
-      { name: "Marketing Packages", link: "/agency#creative-growth" },
+      {
+        name: "Branding & Graphic Design",
+        link: "/agency/branding-graphic-design",
+      },
+      { name: "Reels & Video Editing", link: "/agency/reels-video-editing" },
+      { name: "Marketing Packages", link: "/agency/marketing-packages" },
       { name: "Industries We Serve", link: "/clientele#industries-we-serve" },
       { name: "Our Projects", link: "/projects#all-projects" },
     ],
@@ -40,18 +49,18 @@ const menuGroups = [
 ];
 
 const smartSolutions = [
-  "School Management",
-  "Gym Management",
-  "Hospital Management",
-  "Clinic Management",
-  "College Management",
-  "ERP & CRM",
-  "Customer Portals",
-  "Employee Management",
-  "Inventory Management",
-  "Booking Systems",
-  "Real Estate Portals",
-  "Custom Software",
+  { name: "School Management", slug: "school-management" },
+  { name: "Gym Management", slug: "gym-management" },
+  { name: "Hospital Management", slug: "hospital-management" },
+  { name: "Clinic Management", slug: "clinic-management" },
+  { name: "College Management", slug: "college-management" },
+  { name: "ERP & CRM", slug: "erp-crm" },
+  { name: "Customer Portals", slug: "customer-portals" },
+  { name: "Employee Management", slug: "employee-management" },
+  { name: "Inventory Management", slug: "inventory-management" },
+  { name: "Booking Systems", slug: "booking-systems" },
+  { name: "Real Estate Portals", slug: "real-estate-portals" },
+  { name: "Custom Software", slug: "custom-software" },
 ];
 
 function AgencyMegaMenu({ onNavigate = () => {} }) {
@@ -96,7 +105,7 @@ function AgencyMegaMenu({ onNavigate = () => {} }) {
           </div>
 
           <Link
-            to="/agency#smart-business-technology"
+            to="/agency/school-management"
             onClick={onNavigate}
             className="rounded-md border border-yellow-500/40 px-4 py-2 text-xs font-bold text-yellow-400 transition hover:bg-yellow-400 hover:text-black"
           >
@@ -107,15 +116,16 @@ function AgencyMegaMenu({ onNavigate = () => {} }) {
         <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
           {smartSolutions.map((solution, index) => (
             <Link
-              key={solution}
-              to="/agency#smart-business-technology"
+              key={solution.slug}
+              to={`/agency/${solution.slug}`}
               onClick={onNavigate}
-              className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-3 text-xs text-gray-300 transition hover:border-yellow-500/50 hover:text-yellow-400"
+              className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-3 text-xs text-gray-300 transition hover:border-yellow-500/50 hover:bg-yellow-400/10 hover:text-yellow-400"
             >
               <span className="mr-2 font-bold text-yellow-400">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              {solution}
+              {solution.name}
+              <span className="float-right text-yellow-400">↗</span>
             </Link>
           ))}
         </div>
