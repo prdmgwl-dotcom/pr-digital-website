@@ -79,7 +79,21 @@ function AgencyMegaMenu({ onNavigate = () => {} }) {
                   key={item.name}
                   to={item.link}
                   onClick={onNavigate}
-                  className="group flex items-center justify-between rounded-md px-3 py-3 text-sm text-gray-300 transition hover:bg-yellow-400/10 hover:text-yellow-400"
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.color = "#FACC15";
+                    e.currentTarget.style.backgroundColor =
+                      "rgba(250, 204, 21, 0.10)";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.color = "#D1D5DB";
+                    e.currentTarget.style.backgroundColor = "transparent";
+                  }}
+                  style={{
+                    color: "#D1D5DB",
+                    textDecoration: "none",
+                    backgroundColor: "transparent",
+                  }}
+                  className="group flex items-center justify-between rounded-md px-3 py-3 text-sm transition-all duration-200"
                 >
                   {item.name}
                   <span className="opacity-0 transition group-hover:translate-x-1 group-hover:opacity-100">
@@ -107,7 +121,7 @@ function AgencyMegaMenu({ onNavigate = () => {} }) {
           <Link
             to="/agency/school-management"
             onClick={onNavigate}
-            className="rounded-md border border-yellow-500/40 px-4 py-2 text-xs font-bold text-yellow-400 transition hover:bg-yellow-400 hover:text-black"
+            className="rounded-md border border-yellow-500/40 px-4 py-2 text-xs font-bold !text-yellow-400 no-underline transition hover:bg-yellow-400 hover:!text-black"
           >
             Explore Solutions ↗
           </Link>
@@ -119,7 +133,7 @@ function AgencyMegaMenu({ onNavigate = () => {} }) {
               key={solution.slug}
               to={`/agency/${solution.slug}`}
               onClick={onNavigate}
-              className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-3 text-xs text-gray-300 transition hover:border-yellow-500/50 hover:bg-yellow-400/10 hover:text-yellow-400"
+              className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-3 text-xs !text-gray-300 visited:!text-gray-300 no-underline transition hover:border-yellow-500/50 hover:bg-yellow-400/10 hover:!text-yellow-400"
             >
               <span className="mr-2 font-bold text-yellow-400">
                 {String(index + 1).padStart(2, "0")}
@@ -143,7 +157,7 @@ function AgencyMegaMenu({ onNavigate = () => {} }) {
         <Link
           to="/contact"
           onClick={onNavigate}
-          className="rounded-md bg-yellow-400 px-5 py-3 text-xs font-black text-black transition hover:bg-white"
+          className="rounded-md bg-yellow-400 px-5 py-3 text-xs font-black text-black no-underline transition hover:bg-white"
         >
           Talk to Our Team ↗
         </Link>
