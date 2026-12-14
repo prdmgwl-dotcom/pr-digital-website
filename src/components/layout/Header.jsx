@@ -53,7 +53,6 @@ const navigation = [
   { name: "Contact", link: "/contact" },
 ];
 
-// DROPDOWN LINKS
 function getSubmenuLink(menu, sub) {
   const links = {
     Agency: {
@@ -62,26 +61,22 @@ function getSubmenuLink(menu, sub) {
       "Creative & Growth": "/agency#creative-growth",
       "Software Solutions": "/agency#smart-business-technology",
     },
-
     Academy: {
       "Digital Growth Mastery": "/academy#courses",
       "Explore Academy": "/academy#academy-overview",
     },
-
     Clientele: {
       "Our Clientele": "/clientele#our-clientele",
       "Industries We Serve": "/clientele#industries-we-serve",
       "Client Testimonials": "/clientele#client-testimonials",
       "Success Stories": "/clientele#success-stories",
     },
-
     Projects: {
       "All Projects": "/projects#all-projects",
       "Website Portfolio": "/projects#website-portfolio",
       "eCommerce Projects": "/projects#ecommerce-projects",
       "Marketing Case Studies": "/projects#marketing-case-studies",
     },
-
     Blogs: {
       "All Blogs": "/blog",
       "SEO & Local SEO": "/blog/category/seo-local-seo",
@@ -91,21 +86,15 @@ function getSubmenuLink(menu, sub) {
     },
   };
 
-  return (
-    links[menu]?.[sub] ||
-    navigation.find((item) => item.name === menu)?.link ||
-    "/"
-  );
+  return links[menu]?.[sub] || "/";
 }
 
 function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState("");
   const [activeDropdown, setActiveDropdown] = useState("");
-
   const headerRef = useRef(null);
 
-  // CLOSE DROPDOWN ON OUTSIDE CLICK AND ESCAPE
   useEffect(() => {
     const handleOutsideClick = (event) => {
       if (headerRef.current && !headerRef.current.contains(event.target)) {
@@ -134,21 +123,24 @@ function Header() {
     };
   }, []);
 
-  const toggleDropdown = (name) => {
-    setActiveDropdown((previous) => (previous === name ? "" : name));
-  };
-
-  // CLOSE ALL MENUS
   const closeMenus = () => {
     setActiveDropdown("");
     setMobileOpen(false);
     setMobileExpanded("");
   };
 
+  const toggleDropdown = (name) => {
+    setActiveDropdown((previous) => (previous === name ? "" : name));
+  };
+
+  const toggleMobileSubmenu = (name) => {
+    setMobileExpanded((previous) => (previous === name ? "" : name));
+  };
+
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-[100] border-b border-yellow-500/30 bg-[#080808] text-white"
+      className="sticky top-0 z-[100] w-full border-b border-yellow-500/30 bg-[#080808] text-white"
     >
       <style>{`
         .premium-nav-dropdown {
@@ -157,19 +149,13 @@ function Header() {
         }
 
         @keyframes nav-dropdown-enter {
-          from {
-            opacity: 0;
-            transform: translateY(12px) scale(.98);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-          }
+          from { opacity: 0; transform: translateY(12px) scale(.98); }
+          to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         .nav-arrow {
           display: inline-block;
-          transition: transform 250ms ease, color 250ms ease;
+          transition: transform 250ms ease;
         }
 
         .nav-arrow-open {
@@ -181,13 +167,19 @@ function Header() {
         }
 
         @keyframes mobile-submenu-enter {
-          from {
-            opacity: 0;
-            transform: translateY(-8px);
+          from { opacity: 0; transform: translateY(-8px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 1023px) {
+          .mobile-agency-menu {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
           }
-          to {
-            opacity: 1;
-            transform: translateY(0);
+
+          .mobile-agency-menu > div {
+            max-width: 100%;
           }
         }
 
@@ -201,13 +193,13 @@ function Header() {
         }
       `}</style>
 
-      {/* MAIN HEADER */}
-      <div className="relative mx-auto flex max-w-[1450px] items-center justify-between px-5 py-3 md:px-8">
+      {/* HEADER BAR */}
+      <div className="relative mx-auto flex max-w-[1450px] items-center justify-between gap-3 px-4 py-3 sm:px-5 md:px-8">
         {/* LOGO */}
         <a
           href="/"
           onClick={closeMenus}
-          className="flex h-[76px] w-[190px] shrink-0 items-center md:h-[86px] md:w-[240px]"
+          className="flex h-[58px] w-[145px] shrink-0 items-center sm:h-[70px] sm:w-[175px] lg:h-[86px] lg:w-[220px]"
         >
           <img
             src="/images/pr-digital-logo.webp"
@@ -217,18 +209,17 @@ function Header() {
         </a>
 
         {/* DESKTOP NAVIGATION */}
-        <nav className="hidden items-center gap-5 lg:flex xl:gap-7">
+        <nav className="hidden items-center gap-4 lg:flex xl:gap-7">
           {navigation.map((item) => {
             const isOpen = activeDropdown === item.name;
 
             return (
               <div key={item.name} className="relative">
-                {/* NAV ITEM */}
                 <div className="flex items-center gap-1">
                   <a
                     href={item.link}
                     onClick={closeMenus}
-                    className={`relative py-5 text-[13px] font-bold transition duration-300 ${
+                    className={`relative py-5 text-[13px] font-bold transition ${
                       isOpen
                         ? "text-yellow-400"
                         : "text-white hover:text-yellow-400"
@@ -237,28 +228,24 @@ function Header() {
                     {item.name}
 
                     <span
-                      className={`absolute -bottom-1 left-0 h-[2px] rounded-full bg-yellow-400 transition-all duration-300 ${
+                      className={`absolute -bottom-1 left-0 h-[2px] rounded-full bg-yellow-400 transition-all ${
                         isOpen ? "w-full" : "w-0"
                       }`}
                     />
                   </a>
 
-                  {/* DROPDOWN ARROW BUTTON */}
                   {item.submenu && (
                     <button
                       type="button"
                       onClick={() => toggleDropdown(item.name)}
                       aria-label={`Toggle ${item.name} menu`}
                       aria-expanded={isOpen}
-                      aria-haspopup="true"
-                      className={`flex h-8 w-7 items-center justify-center rounded-md text-yellow-400 transition duration-300 hover:bg-yellow-400/10 hover:text-yellow-300 ${
+                      className={`flex h-8 w-7 items-center justify-center rounded-md text-yellow-400 transition hover:bg-yellow-400/10 ${
                         isOpen ? "bg-yellow-400/10" : ""
                       }`}
                     >
                       <svg
-                        className={`nav-arrow ${
-                          isOpen ? "nav-arrow-open" : ""
-                        }`}
+                        className={`nav-arrow ${isOpen ? "nav-arrow-open" : ""}`}
                         width="13"
                         height="13"
                         viewBox="0 0 24 24"
@@ -267,7 +254,6 @@ function Header() {
                         strokeWidth="2.8"
                         strokeLinecap="round"
                         strokeLinejoin="round"
-                        aria-hidden="true"
                       >
                         <path d="m6 9 6 6 6-6" />
                       </svg>
@@ -275,7 +261,7 @@ function Header() {
                   )}
                 </div>
 
-                {/* AGENCY MEGA MENU */}
+                {/* DESKTOP AGENCY MEGA MENU */}
                 {item.name === "Agency" && isOpen && (
                   <div className="premium-nav-dropdown absolute left-1/2 top-full z-[120] w-[min(1200px,calc(100vw-32px))] -translate-x-1/2 pt-2">
                     <div className="max-h-[80vh] overflow-y-auto rounded-xl border border-yellow-500/30 bg-[#101010] shadow-2xl shadow-black/60">
@@ -284,14 +270,13 @@ function Header() {
                   </div>
                 )}
 
-                {/* OTHER DROPDOWNS */}
+                {/* OTHER DESKTOP DROPDOWNS */}
                 {item.submenu && item.name !== "Agency" && isOpen && (
-                  <div className="premium-nav-dropdown absolute left-0 top-full z-[120] w-72 overflow-hidden rounded-xl border border-yellow-500/30 border-t-2 border-t-yellow-400 bg-[#101010] p-3 shadow-2xl shadow-black/60">
+                  <div className="premium-nav-dropdown absolute left-0 top-full z-[120] w-72 overflow-hidden rounded-xl border border-yellow-500/30 border-t-2 border-t-yellow-400 bg-[#101010] p-3 shadow-2xl">
                     <div className="mb-3 border-b border-white/10 px-3 pb-3 pt-2">
                       <p className="text-[10px] font-bold uppercase tracking-[2px] text-yellow-400">
                         Explore {item.name}
                       </p>
-
                       <p className="mt-1 text-[11px] text-gray-500">
                         Discover more about our {item.name.toLowerCase()}.
                       </p>
@@ -303,15 +288,13 @@ function Header() {
                           key={sub}
                           href={getSubmenuLink(item.name, sub)}
                           onClick={closeMenus}
-                          className="group flex items-center gap-3 rounded-lg px-3 py-3 text-xs font-medium text-gray-300 transition duration-200 hover:translate-x-1 hover:bg-yellow-400/10 hover:text-yellow-400"
+                          className="group flex items-center gap-3 rounded-lg px-3 py-3 text-xs font-medium text-gray-300 transition hover:translate-x-1 hover:bg-yellow-400/10 hover:text-yellow-400"
                         >
-                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-white/5 text-[10px] font-bold text-yellow-400 transition group-hover:bg-yellow-400 group-hover:text-black">
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-white/5 text-[10px] font-bold text-yellow-400">
                             {String(index + 1).padStart(2, "0")}
                           </span>
-
                           <span className="flex-1">{sub}</span>
-
-                          <span className="text-yellow-400 opacity-0 transition group-hover:translate-x-1 group-hover:opacity-100">
+                          <span className="text-yellow-400 opacity-0 transition group-hover:opacity-100">
                             ↗
                           </span>
                         </a>
@@ -323,11 +306,10 @@ function Header() {
             );
           })}
 
-          {/* PROPOSAL BUTTON */}
           <a
             href="/contact"
             onClick={closeMenus}
-            className="shrink-0 rounded-lg bg-gradient-to-r from-yellow-300 to-yellow-500 px-5 py-3.5 text-xs font-black text-black shadow-lg shadow-yellow-500/10 transition duration-300 hover:-translate-y-1 hover:shadow-yellow-400/30"
+            className="shrink-0 rounded-lg bg-gradient-to-r from-yellow-300 to-yellow-500 px-5 py-3.5 text-xs font-black text-black shadow-lg transition hover:-translate-y-1"
           >
             Get a Proposal ↗
           </a>
@@ -340,7 +322,7 @@ function Header() {
             setMobileOpen((previous) => !previous);
             setMobileExpanded("");
           }}
-          className="rounded-lg border border-yellow-500/40 px-4 py-2 text-2xl text-yellow-400 transition hover:bg-yellow-400/10 lg:hidden"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-yellow-500/40 text-2xl text-yellow-400 transition hover:bg-yellow-400/10 lg:hidden"
           aria-label="Toggle navigation"
           aria-expanded={mobileOpen}
         >
@@ -350,17 +332,17 @@ function Header() {
 
       {/* MOBILE NAVIGATION */}
       {mobileOpen && (
-        <nav className="max-h-[75vh] overflow-y-auto border-t border-yellow-500/20 bg-[#101010] p-5 shadow-2xl lg:hidden">
+        <nav className="max-h-[calc(100dvh-82px)] overflow-y-auto overscroll-contain border-t border-yellow-500/20 bg-[#101010] px-4 pb-6 pt-2 shadow-2xl lg:hidden">
           {navigation.map((item) => {
             const isExpanded = mobileExpanded === item.name;
 
             return (
               <div key={item.name} className="border-b border-white/10">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <a
                     href={item.link}
                     onClick={closeMenus}
-                    className="block flex-1 py-4 text-sm font-semibold transition hover:text-yellow-400"
+                    className="block min-h-12 flex-1 py-4 text-sm font-semibold text-white transition hover:text-yellow-400"
                   >
                     {item.name}
                   </a>
@@ -368,21 +350,15 @@ function Header() {
                   {item.submenu && (
                     <button
                       type="button"
-                      onClick={() =>
-                        setMobileExpanded((previous) =>
-                          previous === item.name ? "" : item.name,
-                        )
-                      }
-                      className={`flex h-10 w-10 items-center justify-center rounded-lg text-yellow-400 transition hover:bg-yellow-400/10 ${
+                      onClick={() => toggleMobileSubmenu(item.name)}
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-yellow-400 transition hover:bg-yellow-400/10 ${
                         isExpanded ? "bg-yellow-400/10" : ""
                       }`}
                       aria-label={`Toggle ${item.name} submenu`}
                       aria-expanded={isExpanded}
                     >
                       <svg
-                        className={`nav-arrow ${
-                          isExpanded ? "nav-arrow-open" : ""
-                        }`}
+                        className={`nav-arrow ${isExpanded ? "nav-arrow-open" : ""}`}
                         width="16"
                         height="16"
                         viewBox="0 0 24 24"
@@ -391,7 +367,6 @@ function Header() {
                         strokeWidth="2.5"
                         strokeLinecap="round"
                         strokeLinejoin="round"
-                        aria-hidden="true"
                       >
                         <path d="m6 9 6 6 6-6" />
                       </svg>
@@ -399,25 +374,28 @@ function Header() {
                   )}
                 </div>
 
-                {/* MOBILE SUBMENU */}
-                {item.submenu && isExpanded && (
+                {/* MOBILE AGENCY MEGA MENU */}
+                {item.name === "Agency" && isExpanded && (
+                  <div className="mobile-submenu-enter mobile-agency-menu mb-4 max-h-[65vh] overflow-y-auto overscroll-contain rounded-xl border border-yellow-500/30 bg-[#101010]">
+                    <AgencyMegaMenu onNavigate={closeMenus} />
+                  </div>
+                )}
+
+                {/* OTHER MOBILE SUBMENUS */}
+                {item.submenu && item.name !== "Agency" && isExpanded && (
                   <div className="mobile-submenu-enter space-y-1 pb-4 pl-3">
                     {item.submenu.map((sub, index) => (
                       <a
                         key={sub}
                         href={getSubmenuLink(item.name, sub)}
                         onClick={closeMenus}
-                        className="group flex items-center gap-3 rounded-lg px-3 py-3 text-xs text-gray-400 transition hover:bg-yellow-400/10 hover:text-yellow-400"
+                        className="group flex items-center gap-3 rounded-lg px-3 py-3 text-xs text-gray-300 transition hover:bg-yellow-400/10 hover:text-yellow-400"
                       >
                         <span className="text-[10px] font-bold text-yellow-400">
                           {String(index + 1).padStart(2, "0")}
                         </span>
-
                         <span className="flex-1">{sub}</span>
-
-                        <span className="text-yellow-400 opacity-0 transition group-hover:opacity-100">
-                          ↗
-                        </span>
+                        <span className="text-yellow-400">↗</span>
                       </a>
                     ))}
                   </div>
