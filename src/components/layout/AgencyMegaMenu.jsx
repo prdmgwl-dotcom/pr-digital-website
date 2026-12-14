@@ -1,12 +1,11 @@
+import { Link } from "react-router-dom";
+
 const menuGroups = [
   {
     title: "DIGITAL MARKETING",
     items: [
-      { name: "SEO Services", link: "/agency#digital-marketing" },
-      {
-        name: "Local SEO & Google Business",
-        link: "/agency#digital-marketing",
-      },
+      { name: "SEO Services", link: "/seo-services" },
+      { name: "Local SEO & Google Business", link: "/seo-services" },
       { name: "Social Media Marketing", link: "/agency#digital-marketing" },
       { name: "Google Ads / PPC", link: "/agency#digital-marketing" },
       { name: "Meta Ads & Lead Generation", link: "/agency#digital-marketing" },
@@ -34,8 +33,8 @@ const menuGroups = [
       { name: "Branding & Graphic Design", link: "/agency#creative-growth" },
       { name: "Reels & Video Editing", link: "/agency#creative-growth" },
       { name: "Marketing Packages", link: "/agency#creative-growth" },
-      { name: "Industries We Serve", link: "/clientele" },
-      { name: "Our Projects", link: "/projects" },
+      { name: "Industries We Serve", link: "/clientele#industries-we-serve" },
+      { name: "Our Projects", link: "/projects#all-projects" },
     ],
   },
 ];
@@ -55,7 +54,7 @@ const smartSolutions = [
   "Custom Software",
 ];
 
-function AgencyMegaMenu() {
+function AgencyMegaMenu({ onNavigate = () => {} }) {
   return (
     <div className="w-full rounded-b-2xl border border-yellow-500/30 bg-[#101010] p-6 shadow-2xl md:p-8">
       <div className="grid gap-8 md:grid-cols-3">
@@ -67,16 +66,17 @@ function AgencyMegaMenu() {
 
             <div className="space-y-1">
               {group.items.map((item) => (
-                <a
+                <Link
                   key={item.name}
-                  href={item.link}
+                  to={item.link}
+                  onClick={onNavigate}
                   className="group flex items-center justify-between rounded-md px-3 py-3 text-sm text-gray-300 transition hover:bg-yellow-400/10 hover:text-yellow-400"
                 >
                   {item.name}
                   <span className="opacity-0 transition group-hover:translate-x-1 group-hover:opacity-100">
                     ↗
                   </span>
-                </a>
+                </Link>
               ))}
             </div>
           </div>
@@ -95,26 +95,28 @@ function AgencyMegaMenu() {
             </p>
           </div>
 
-          <a
-            href="/agency#smart-business-technology"
+          <Link
+            to="/agency#smart-business-technology"
+            onClick={onNavigate}
             className="rounded-md border border-yellow-500/40 px-4 py-2 text-xs font-bold text-yellow-400 transition hover:bg-yellow-400 hover:text-black"
           >
             Explore Solutions ↗
-          </a>
+          </Link>
         </div>
 
         <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
           {smartSolutions.map((solution, index) => (
-            <a
+            <Link
               key={solution}
-              href="/agency#smart-business-technology"
+              to="/agency#smart-business-technology"
+              onClick={onNavigate}
               className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-3 text-xs text-gray-300 transition hover:border-yellow-500/50 hover:text-yellow-400"
             >
               <span className="mr-2 font-bold text-yellow-400">
                 {String(index + 1).padStart(2, "0")}
               </span>
               {solution}
-            </a>
+            </Link>
           ))}
         </div>
       </div>
@@ -128,12 +130,13 @@ function AgencyMegaMenu() {
           </p>
         </div>
 
-        <a
-          href="/contact"
+        <Link
+          to="/contact"
+          onClick={onNavigate}
           className="rounded-md bg-yellow-400 px-5 py-3 text-xs font-black text-black transition hover:bg-white"
         >
           Talk to Our Team ↗
-        </a>
+        </Link>
       </div>
     </div>
   );

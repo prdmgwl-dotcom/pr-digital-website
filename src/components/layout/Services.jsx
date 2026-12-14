@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 const services = [
   {
     number: "01",
@@ -82,9 +84,9 @@ function Services() {
         {/* Services Grid */}
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => (
-            <a
+            <Link
               key={service.number}
-              href={service.link}
+              to={service.link}
               className="group relative overflow-hidden rounded-xl border border-white/10 bg-[#111111] p-7 transition duration-300 hover:-translate-y-2 hover:border-yellow-400/60 hover:bg-[#17140c]"
             >
               {/* Card Number */}
@@ -132,7 +134,7 @@ function Services() {
 
               {/* Hover Glow */}
               <div className="pointer-events-none absolute -bottom-16 -right-16 h-32 w-32 rounded-full bg-yellow-400/10 opacity-0 blur-3xl transition group-hover:opacity-100" />
-            </a>
+            </Link>
           ))}
         </div>
 
@@ -142,17 +144,18 @@ function Services() {
             <h3 className="text-xl font-bold">
               Looking for a Complete Digital Growth Solution?
             </h3>
+
             <p className="mt-2 text-sm text-gray-400">
               Let's discuss your business goals and create the right strategy.
             </p>
           </div>
 
-          <a
-            href="/contact"
+          <Link
+            to="/contact"
             className="shrink-0 rounded-md bg-yellow-400 px-7 py-4 text-xs font-black text-black transition hover:bg-yellow-300"
           >
             TALK TO OUR TEAM ↗
-          </a>
+          </Link>
         </div>
       </div>
     </section>

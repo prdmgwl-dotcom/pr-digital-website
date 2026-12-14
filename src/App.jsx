@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useParams } from "react-router-dom";
 
 import TopBar from "./components/layout/TopBar";
 import Header from "./components/layout/Header";
@@ -19,6 +19,11 @@ import ProjectsPage from "./pages/Projects";
 import BlogsPage from "./pages/Blogs";
 import ContactPage from "./pages/Contact";
 
+import SEO from "./pages/SEO";
+import ServicePage from "./pages/ServicePage";
+import serviceData from "./pages/serviceData";
+
+// Home Page
 function Home() {
   return (
     <>
@@ -33,6 +38,25 @@ function Home() {
   );
 }
 
+// Dynamic Service Page
+function ServiceRoute() {
+  const { slug } = useParams();
+  const data = serviceData[slug];
+
+  if (!data) {
+    return (
+      <div className="min-h-[60vh] flex flex-col items-center justify-center bg-[#080808] text-white px-6 text-center">
+        <h1 className="text-4xl font-bold mb-4">Page Not Found</h1>
+        <p className="text-gray-400">
+          The service page you are looking for does not exist.
+        </p>
+      </div>
+    );
+  }
+
+  return <ServicePage {...data} />;
+}
+
 function App() {
   return (
     <BrowserRouter>
@@ -41,6 +65,7 @@ function App() {
         <Header />
 
         <Routes>
+          {/* Main Pages */}
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/agency" element={<AgencyPage />} />
@@ -49,6 +74,13 @@ function App() {
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/blogs" element={<BlogsPage />} />
           <Route path="/contact" element={<ContactPage />} />
+
+          {/* SEO Page - Existing Custom Page */}
+          <Route path="/seo-services" element={<SEO />} />
+          <Route path="/agency/seo-services" element={<SEO />} />
+
+          {/* Other Dynamic Service Pages */}
+          <Route path="/agency/:slug" element={<ServiceRoute />} />
         </Routes>
 
         <Footer />
