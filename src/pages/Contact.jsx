@@ -31,7 +31,7 @@ Message: ${formData.message}`;
 
     const whatsappUrl = `https://wa.me/917905336924?text=${encodeURIComponent(message)}`;
 
-    window.open(whatsappUrl, "_blank");
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   };
 
   return (

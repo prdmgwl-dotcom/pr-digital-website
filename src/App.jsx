@@ -1,5 +1,14 @@
-import { BrowserRouter, Routes, Route, useParams } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  useParams,
+  useLocation,
+} from "react-router-dom";
 
+import { useEffect } from "react";
+
+// Layout Components
 import TopBar from "./components/layout/TopBar";
 import Header from "./components/layout/Header";
 import Hero from "./components/layout/Hero";
@@ -11,6 +20,7 @@ import AcademySection from "./components/layout/Academy";
 import Clients from "./components/layout/Clients";
 import Footer from "./components/layout/Footer";
 
+// Main Pages
 import AgencyPage from "./pages/Agency";
 import AboutPage from "./pages/About";
 import AcademyPage from "./pages/Academy";
@@ -22,10 +32,12 @@ import BlogsPage from "./pages/Blogs";
 import BlogDetails from "./pages/BlogDetails";
 import ContactPage from "./pages/Contact";
 
+// Service Pages
 import SeoServicesPage from "./pages/SeoServices";
 import ServicePage from "./pages/ServicePage";
 import serviceData from "./pages/serviceData";
 
+// HOME PAGE
 function Home() {
   return (
     <>
@@ -40,16 +52,35 @@ function Home() {
   );
 }
 
+// SCROLL TO TOP ON PAGE CHANGE
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "auto",
+    });
+  }, [pathname]);
+
+  return null;
+}
+
+// DYNAMIC AGENCY SERVICE PAGE
 function ServiceRoute() {
   const { slug } = useParams();
+
   const data = serviceData[slug];
 
   if (!data) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center bg-[#080808] px-6 text-center text-white">
-        <h1 className="mb-4 text-4xl font-bold">Page Not Found</h1>
-        <p className="text-gray-400">
-          The service page you are looking for does not exist.
+        <h1 className="mb-4 text-4xl font-bold">Service Not Found</h1>
+
+        <p className="max-w-lg text-gray-400">
+          The service page you are looking for does not exist. Please explore
+          our other services.
         </p>
       </div>
     );
@@ -58,25 +89,34 @@ function ServiceRoute() {
   return <ServicePage {...data} />;
 }
 
+// 404 PAGE
 function NotFound() {
   return (
-    <div className="flex min-h-[60vh] flex-col items-center justify-center bg-[#080808] px-6 text-center text-white">
-      <h1 className="text-5xl font-black text-[#ffc900]">404</h1>
+    <div className="flex min-h-[65vh] flex-col items-center justify-center bg-[#080808] px-6 text-center text-white">
+      <h1 className="text-6xl font-black text-[#ffc900]">404</h1>
+
       <h2 className="mt-4 text-2xl font-bold">Page Not Found</h2>
-      <p className="mt-3 text-gray-400">
-        The page you are looking for does not exist.
+
+      <p className="mt-3 max-w-md text-gray-400">
+        The page you are looking for does not exist. Please check the URL or
+        return to the homepage.
       </p>
     </div>
   );
 }
 
+// MAIN APP
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
+
       <div className="min-h-screen bg-[#080808] text-white">
+        {/* GLOBAL HEADER */}
         <TopBar />
         <Header />
 
+        {/* ALL WEBSITE ROUTES */}
         <Routes>
           {/* HOME */}
           <Route path="/" element={<Home />} />
@@ -107,13 +147,13 @@ function App() {
             element={<ClienteleSubPage type="testimonials" />}
           />
 
-          {/* SUCCESS STORIES LISTING */}
+          {/* SUCCESS STORIES */}
           <Route
             path="/clientele/success-stories"
             element={<ClienteleSubPage type="success" />}
           />
 
-          {/* INDIVIDUAL SUCCESS STORY DETAIL PAGE */}
+          {/* SUCCESS STORY DETAILS */}
           <Route
             path="/clientele/success-stories/:slug"
             element={<SuccessStoryDetail />}
@@ -121,16 +161,29 @@ function App() {
 
           {/* PROJECTS */}
           <Route path="/projects" element={<ProjectsPage />} />
+          <Route
+            path="/projects/website-portfolio"
+            element={<ProjectsPage />}
+          />
+          <Route path="/projects/ecommerce" element={<ProjectsPage />} />
+          <Route
+            path="/projects/marketing-case-studies"
+            element={<ProjectsPage />}
+          />
 
           {/* CONTACT */}
           <Route path="/contact" element={<ContactPage />} />
 
-          {/* BLOGS */}
+          {/* BLOG LISTING */}
           <Route path="/blogs" element={<BlogsPage />} />
+
+          {/* BLOG LISTING ALTERNATE URL */}
           <Route path="/blog" element={<BlogsPage />} />
 
+          {/* BLOG CATEGORY */}
           <Route path="/blog/category/:category" element={<BlogsPage />} />
 
+          {/* SINGLE BLOG DETAIL */}
           <Route path="/blog/:slug" element={<BlogDetails />} />
 
           {/* SEO SERVICES */}
@@ -138,13 +191,14 @@ function App() {
 
           <Route path="/agency/seo-services" element={<SeoServicesPage />} />
 
-          {/* DYNAMIC AGENCY SERVICE PAGES */}
+          {/* ALL OTHER AGENCY SERVICE PAGES */}
           <Route path="/agency/:slug" element={<ServiceRoute />} />
 
-          {/* 404 */}
+          {/* 404 - PAGE NOT FOUND */}
           <Route path="*" element={<NotFound />} />
         </Routes>
 
+        {/* GLOBAL FOOTER */}
         <Footer />
       </div>
     </BrowserRouter>

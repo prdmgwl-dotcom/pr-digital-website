@@ -9,7 +9,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 
-const phoneNumber = "+917905336924";
+const phoneNumber = "917905336924";
 const whatsappLink = `https://wa.me/${phoneNumber}`;
 
 const createSlug = (title) =>

@@ -1,318 +1,210 @@
-import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  CheckCircle2,
-  ChevronRight,
-  TrendingUp,
-  ShieldCheck,
-  Users,
-  MessageCircle,
-  Sparkles,
-  Zap,
-  BarChart3,
-  Layers3,
-  CircleCheck,
-} from "lucide-react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 
-function ServicePage({
-  category = "SMART BUSINESS SOLUTIONS",
-  title = "Digital Solutions",
-  highlight = "Built for What's Next.",
-  description = "Transform the way your business works with intelligent software, connected workflows and powerful digital experiences designed to help you grow.",
-  image = "",
+const icons = ["✦", "◇", "◎", "↗", "◈", "⌘"];
+
+export default function ServicePage({
+  title,
+  category,
+  description,
+  heroLabel,
+  image,
+  imageAlt,
   features = [],
   benefits = [],
   process = [],
   faqs = [],
 }) {
+  const [openFaq, setOpenFaq] = useState(0);
+
   return (
-    <main className="overflow-hidden bg-[#080808] text-white">
-      {/* HERO */}
-      <section className="relative isolate min-h-[680px] border-b border-yellow-500/15 px-5 pb-24 pt-36 sm:px-8 md:px-10 md:pt-44">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_75%_35%,rgba(234,179,8,0.13),transparent_45%),radial-gradient(ellipse_at_15%_80%,rgba(202,138,4,0.08),transparent_40%)]" />
+    <main className="overflow-hidden bg-[#090909] text-white">
+      {/* HERO SECTION */}
+      <section className="relative isolate overflow-hidden border-b border-[#d6ad43]/20 bg-gradient-to-br from-[#242014] via-[#11110f] to-[#080808] px-4 py-14 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
+        <div className="pointer-events-none absolute -right-20 top-0 h-72 w-72 rounded-full bg-[#d6ad43]/10 blur-[100px]" />
+        <div className="pointer-events-none absolute -bottom-40 -left-20 h-80 w-80 rounded-full bg-[#d6ad43]/5 blur-[100px]" />
 
-        <div className="absolute inset-0 -z-10 opacity-[0.10] [background-image:linear-gradient(rgba(255,255,255,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.08)_1px,transparent_1px)] [background-size:60px_60px]" />
-
-        <div className="mx-auto grid w-full max-w-[1400px] items-center gap-14 lg:grid-cols-2">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-          >
-            <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-yellow-500/30 bg-yellow-500/10 px-5 py-2.5 text-[10px] font-bold tracking-[2.5px] text-yellow-400 sm:text-xs">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-yellow-400" />
-              {category}
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-14">
+          {/* LEFT CONTENT */}
+          <div className="min-w-0">
+            <div className="mb-7 flex flex-wrap items-center gap-2 text-[10px] font-extrabold uppercase tracking-[2px] text-[#e9c66c] sm:text-xs sm:tracking-[3px]">
+              <span>{heroLabel || "PR DIGITAL MARKETING AGENCY"}</span>
+              <span className="text-white/30">/</span>
+              <span className="text-white/60">{category}</span>
             </div>
 
-            <h1 className="max-w-3xl text-4xl font-black leading-[1.1] tracking-tight sm:text-5xl md:text-6xl xl:text-7xl">
+            <h1 className="max-w-3xl text-4xl font-black leading-[1.08] sm:text-5xl md:text-6xl lg:text-6xl xl:text-7xl">
               {title}
-              <span className="mt-3 block bg-gradient-to-r from-yellow-300 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
-                {highlight}
-              </span>
+              <span className="text-[#e9c66c]">.</span>
             </h1>
 
-            <p className="mt-7 max-w-xl text-sm leading-8 text-gray-400 md:text-base">
+            <p className="mt-6 max-w-2xl text-sm leading-7 text-gray-300 sm:text-base sm:leading-8 lg:text-lg">
               {description}
             </p>
 
-            <div className="mt-9 flex flex-wrap gap-4">
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link
-                to="/contact"
-                className="group inline-flex items-center gap-3 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 px-7 py-4 text-xs font-black text-black shadow-[0_10px_35px_rgba(234,179,8,.20)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_15px_40px_rgba(234,179,8,.35)]"
+                to={`/contact?service=${encodeURIComponent(title)}`}
+                className="inline-flex min-h-12 items-center justify-center rounded-lg bg-gradient-to-r from-[#f5d77d] to-[#c59b3d] px-7 py-3 text-sm font-extrabold text-black shadow-lg shadow-[#d6ad43]/10 transition hover:-translate-y-1 hover:shadow-[#d6ad43]/25"
               >
-                GET FREE CONSULTATION
-                <ArrowRight
-                  size={17}
-                  className="transition group-hover:translate-x-1"
-                />
+                Get a Free Consultation ↗
               </Link>
 
-              <a
-                href="#our-services"
-                className="inline-flex items-center gap-2 rounded-xl border border-yellow-500/25 bg-white/[0.03] px-7 py-4 text-xs font-bold text-gray-200 transition hover:border-yellow-400/60 hover:bg-yellow-400/10 hover:text-yellow-400"
+              <Link
+                to="/projects"
+                className="inline-flex min-h-12 items-center justify-center rounded-lg border border-[#d6ad43]/40 px-7 py-3 text-sm font-bold text-[#e9c66c] transition hover:bg-[#d6ad43]/10"
               >
-                EXPLORE FEATURES
-                <ChevronRight size={16} />
-              </a>
+                View Our Projects →
+              </Link>
             </div>
 
-            <div className="mt-12 grid max-w-xl grid-cols-3 gap-4 border-t border-white/10 pt-7">
-              <div>
-                <ShieldCheck className="mb-3 text-yellow-400" size={25} />
-                <p className="text-xs font-semibold text-gray-200 sm:text-sm">
-                  Secure Solutions
-                </p>
-              </div>
-
-              <div>
-                <Zap className="mb-3 text-amber-400" size={25} />
-                <p className="text-xs font-semibold text-gray-200 sm:text-sm">
-                  Smart Automation
-                </p>
-              </div>
-
-              <div>
-                <TrendingUp className="mb-3 text-yellow-400" size={25} />
-                <p className="text-xs font-semibold text-gray-200 sm:text-sm">
-                  Growth Focused
-                </p>
-              </div>
+            <div className="mt-10 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-3">
+              {["Strategy First", "Tailored Solutions", "Ongoing Support"].map(
+                (item) => (
+                  <div
+                    key={item}
+                    className="rounded-lg border border-white/10 bg-black/20 px-3 py-3 text-center text-[11px] font-semibold text-gray-300 sm:text-xs"
+                  >
+                    <span className="mr-2 text-[#e9c66c]">✓</span>
+                    {item}
+                  </div>
+                ),
+              )}
             </div>
-          </motion.div>
+          </div>
 
-          {/* DASHBOARD VISUAL */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.93 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8 }}
-            className="relative mx-auto w-full max-w-[620px]"
-          >
-            <div className="absolute -inset-8 -z-10 rounded-full bg-yellow-500/10 blur-[90px]" />
+          {/* RIGHT SERVICE IMAGE */}
+          <div className="relative mx-auto w-full max-w-2xl lg:max-w-none">
+            <div className="absolute -inset-3 rounded-[28px] bg-[#d6ad43]/10 blur-2xl" />
 
-            {image ? (
-              <div className="overflow-hidden rounded-2xl border border-yellow-500/25 bg-[#111111] p-2 shadow-2xl shadow-yellow-950/20">
+            <div className="relative overflow-hidden rounded-2xl border border-[#d6ad43]/30 bg-[#17140e] p-2 shadow-2xl shadow-black/50">
+              {image ? (
                 <img
+                  key={image}
                   src={image}
-                  alt={title}
-                  className="h-[300px] w-full rounded-xl object-cover sm:h-[420px]"
+                  alt={imageAlt || title}
+                  className="aspect-[4/3] w-full rounded-xl object-cover sm:aspect-[16/10] lg:aspect-[4/3]"
+                  loading="eager"
+                  onError={(e) => {
+                    e.currentTarget.style.display = "none";
+                  }}
                 />
-              </div>
-            ) : (
-              <div className="overflow-hidden rounded-2xl border border-yellow-500/15 bg-[#111111] shadow-2xl shadow-black/40">
-                <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-4">
-                  <div className="flex items-center gap-2">
-                    <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
-                  </div>
-
-                  <span className="text-[10px] font-bold tracking-[2px] text-gray-500">
-                    SMART DASHBOARD
+              ) : (
+                <div className="flex aspect-[4/3] items-center justify-center rounded-xl bg-gradient-to-br from-[#292210] to-[#11110f]">
+                  <span className="text-center text-lg font-bold text-[#e9c66c]">
+                    {title}
                   </span>
-
-                  <Sparkles size={16} className="text-yellow-400" />
                 </div>
+              )}
 
-                <div className="grid grid-cols-2 gap-3 p-5">
-                  <div className="col-span-2 rounded-xl border border-yellow-500/20 bg-gradient-to-r from-yellow-500/15 to-amber-500/5 p-5">
-                    <p className="text-xs text-gray-400">Business Overview</p>
+              <div className="pointer-events-none absolute inset-x-2 bottom-2 h-1/3 rounded-b-xl bg-gradient-to-t from-black/60 to-transparent" />
+            </div>
 
-                    <div className="mt-3 flex items-end justify-between">
-                      <div>
-                        <p className="text-3xl font-black text-white">Smart</p>
-                        <p className="mt-1 text-xs text-gray-400">
-                          One platform. Better control.
-                        </p>
-                      </div>
+            {/* FLOATING LABEL */}
+            <div className="absolute -bottom-5 left-3 flex max-w-[90%] items-center gap-3 rounded-xl border border-[#d6ad43]/30 bg-[#11110f] px-4 py-3 shadow-xl sm:left-6 sm:px-5 sm:py-4">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#d6ad43]/15 text-xl text-[#e9c66c]">
+                ✓
+              </span>
 
-                      <BarChart3 size={38} className="text-yellow-400" />
-                    </div>
-                  </div>
-
-                  {[
-                    {
-                      label: "Performance",
-                      value: "Optimized",
-                      icon: TrendingUp,
-                    },
-                    {
-                      label: "Workflows",
-                      value: "Connected",
-                      icon: Layers3,
-                    },
-                  ].map((item) => (
-                    <div
-                      key={item.label}
-                      className="rounded-xl border border-white/[0.08] bg-white/[0.035] p-4"
-                    >
-                      <item.icon size={20} className="text-yellow-400" />
-
-                      <p className="mt-4 text-xs text-gray-500">{item.label}</p>
-
-                      <p className="mt-1 text-sm font-bold text-white">
-                        {item.value}
-                      </p>
-                    </div>
-                  ))}
-
-                  <div className="col-span-2 rounded-xl border border-white/[0.08] bg-white/[0.025] p-4">
-                    <div className="mb-4 flex items-center justify-between">
-                      <p className="text-xs font-bold text-gray-300">
-                        System Highlights
-                      </p>
-                      <span className="text-[10px] text-yellow-400">
-                        LIVE OVERVIEW
-                      </span>
-                    </div>
-
-                    {[
-                      "Centralized management",
-                      "Streamlined workflows",
-                      "Real-time visibility",
-                    ].map((item) => (
-                      <div
-                        key={item}
-                        className="mb-3 flex items-center gap-3 last:mb-0"
-                      >
-                        <CircleCheck size={16} className="text-yellow-400" />
-                        <span className="text-xs text-gray-400">{item}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            <div className="absolute -bottom-5 -left-3 rounded-xl border border-yellow-500/20 bg-[#15120A] p-4 shadow-xl sm:-left-7">
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-yellow-400/10 text-yellow-400">
-                  <CheckCircle2 size={22} />
-                </span>
-
-                <div>
-                  <p className="text-sm font-bold text-white">
-                    Built for Business
-                  </p>
-                  <p className="mt-1 text-[10px] text-gray-400">
-                    Smart. Secure. Scalable.
-                  </p>
-                </div>
+              <div>
+                <p className="text-xs font-extrabold text-white sm:text-sm">
+                  Built for Business
+                </p>
+                <p className="mt-1 text-[10px] text-gray-400 sm:text-xs">
+                  Smart. Secure. Scalable.
+                </p>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* FEATURES */}
-      <section
-        id="our-services"
-        className="scroll-mt-28 px-5 py-20 sm:px-8 md:px-10 md:py-28"
-      >
-        <div className="mx-auto max-w-[1400px]">
-          <div className="mx-auto mb-14 max-w-2xl text-center">
-            <span className="text-xs font-bold tracking-[3px] text-yellow-400">
+      <section className="px-4 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 max-w-2xl sm:mb-14">
+            <p className="text-[10px] font-extrabold tracking-[3px] text-[#e9c66c] sm:text-xs">
               WHAT WE OFFER
-            </span>
+            </p>
 
-            <h2 className="mt-4 text-3xl font-black md:text-5xl">
-              Powerful Features for
-              <span className="bg-gradient-to-r from-yellow-300 to-amber-500 bg-clip-text text-transparent">
-                {" "}
-                Your Growth.
-              </span>
+            <h2 className="mt-4 text-3xl font-black leading-tight sm:text-4xl lg:text-5xl">
+              Everything Your Business Needs
+              <span className="text-[#e9c66c]">.</span>
             </h2>
 
-            <p className="mt-5 text-sm leading-7 text-gray-400 md:text-base">
-              Powerful tools and practical technology designed around your
-              business needs.
+            <p className="mt-4 text-sm leading-7 text-gray-400 sm:text-base">
+              Explore the services and capabilities included in our solutions.
             </p>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((feature, index) => (
-              <motion.div
-                key={feature.title}
-                initial={{ opacity: 0, y: 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.07 }}
-                className="group rounded-2xl border border-white/[0.07] bg-gradient-to-br from-[#191919] to-[#101010] p-7 transition duration-500 hover:-translate-y-2 hover:border-yellow-500/40 hover:shadow-[0_20px_50px_rgba(234,179,8,.08)]"
+              <article
+                key={feature}
+                className="group relative overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#1a1915] to-[#10100f] p-5 transition duration-300 hover:-translate-y-1 hover:border-[#d6ad43]/50 sm:p-7"
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-yellow-500/20 bg-yellow-500/10 text-yellow-400 transition duration-300 group-hover:bg-yellow-400 group-hover:text-black">
-                  <CheckCircle2 size={23} />
-                </span>
+                <div className="flex items-center justify-between">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#d6ad43]/30 bg-[#d6ad43]/10 text-xl text-[#e9c66c]">
+                    {icons[index % icons.length]}
+                  </span>
 
-                <h3 className="mt-6 text-lg font-bold text-white">
-                  {feature.title}
+                  <span className="text-xs font-black tracking-widest text-[#d6ad43]/60">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+
+                <h3 className="mt-6 text-base font-bold text-white sm:text-lg">
+                  {feature}
                 </h3>
 
-                <p className="mt-3 text-sm leading-7 text-gray-400">
-                  {feature.description}
+                <p className="mt-3 text-xs leading-6 text-gray-500 sm:text-sm">
+                  A tailored part of our {title.toLowerCase()} solution, planned
+                  around your business requirements.
                 </p>
 
-                <div className="mt-6 h-px w-10 bg-gradient-to-r from-yellow-400 to-amber-500 transition-all duration-300 group-hover:w-20" />
-              </motion.div>
+                <div className="mt-6 h-px w-10 bg-[#d6ad43]/60 transition-all group-hover:w-20" />
+              </article>
             ))}
           </div>
         </div>
       </section>
 
       {/* BENEFITS */}
-      <section className="border-y border-white/[0.07] bg-[#101010] px-5 py-20 sm:px-8 md:px-10 md:py-28">
-        <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-2 lg:items-center">
+      <section className="border-y border-white/10 bg-[#11110f] px-4 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
+        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
           <div>
-            <span className="text-xs font-bold tracking-[3px] text-yellow-400">
+            <p className="text-[10px] font-extrabold tracking-[3px] text-[#e9c66c] sm:text-xs">
               WHY CHOOSE PR DIGITAL
-            </span>
+            </p>
 
-            <h2 className="mt-5 text-3xl font-black leading-tight md:text-5xl">
-              Technology That Moves
-              <span className="block bg-gradient-to-r from-yellow-300 to-amber-500 bg-clip-text text-transparent">
-                Your Business Forward.
-              </span>
+            <h2 className="mt-4 text-3xl font-black leading-tight sm:text-4xl lg:text-5xl">
+              Built Around Your
+              <span className="text-[#e9c66c]"> Business Goals.</span>
             </h2>
 
-            <p className="mt-6 max-w-xl text-sm leading-8 text-gray-400 md:text-base">
-              We combine strategy, creativity and technology to help your
-              business work smarter and grow confidently.
+            <p className="mt-5 text-sm leading-7 text-gray-400 sm:text-base sm:leading-8">
+              We focus on understanding your business first, then planning and
+              executing a solution that fits your goals and requirements.
             </p>
+
+            <Link
+              to="/contact"
+              className="mt-7 inline-flex min-h-11 items-center rounded-lg border border-[#d6ad43]/40 px-6 py-3 text-sm font-bold text-[#e9c66c] transition hover:bg-[#d6ad43]/10"
+            >
+              Discuss Your Requirements ↗
+            </Link>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2">
             {benefits.map((benefit) => (
               <div
                 key={benefit}
-                className="flex items-start gap-3 rounded-xl border border-white/[0.07] bg-white/[0.025] p-5 transition hover:border-yellow-500/30 hover:bg-yellow-400/[0.035]"
+                className="flex min-h-24 items-start gap-3 rounded-xl border border-white/10 bg-[#191813] p-4 sm:p-5"
               >
-                <CheckCircle2
-                  size={19}
-                  className="mt-0.5 shrink-0 text-yellow-400"
-                />
-
-                <span className="text-sm font-semibold leading-6 text-gray-200">
+                <span className="mt-0.5 text-lg text-[#e9c66c]">✓</span>
+                <p className="text-sm font-semibold leading-6 text-gray-200">
                   {benefit}
-                </span>
+                </p>
               </div>
             ))}
           </div>
@@ -320,36 +212,34 @@ function ServicePage({
       </section>
 
       {/* PROCESS */}
-      <section className="px-5 py-20 sm:px-8 md:px-10 md:py-28">
-        <div className="mx-auto max-w-[1400px]">
-          <div className="mb-14 text-center">
-            <span className="text-xs font-bold tracking-[3px] text-yellow-400">
-              HOW WE WORK
-            </span>
+      <section className="px-4 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 text-center sm:mb-14">
+            <p className="text-[10px] font-extrabold tracking-[3px] text-[#e9c66c] sm:text-xs">
+              OUR APPROACH
+            </p>
 
-            <h2 className="mt-4 text-3xl font-black md:text-5xl">
-              Our Working <span className="text-yellow-400">Process.</span>
+            <h2 className="mt-4 text-3xl font-black sm:text-4xl lg:text-5xl">
+              How We <span className="text-[#e9c66c]">Work.</span>
             </h2>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {process.map((step, index) => (
-              <div
-                key={step.title}
-                className="rounded-2xl border border-white/[0.07] bg-[#121212] p-7 transition duration-300 hover:-translate-y-1 hover:border-yellow-500/40"
+              <article
+                key={step}
+                className="rounded-xl border border-white/10 bg-[#131310] p-5 sm:p-6"
               >
-                <span className="text-3xl font-black text-yellow-400/70">
+                <p className="text-4xl font-black text-[#d6ad43]/70">
                   {String(index + 1).padStart(2, "0")}
-                </span>
-
-                <h3 className="mt-5 text-lg font-bold text-white">
-                  {step.title}
-                </h3>
-
-                <p className="mt-3 text-sm leading-7 text-gray-400">
-                  {step.description}
                 </p>
-              </div>
+
+                <div className="my-5 h-px bg-[#d6ad43]/30" />
+
+                <h3 className="text-sm font-bold leading-6 text-white sm:text-base">
+                  {step}
+                </h3>
+              </article>
             ))}
           </div>
         </div>
@@ -357,36 +247,46 @@ function ServicePage({
 
       {/* FAQ */}
       {faqs.length > 0 && (
-        <section className="border-t border-white/[0.07] bg-[#101010] px-5 py-20 sm:px-8 md:px-10 md:py-28">
+        <section className="border-t border-white/10 bg-[#11110f] px-4 py-16 sm:px-8 sm:py-20 lg:px-10">
           <div className="mx-auto max-w-4xl">
-            <div className="mb-12 text-center">
-              <span className="text-xs font-bold tracking-[3px] text-yellow-400">
-                FAQ
-              </span>
+            <div className="mb-9 text-center">
+              <p className="text-[10px] font-extrabold tracking-[3px] text-[#e9c66c] sm:text-xs">
+                GOT QUESTIONS?
+              </p>
 
-              <h2 className="mt-4 text-3xl font-black md:text-4xl">
-                Frequently Asked Questions
+              <h2 className="mt-4 text-3xl font-black sm:text-4xl">
+                Frequently Asked{" "}
+                <span className="text-[#e9c66c]">Questions</span>
               </h2>
             </div>
 
-            <div className="space-y-4">
-              {faqs.map((faq) => (
-                <details
+            <div className="space-y-3">
+              {faqs.map((faq, index) => (
+                <article
                   key={faq.question}
-                  className="group rounded-xl border border-white/[0.07] bg-[#090909] p-6 transition hover:border-yellow-500/30"
+                  className="overflow-hidden rounded-xl border border-white/10 bg-[#171713]"
                 >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-white">
-                    {faq.question}
-
-                    <span className="text-xl text-yellow-400 transition group-open:rotate-45">
-                      +
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(openFaq === index ? -1 : index)}
+                    aria-expanded={openFaq === index}
+                    className="flex w-full items-center justify-between gap-4 p-4 text-left sm:p-5"
+                  >
+                    <span className="text-sm font-bold text-white sm:text-base">
+                      {faq.question}
                     </span>
-                  </summary>
 
-                  <p className="mt-4 text-sm leading-7 text-gray-400">
-                    {faq.answer}
-                  </p>
-                </details>
+                    <span className="shrink-0 text-xl text-[#e9c66c]">
+                      {openFaq === index ? "−" : "+"}
+                    </span>
+                  </button>
+
+                  {openFaq === index && (
+                    <p className="border-t border-white/10 px-4 py-4 text-sm leading-7 text-gray-400 sm:px-5">
+                      {faq.answer}
+                    </p>
+                  )}
+                </article>
               ))}
             </div>
           </div>
@@ -394,44 +294,31 @@ function ServicePage({
       )}
 
       {/* CTA */}
-      <section className="px-5 py-20 sm:px-8 md:px-10 md:py-28">
-        <div className="relative mx-auto max-w-[1300px] overflow-hidden rounded-3xl border border-yellow-500/20 bg-gradient-to-br from-[#241D08] via-[#17130A] to-[#0D0D0D] px-6 py-14 text-center shadow-2xl shadow-yellow-950/10 sm:px-10 md:px-14 md:py-20">
-          <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-yellow-500/10 blur-[90px]" />
-          <div className="absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-amber-500/10 blur-[90px]" />
+      <section className="px-4 py-16 sm:px-8 sm:py-20 lg:px-10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-7 rounded-2xl border border-[#d6ad43]/30 bg-gradient-to-br from-[#292210] via-[#19160e] to-[#11100d] p-6 sm:p-10 lg:flex-row lg:items-center lg:justify-between lg:p-12">
+          <div className="max-w-2xl">
+            <p className="text-[10px] font-extrabold tracking-[3px] text-[#e9c66c] sm:text-xs">
+              LET'S BUILD SOMETHING GREAT
+            </p>
 
-          <Users className="relative mx-auto mb-5 text-yellow-400" size={40} />
+            <h2 className="mt-4 text-2xl font-black leading-tight sm:text-3xl lg:text-4xl">
+              Ready to get started with {title}?
+            </h2>
 
-          <h2 className="relative text-3xl font-black md:text-5xl">
-            Ready to Grow Your Business?
-          </h2>
-
-          <p className="relative mx-auto mt-5 max-w-2xl text-sm leading-7 text-gray-300 md:text-base">
-            Let's discuss your goals and find the right digital solution for
-            your business.
-          </p>
+            <p className="mt-4 text-sm leading-7 text-gray-400">
+              Tell us about your requirements and let's plan the right solution
+              for your business.
+            </p>
+          </div>
 
           <Link
-            to="/contact"
-            className="relative mt-8 inline-flex items-center gap-3 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 px-8 py-4 text-xs font-black text-black shadow-lg shadow-yellow-500/20 transition hover:-translate-y-1 hover:shadow-yellow-500/40"
+            to={`/contact?service=${encodeURIComponent(title)}`}
+            className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-lg bg-[#e9c66c] px-7 py-3 text-sm font-extrabold text-black transition hover:-translate-y-1 hover:bg-[#f5d987]"
           >
-            TALK TO OUR TEAM
-            <ArrowRight size={17} />
+            Talk to Our Team ↗
           </Link>
         </div>
       </section>
-
-      {/* WHATSAPP */}
-      <a
-        href="https://wa.me/917905336924"
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Chat with PR Digital on WhatsApp"
-        className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#16C784] text-white shadow-xl transition hover:scale-110"
-      >
-        <MessageCircle size={27} />
-      </a>
     </main>
   );
 }
-
-export default ServicePage;

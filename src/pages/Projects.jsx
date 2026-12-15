@@ -1,3 +1,5 @@
+import { Link, useLocation } from "react-router-dom";
+
 const projects = [
   {
     number: "01",
@@ -6,6 +8,10 @@ const projects = [
     description:
       "Restaurant brand ke liye digital presence, social media creatives aur online visibility solutions.",
     services: ["Social Media", "Creative Design", "Digital Marketing"],
+    image:
+      "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=85",
+    imageAlt: "Restaurant branding and cafe experience",
+    type: "marketing",
   },
   {
     number: "02",
@@ -14,6 +20,10 @@ const projects = [
     description:
       "Education brand ki online visibility aur student-focused digital marketing.",
     services: ["Digital Marketing", "SEO", "Social Media"],
+    image:
+      "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=85",
+    imageAlt: "Education and academy campus",
+    type: "marketing",
   },
   {
     number: "03",
@@ -22,6 +32,10 @@ const projects = [
     description:
       "Property promotion ke liye creative campaigns, digital branding aur lead generation solutions.",
     services: ["Meta Ads", "Lead Generation", "Creative Design"],
+    image:
+      "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1000&q=85",
+    imageAlt: "Real estate property development",
+    type: "marketing",
   },
   {
     number: "04",
@@ -30,6 +44,10 @@ const projects = [
     description:
       "Solar energy brand ke liye digital promotion aur customer enquiry campaigns.",
     services: ["Social Media", "Meta Ads", "Branding"],
+    image:
+      "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=85",
+    imageAlt: "Solar panels and renewable energy",
+    type: "marketing",
   },
   {
     number: "05",
@@ -38,6 +56,10 @@ const projects = [
     description:
       "Website development, eCommerce solutions aur technology-focused digital presence.",
     services: ["Website Design", "Development", "SEO"],
+    image:
+      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85",
+    imageAlt: "Website design and development workspace",
+    type: "website",
   },
   {
     number: "06",
@@ -46,214 +68,334 @@ const projects = [
     description:
       "Food brand ke liye social media content, promotional creatives aur local visibility.",
     services: ["Social Media", "Local SEO", "Creative Design"],
+    image:
+      "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=85",
+    imageAlt: "Food business and restaurant experience",
+    type: "marketing",
   },
 ];
 
-const websiteProjects = projects.filter(
-  (project) => project.category === "WEB DEVELOPMENT",
-);
+const ecommerceShowcase = [
+  {
+    number: "01",
+    category: "ONLINE STORE",
+    title: "eCommerce Store Experience",
+    description:
+      "Modern online store design, product presentation, shopping experience aur conversion-focused layouts.",
+    services: ["Online Store", "Product Pages", "Responsive Design"],
+    image:
+      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=85",
+    imageAlt: "Online shopping and ecommerce experience",
+    type: "showcase",
+  },
+  {
+    number: "02",
+    category: "SHOPIFY DESIGN",
+    title: "Shopify Store Design",
+    description:
+      "Professional Shopify storefront layouts with product collections and mobile-friendly shopping.",
+    services: ["Shopify", "Store Design", "Product Collections"],
+    image:
+      "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=1000&q=85",
+    imageAlt: "Ecommerce shopping experience",
+    type: "showcase",
+  },
+  {
+    number: "03",
+    category: "DIGITAL COMMERCE",
+    title: "Online Shopping Interface",
+    description:
+      "Clean product discovery, intuitive navigation and a seamless digital shopping interface.",
+    services: ["UI/UX", "Product Listing", "Mobile Experience"],
+    image:
+      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=85",
+    imageAlt: "Product shopping interface",
+    type: "showcase",
+  },
+];
 
-const marketingProjects = projects.filter(
-  (project) => project.category !== "WEB DEVELOPMENT",
-);
+const pageContent = {
+  "/projects": {
+    eyebrow: "OUR WORK / OUR PORTFOLIO",
+    title: "IDEAS INTO",
+    highlight: "IMPACTFUL WORK.",
+    description:
+      "Explore our project showcase across digital marketing, branding, website development and business growth solutions.",
+    image:
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85",
+    imageAlt: "Digital projects and business analytics",
+    sectionTitle: "ALL PROJECTS",
+    sectionDescription:
+      "Creative thinking, strategic execution and digital solutions designed to support business growth.",
+  },
+  "/projects/website-portfolio": {
+    eyebrow: "WEB DESIGN / DEVELOPMENT",
+    title: "WEBSITES THAT",
+    highlight: "BUILD YOUR BRAND.",
+    description:
+      "Explore website design, custom development and digital experiences created for modern businesses.",
+    image:
+      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85",
+    imageAlt: "Website development and coding workspace",
+    sectionTitle: "WEBSITE PORTFOLIO",
+    sectionDescription:
+      "Explore our website development and technology-focused project showcase.",
+  },
+  "/projects/ecommerce": {
+    eyebrow: "ONLINE STORE / DIGITAL COMMERCE",
+    title: "SELL SMARTER.",
+    highlight: "GROW ONLINE.",
+    description:
+      "Discover modern eCommerce experiences, Shopify storefront concepts and online shopping solutions.",
+    image:
+      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=85",
+    imageAlt: "Modern ecommerce and online shopping",
+    sectionTitle: "ECOMMERCE SHOWCASE",
+    sectionDescription:
+      "Explore online store design, product presentation and digital commerce experiences.",
+  },
+  "/projects/marketing-case-studies": {
+    eyebrow: "DIGITAL MARKETING / BRAND GROWTH",
+    title: "BRANDS INTO",
+    highlight: "GROWTH STORIES.",
+    description:
+      "Explore brand showcases, creative campaigns, social media marketing and digital promotional work.",
+    image:
+      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=85",
+    imageAlt: "Marketing strategy and team collaboration",
+    sectionTitle: "MARKETING CASE STUDIES",
+    sectionDescription:
+      "Explore marketing-focused brand showcases, campaign services and creative promotional work.",
+  },
+};
 
 function ProjectCard({ project }) {
   return (
-    <article className="group rounded-2xl border border-white/10 bg-[#111111] p-7 transition duration-300 hover:-translate-y-2 hover:border-yellow-500/50">
-      <div className="mb-12 flex items-center justify-between">
-        <span className="text-4xl font-black text-white/15">
-          {project.number}
-        </span>
-        <span className="rounded-full border border-yellow-500/30 px-3 py-2 text-[10px] font-bold tracking-wider text-yellow-400">
+    <article className="group overflow-hidden rounded-2xl border border-white/10 bg-[#111111] transition duration-300 hover:-translate-y-2 hover:border-yellow-500/50">
+      <div className="relative h-56 overflow-hidden sm:h-64">
+        <img
+          src={project.image}
+          alt={project.imageAlt}
+          loading="lazy"
+          className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+        <span className="absolute bottom-4 left-5 rounded-full border border-yellow-400/40 bg-black/70 px-3 py-2 text-[10px] font-bold tracking-wider text-yellow-400">
           {project.category}
         </span>
       </div>
 
-      <div className="mb-6 h-1 w-12 rounded-full bg-yellow-400 transition-all group-hover:w-20" />
-
-      <h3 className="text-2xl font-black">{project.title}</h3>
-
-      <p className="mt-4 min-h-20 text-sm leading-7 text-gray-400">
-        {project.description}
-      </p>
-
-      <div className="mt-7 flex flex-wrap gap-2">
-        {project.services.map((service) => (
-          <span
-            key={service}
-            className="rounded-md bg-white/5 px-3 py-2 text-[10px] font-semibold text-gray-300"
-          >
-            {service}
+      <div className="p-6 sm:p-7">
+        <div className="mb-5 flex items-center justify-between">
+          <span className="text-3xl font-black text-white/15">
+            {project.number}
           </span>
-        ))}
+          <span className="h-1 w-12 rounded-full bg-yellow-400 transition-all group-hover:w-20" />
+        </div>
+
+        <h3 className="text-xl font-black sm:text-2xl">{project.title}</h3>
+
+        <p className="mt-4 min-h-20 text-sm leading-7 text-gray-400">
+          {project.description}
+        </p>
+
+        <div className="mt-6 flex flex-wrap gap-2">
+          {project.services.map((service) => (
+            <span
+              key={service}
+              className="rounded-md bg-white/5 px-3 py-2 text-[10px] font-semibold text-gray-300"
+            >
+              {service}
+            </span>
+          ))}
+        </div>
       </div>
     </article>
   );
 }
 
 function Projects() {
+  const { pathname } = useLocation();
+
+  const currentPage = pageContent[pathname] || pageContent["/projects"];
+
+  const visibleProjects =
+    pathname === "/projects/website-portfolio"
+      ? projects.filter((project) => project.type === "website")
+      : pathname === "/projects/ecommerce"
+        ? ecommerceShowcase
+        : pathname === "/projects/marketing-case-studies"
+          ? projects.filter((project) => project.type === "marketing")
+          : projects;
+
+  const isEcommerce = pathname === "/projects/ecommerce";
+
   return (
     <main className="overflow-hidden bg-[#080808] text-white">
       {/* HERO */}
-      <section className="relative border-b border-white/10 px-5 py-24 md:py-32">
+      <section className="relative border-b border-white/10 px-5 py-20 sm:py-24 lg:py-28">
         <div className="absolute -right-32 top-0 h-96 w-96 rounded-full bg-yellow-500/10 blur-[120px]" />
 
-        <div className="relative mx-auto max-w-7xl">
-          <p className="mb-5 text-xs font-black tracking-[0.35em] text-yellow-400">
-            OUR WORK / OUR PORTFOLIO
-          </p>
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <p className="mb-5 text-xs font-black tracking-[0.25em] text-yellow-400 sm:tracking-[0.35em]">
+              {currentPage.eyebrow}
+            </p>
 
-          <h1 className="max-w-5xl text-4xl font-black leading-tight md:text-7xl">
-            IDEAS INTO
-            <span className="block text-yellow-400">IMPACTFUL WORK.</span>
-          </h1>
+            <h1 className="text-4xl font-black leading-tight sm:text-5xl md:text-6xl xl:text-7xl">
+              {currentPage.title}
+              <span className="block text-yellow-400">
+                {currentPage.highlight}
+              </span>
+            </h1>
 
-          <p className="mt-7 max-w-2xl text-base leading-8 text-gray-400 md:text-lg">
-            Explore our project showcase across digital marketing, branding,
-            website development and business growth solutions.
-          </p>
+            <p className="mt-7 max-w-2xl text-base leading-8 text-gray-400 md:text-lg">
+              {currentPage.description}
+            </p>
 
-          <div className="mt-10 flex flex-wrap gap-4">
-            <a
-              href="#all-projects"
-              className="rounded-md bg-yellow-400 px-7 py-4 text-sm font-black text-black transition hover:bg-white"
-            >
-              EXPLORE PROJECTS ↘
-            </a>
-            <a
-              href="/contact"
-              className="rounded-md border border-white/20 px-7 py-4 text-sm font-bold transition hover:border-yellow-400 hover:text-yellow-400"
-            >
-              START A PROJECT ↗
-            </a>
+            <div className="mt-9 flex flex-wrap gap-4">
+              <a
+                href="#project-gallery"
+                className="rounded-md bg-yellow-400 px-6 py-4 text-sm font-black text-black transition hover:bg-white sm:px-7"
+              >
+                EXPLORE PROJECTS ↘
+              </a>
+
+              <Link
+                to="/contact"
+                className="rounded-md border border-white/20 px-6 py-4 text-sm font-bold transition hover:border-yellow-400 hover:text-yellow-400 sm:px-7"
+              >
+                START A PROJECT ↗
+              </Link>
+            </div>
+          </div>
+
+          <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
+            <div className="absolute -inset-3 rounded-3xl border border-yellow-500/20" />
+            <div className="relative overflow-hidden rounded-2xl border border-yellow-500/30 bg-[#111111]">
+              <img
+                src={currentPage.image}
+                alt={currentPage.imageAlt}
+                className="h-[280px] w-full object-cover sm:h-[380px] lg:h-[440px]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+
+              <div className="absolute bottom-5 left-5 right-5 rounded-xl border border-yellow-500/20 bg-black/75 p-4 backdrop-blur-md sm:bottom-7 sm:left-7 sm:right-7 sm:p-5">
+                <p className="text-[10px] font-bold tracking-[0.25em] text-yellow-400">
+                  PR DIGITAL
+                </p>
+                <h2 className="mt-2 text-lg font-black sm:text-2xl">
+                  Creative. Strategic. Digital.
+                </h2>
+                <p className="mt-1 text-xs text-gray-400">
+                  Digital solutions designed for business growth.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ALL PROJECTS */}
-      <section id="all-projects" className="scroll-mt-28 px-5 py-20 md:py-28">
+      {/* PROJECT GALLERY */}
+      <section
+        id="project-gallery"
+        className="scroll-mt-24 px-5 py-20 sm:py-24 lg:py-28"
+      >
         <div className="mx-auto max-w-7xl">
-          <div className="mb-12 flex flex-wrap items-end justify-between gap-5">
+          <div className="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div>
               <p className="mb-3 text-xs font-bold tracking-[0.3em] text-yellow-400">
                 SELECTED WORK
               </p>
-              <h2 className="text-3xl font-black md:text-5xl">ALL PROJECTS</h2>
+
+              <h2 className="text-3xl font-black sm:text-4xl md:text-5xl">
+                {currentPage.sectionTitle}
+                <span className="text-yellow-400">.</span>
+              </h2>
             </div>
+
             <p className="max-w-sm text-sm leading-7 text-gray-400">
-              Creative thinking, strategic execution and digital solutions
-              designed to support business growth.
+              {currentPage.sectionDescription}
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {projects.map((project) => (
-              <ProjectCard key={project.number} project={project} />
-            ))}
-          </div>
+          {isEcommerce && (
+            <div className="mb-8 rounded-xl border border-yellow-500/20 bg-yellow-500/5 p-4 text-sm leading-7 text-gray-400">
+              <span className="font-bold text-yellow-400">
+                Visual showcase:
+              </span>{" "}
+              These images illustrate eCommerce design and service capabilities.
+              They are not presented as verified completed client projects.
+            </div>
+          )}
+
+          {visibleProjects.length > 0 ? (
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {visibleProjects.map((project) => (
+                <ProjectCard key={project.number} project={project} />
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-white/10 bg-[#111111] p-10 text-center">
+              <h3 className="text-xl font-bold">
+                Website projects coming soon
+              </h3>
+              <p className="mt-3 text-sm leading-7 text-gray-400">
+                More website portfolio examples will be added here.
+              </p>
+            </div>
+          )}
         </div>
       </section>
 
-      {/* WEBSITE PORTFOLIO */}
-      <section
-        id="website-portfolio"
-        className="scroll-mt-28 bg-[#101010] px-5 py-20 md:py-28"
-      >
+      {/* CATEGORY NAVIGATION */}
+      <section className="border-y border-white/10 bg-[#101010] px-5 py-16">
         <div className="mx-auto max-w-7xl">
-          <p className="mb-3 text-xs font-bold tracking-[0.3em] text-yellow-400">
-            WEB DESIGN & DEVELOPMENT
+          <p className="mb-7 text-xs font-bold tracking-[0.3em] text-yellow-400">
+            EXPLORE MORE
           </p>
 
-          <h2 className="text-3xl font-black md:text-5xl">
-            WEBSITE PORTFOLIO.
-          </h2>
-
-          <p className="mt-5 max-w-2xl leading-7 text-gray-400">
-            Explore our website development and technology-focused project
-            showcase.
-          </p>
-
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {websiteProjects.map((project) => (
-              <ProjectCard key={project.number} project={project} />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { title: "All Projects", path: "/projects" },
+              {
+                title: "Website Portfolio",
+                path: "/projects/website-portfolio",
+              },
+              {
+                title: "eCommerce Projects",
+                path: "/projects/ecommerce",
+              },
+              {
+                title: "Marketing Case Studies",
+                path: "/projects/marketing-case-studies",
+              },
+            ].map((item) => (
+              <Link
+                key={item.path}
+                to={item.path}
+                className={`rounded-xl border p-5 text-sm font-bold transition hover:-translate-y-1 hover:border-yellow-400 hover:text-yellow-400 ${
+                  pathname === item.path
+                    ? "border-yellow-400/50 bg-yellow-400/10 text-yellow-400"
+                    : "border-white/10 bg-[#080808] text-white"
+                }`}
+              >
+                {item.title}
+                <span className="float-right">↗</span>
+              </Link>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ECOMMERCE PROJECTS */}
-      <section
-        id="ecommerce-projects"
-        className="scroll-mt-28 px-5 py-20 md:py-28"
-      >
-        <div className="mx-auto max-w-7xl">
-          <p className="mb-3 text-xs font-bold tracking-[0.3em] text-yellow-400">
-            ONLINE STORE SOLUTIONS
-          </p>
-
-          <h2 className="text-3xl font-black md:text-5xl">
-            ECOMMERCE PROJECTS.
-          </h2>
-
-          <p className="mt-5 max-w-2xl leading-7 text-gray-400">
-            eCommerce website design, online store development and digital
-            solutions for businesses looking to sell online.
-          </p>
-
-          <div className="mt-12 rounded-2xl border border-dashed border-yellow-500/30 bg-[#111111] p-10 text-center">
-            <span className="text-4xl text-yellow-400">◇</span>
-            <h3 className="mt-4 text-xl font-bold">
-              eCommerce Portfolio Showcase
-            </h3>
-            <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-gray-400">
-              eCommerce project screenshots, store links and verified work
-              samples can be added here.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* MARKETING CASE STUDIES */}
-      <section
-        id="marketing-case-studies"
-        className="scroll-mt-28 bg-[#101010] px-5 py-20 md:py-28"
-      >
-        <div className="mx-auto max-w-7xl">
-          <p className="mb-3 text-xs font-bold tracking-[0.3em] text-yellow-400">
-            DIGITAL MARKETING & BRAND GROWTH
-          </p>
-
-          <h2 className="text-3xl font-black md:text-5xl">
-            MARKETING CASE STUDIES.
-          </h2>
-
-          <p className="mt-5 max-w-2xl leading-7 text-gray-400">
-            Explore marketing-focused brand showcases, campaign services and
-            creative promotional work.
-          </p>
-
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {marketingProjects.map((project) => (
-              <ProjectCard key={project.number} project={project} />
-            ))}
-          </div>
-
-          <p className="mt-8 text-xs leading-6 text-gray-500">
-            Note: These are project showcase entries, not verified performance
-            case studies. Actual campaign data, results and client-approved work
-            samples should be added before publishing performance claims.
-          </p>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="px-5 py-24">
-        <div className="mx-auto max-w-7xl rounded-3xl border border-yellow-500/20 bg-gradient-to-br from-[#211b08] to-[#101010] px-7 py-16 text-center md:px-16">
+      <section className="px-5 py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl rounded-3xl border border-yellow-500/20 bg-gradient-to-br from-[#211b08] to-[#101010] px-6 py-14 text-center sm:px-12 md:py-16">
           <p className="mb-4 text-xs font-bold tracking-[0.3em] text-yellow-400">
             HAVE A PROJECT IN MIND?
           </p>
 
-          <h2 className="text-3xl font-black md:text-5xl">
+          <h2 className="text-3xl font-black sm:text-4xl md:text-5xl">
             LET'S BUILD SOMETHING
             <span className="block text-yellow-400">GREAT TOGETHER.</span>
           </h2>
@@ -263,12 +405,12 @@ function Projects() {
             solution for your brand.
           </p>
 
-          <a
-            href="/contact"
+          <Link
+            to="/contact"
             className="mt-9 inline-block rounded-md bg-yellow-400 px-8 py-4 text-sm font-black text-black transition hover:bg-white"
           >
             DISCUSS YOUR PROJECT ↗
-          </a>
+          </Link>
         </div>
       </section>
     </main>
