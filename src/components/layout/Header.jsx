@@ -89,6 +89,29 @@ function getSubmenuLink(menu, sub) {
   return links[menu]?.[sub] || "/";
 }
 
+const menuDescriptions = {
+  Academy: {
+    subtitle: "LEARN. BUILD. GROW.",
+    description: "Explore professional learning and career development.",
+    footer: "Upgrade your skills. Shape your future.",
+  },
+  Clientele: {
+    subtitle: "TRUSTED PARTNERSHIPS",
+    description: "Discover the businesses and industries we work with.",
+    footer: "Building relationships. Creating impact.",
+  },
+  Projects: {
+    subtitle: "OUR CREATIVE WORK",
+    description: "Explore digital experiences built for real businesses.",
+    footer: "Ideas transformed into digital experiences.",
+  },
+  Blogs: {
+    subtitle: "INSIGHTS & IDEAS",
+    description: "Explore insights, strategies and digital trends.",
+    footer: "Knowledge that moves businesses forward.",
+  },
+};
+
 function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState("");
@@ -140,7 +163,7 @@ function Header() {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-[100] w-full border-b border-yellow-500/30 bg-[#080808] text-white"
+      className="sticky top-0 z-[100] w-full border-b border-[#C9A34E]/25 bg-[#080808] text-white"
     >
       <style>{`
         .premium-nav-dropdown {
@@ -149,8 +172,14 @@ function Header() {
         }
 
         @keyframes nav-dropdown-enter {
-          from { opacity: 0; transform: translateY(12px) scale(.98); }
-          to { opacity: 1; transform: translateY(0) scale(1); }
+          from {
+            opacity: 0;
+            transform: translateY(12px) scale(.98);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
         }
 
         .nav-arrow {
@@ -167,8 +196,37 @@ function Header() {
         }
 
         @keyframes mobile-submenu-enter {
-          from { opacity: 0; transform: translateY(-8px); }
-          to { opacity: 1; transform: translateY(0); }
+          from {
+            opacity: 0;
+            transform: translateY(-8px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        .premium-menu-item {
+          position: relative;
+          overflow: hidden;
+          transition: all 250ms ease;
+        }
+
+        .premium-menu-item::before {
+          content: "";
+          position: absolute;
+          left: 0;
+          top: 20%;
+          width: 2px;
+          height: 60%;
+          border-radius: 10px;
+          background: #E9BC55;
+          opacity: 0;
+          transition: opacity 250ms ease;
+        }
+
+        .premium-menu-item:hover::before {
+          opacity: 1;
         }
 
         @media (max-width: 1023px) {
@@ -186,7 +244,8 @@ function Header() {
         @media (prefers-reduced-motion: reduce) {
           .premium-nav-dropdown,
           .mobile-submenu-enter,
-          .nav-arrow {
+          .nav-arrow,
+          .premium-menu-item {
             animation: none;
             transition: none;
           }
@@ -219,16 +278,16 @@ function Header() {
                   <a
                     href={item.link}
                     onClick={closeMenus}
-                    className={`relative py-5 text-[13px] font-bold transition ${
+                    className={`relative py-5 text-[13px] font-bold tracking-[0.015em] transition-all duration-300 ${
                       isOpen
-                        ? "text-yellow-400"
-                        : "text-white hover:text-yellow-400"
+                        ? "text-[#F2C45E]"
+                        : "text-white hover:text-[#F2C45E]"
                     }`}
                   >
                     {item.name}
 
                     <span
-                      className={`absolute -bottom-1 left-0 h-[2px] rounded-full bg-yellow-400 transition-all ${
+                      className={`absolute -bottom-1 left-0 h-[2px] rounded-full bg-gradient-to-r from-[#E9BC55] to-[#F59E0B] transition-all duration-300 ${
                         isOpen ? "w-full" : "w-0"
                       }`}
                     />
@@ -240,12 +299,14 @@ function Header() {
                       onClick={() => toggleDropdown(item.name)}
                       aria-label={`Toggle ${item.name} menu`}
                       aria-expanded={isOpen}
-                      className={`flex h-8 w-7 items-center justify-center rounded-md text-yellow-400 transition hover:bg-yellow-400/10 ${
-                        isOpen ? "bg-yellow-400/10" : ""
+                      className={`flex h-8 w-7 items-center justify-center rounded-md text-[#E9BC55] transition hover:bg-[#E9BC55]/10 ${
+                        isOpen ? "bg-[#E9BC55]/10" : ""
                       }`}
                     >
                       <svg
-                        className={`nav-arrow ${isOpen ? "nav-arrow-open" : ""}`}
+                        className={`nav-arrow ${
+                          isOpen ? "nav-arrow-open" : ""
+                        }`}
                         width="13"
                         height="13"
                         viewBox="0 0 24 24"
@@ -261,44 +322,72 @@ function Header() {
                   )}
                 </div>
 
-                {/* DESKTOP AGENCY MEGA MENU */}
+                {/* AGENCY MEGA MENU */}
                 {item.name === "Agency" && isOpen && (
-                  <div className="premium-nav-dropdown absolute left-1/2 top-full z-[120] w-[min(1200px,calc(100vw-32px))] -translate-x-1/2 pt-2">
-                    <div className="max-h-[80vh] overflow-y-auto rounded-xl border border-yellow-500/30 bg-[#101010] shadow-2xl shadow-black/60">
+                  <div className="premium-nav-dropdown absolute left-1/2 top-full z-[120] w-[min(1200px,calc(100vw-32px))] -translate-x-1/2 pt-3">
+                    <div className="rounded-2xl border border-[#D6AE55]/30 bg-[#101010] shadow-[0_25px_80px_rgba(0,0,0,0.65)]">
                       <AgencyMegaMenu onNavigate={closeMenus} />
                     </div>
                   </div>
                 )}
 
-                {/* OTHER DESKTOP DROPDOWNS */}
+                {/* PREMIUM DESKTOP DROPDOWNS */}
                 {item.submenu && item.name !== "Agency" && isOpen && (
-                  <div className="premium-nav-dropdown absolute left-0 top-full z-[120] w-72 overflow-hidden rounded-xl border border-yellow-500/30 border-t-2 border-t-yellow-400 bg-[#101010] p-3 shadow-2xl">
-                    <div className="mb-3 border-b border-white/10 px-3 pb-3 pt-2">
-                      <p className="text-[10px] font-bold uppercase tracking-[2px] text-yellow-400">
-                        Explore {item.name}
-                      </p>
-                      <p className="mt-1 text-[11px] text-gray-500">
-                        Discover more about our {item.name.toLowerCase()}.
-                      </p>
-                    </div>
+                  <div className="premium-nav-dropdown absolute left-1/2 top-full z-[120] w-[340px] -translate-x-1/2 pt-3">
+                    <div className="overflow-hidden rounded-2xl border border-[#D6AE55]/30 border-t-[2px] border-t-[#E9BC55] bg-[#101010] shadow-[0_25px_80px_rgba(0,0,0,0.7)]">
+                      {/* DROPDOWN HEADER */}
+                      <div className="relative overflow-hidden border-b border-white/[0.08] px-6 pb-5 pt-5">
+                        <div className="pointer-events-none absolute -right-10 -top-12 h-32 w-32 rounded-full bg-[#D6AE55]/[0.08] blur-2xl" />
 
-                    <div className="space-y-1">
-                      {item.submenu.map((sub, index) => (
-                        <a
-                          key={sub}
-                          href={getSubmenuLink(item.name, sub)}
-                          onClick={closeMenus}
-                          className="group flex items-center gap-3 rounded-lg px-3 py-3 text-xs font-medium text-gray-300 transition hover:translate-x-1 hover:bg-yellow-400/10 hover:text-yellow-400"
-                        >
-                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-white/5 text-[10px] font-bold text-yellow-400">
-                            {String(index + 1).padStart(2, "0")}
-                          </span>
-                          <span className="flex-1">{sub}</span>
-                          <span className="text-yellow-400 opacity-0 transition group-hover:opacity-100">
-                            ↗
-                          </span>
-                        </a>
-                      ))}
+                        <div className="relative">
+                          <div className="mb-3 flex items-center gap-2">
+                            <span className="h-[2px] w-6 rounded-full bg-[#E9BC55]" />
+                            <p className="text-[10px] font-extrabold tracking-[0.2em] text-[#E9BC55]">
+                              {menuDescriptions[item.name]?.subtitle}
+                            </p>
+                          </div>
+
+                          <h3 className="text-lg font-bold tracking-tight text-white">
+                            Explore {item.name}
+                          </h3>
+
+                          <p className="mt-1.5 text-[11px] leading-5 text-[#99958C]">
+                            {menuDescriptions[item.name]?.description}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* NUMBERED MENU ITEMS */}
+                      <div className="space-y-1 p-3">
+                        {item.submenu.map((sub, index) => (
+                          <a
+                            key={sub}
+                            href={getSubmenuLink(item.name, sub)}
+                            onClick={closeMenus}
+                            className="premium-menu-item group flex min-h-[55px] items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 text-decoration-none hover:border-[#D6AE55]/20 hover:bg-gradient-to-r hover:from-[#D6AE55]/[0.12] hover:to-transparent"
+                          >
+                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#D6AE55]/15 bg-[#D6AE55]/[0.08] text-[10px] font-extrabold tracking-wide text-[#E9BC55] transition-all duration-300 group-hover:border-[#E9BC55]/50 group-hover:bg-[#E9BC55] group-hover:text-[#17120A]">
+                              {String(index + 1).padStart(2, "0")}
+                            </span>
+
+                            <span className="min-w-0 flex-1 text-[12px] font-semibold tracking-[0.01em] text-[#D5D2CA] transition-colors duration-300 group-hover:text-white">
+                              {sub}
+                            </span>
+
+                            <span className="translate-x-[-4px] text-sm text-[#E9BC55] opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100">
+                              ↗
+                            </span>
+                          </a>
+                        ))}
+                      </div>
+
+                      {/* DROPDOWN FOOTER */}
+                      <div className="flex items-center gap-2 border-t border-white/[0.08] bg-[#D6AE55]/[0.045] px-5 py-3.5">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#E9BC55] shadow-[0_0_10px_rgba(233,188,85,0.7)]" />
+                        <p className="text-[10px] font-medium tracking-wide text-[#AAA59B]">
+                          {menuDescriptions[item.name]?.footer}
+                        </p>
+                      </div>
                     </div>
                   </div>
                 )}
@@ -306,10 +395,11 @@ function Header() {
             );
           })}
 
+          {/* PROPOSAL BUTTON */}
           <a
             href="/contact"
             onClick={closeMenus}
-            className="shrink-0 rounded-lg bg-gradient-to-r from-yellow-300 to-yellow-500 px-5 py-3.5 text-xs font-black text-black shadow-lg transition hover:-translate-y-1"
+            className="shrink-0 rounded-lg bg-gradient-to-r from-[#F4CE68] via-[#F6BD35] to-[#EFAF19] px-5 py-3.5 text-xs font-black tracking-wide text-[#17120A] shadow-[0_5px_22px_rgba(226,177,55,0.16)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_28px_rgba(226,177,55,0.28)]"
           >
             Get a Proposal ↗
           </a>
@@ -322,7 +412,7 @@ function Header() {
             setMobileOpen((previous) => !previous);
             setMobileExpanded("");
           }}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-yellow-500/40 text-2xl text-yellow-400 transition hover:bg-yellow-400/10 lg:hidden"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#D6AE55]/40 text-2xl text-[#E9BC55] transition hover:bg-[#D6AE55]/10 lg:hidden"
           aria-label="Toggle navigation"
           aria-expanded={mobileOpen}
         >
@@ -332,17 +422,17 @@ function Header() {
 
       {/* MOBILE NAVIGATION */}
       {mobileOpen && (
-        <nav className="max-h-[calc(100dvh-82px)] overflow-y-auto overscroll-contain border-t border-yellow-500/20 bg-[#101010] px-4 pb-6 pt-2 shadow-2xl lg:hidden">
+        <nav className="max-h-[calc(100dvh-82px)] overflow-y-auto overscroll-contain border-t border-[#D6AE55]/20 bg-[#0D0D0D] px-4 pb-6 pt-3 shadow-2xl lg:hidden">
           {navigation.map((item) => {
             const isExpanded = mobileExpanded === item.name;
 
             return (
-              <div key={item.name} className="border-b border-white/10">
+              <div key={item.name} className="border-b border-white/[0.08]">
                 <div className="flex items-center justify-between gap-2">
                   <a
                     href={item.link}
                     onClick={closeMenus}
-                    className="block min-h-12 flex-1 py-4 text-sm font-semibold text-white transition hover:text-yellow-400"
+                    className="block min-h-12 flex-1 py-4 text-[13px] font-semibold tracking-wide text-white transition hover:text-[#E9BC55]"
                   >
                     {item.name}
                   </a>
@@ -351,14 +441,16 @@ function Header() {
                     <button
                       type="button"
                       onClick={() => toggleMobileSubmenu(item.name)}
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-yellow-400 transition hover:bg-yellow-400/10 ${
-                        isExpanded ? "bg-yellow-400/10" : ""
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[#E9BC55] transition hover:bg-[#D6AE55]/10 ${
+                        isExpanded ? "bg-[#D6AE55]/10" : ""
                       }`}
                       aria-label={`Toggle ${item.name} submenu`}
                       aria-expanded={isExpanded}
                     >
                       <svg
-                        className={`nav-arrow ${isExpanded ? "nav-arrow-open" : ""}`}
+                        className={`nav-arrow ${
+                          isExpanded ? "nav-arrow-open" : ""
+                        }`}
                         width="16"
                         height="16"
                         viewBox="0 0 24 24"
@@ -374,30 +466,57 @@ function Header() {
                   )}
                 </div>
 
-                {/* MOBILE AGENCY MEGA MENU */}
+                {/* MOBILE AGENCY MENU */}
                 {item.name === "Agency" && isExpanded && (
-                  <div className="mobile-submenu-enter mobile-agency-menu mb-4 max-h-[65vh] overflow-y-auto overscroll-contain rounded-xl border border-yellow-500/30 bg-[#101010]">
+                  <div className="mobile-submenu-enter mobile-agency-menu mb-4 max-h-[65vh] overflow-y-auto overscroll-contain rounded-xl border border-[#D6AE55]/30 bg-[#101010]">
                     <AgencyMegaMenu onNavigate={closeMenus} />
                   </div>
                 )}
 
-                {/* OTHER MOBILE SUBMENUS */}
+                {/* MOBILE PREMIUM SUBMENUS */}
                 {item.submenu && item.name !== "Agency" && isExpanded && (
-                  <div className="mobile-submenu-enter space-y-1 pb-4 pl-3">
-                    {item.submenu.map((sub, index) => (
-                      <a
-                        key={sub}
-                        href={getSubmenuLink(item.name, sub)}
-                        onClick={closeMenus}
-                        className="group flex items-center gap-3 rounded-lg px-3 py-3 text-xs text-gray-300 transition hover:bg-yellow-400/10 hover:text-yellow-400"
-                      >
-                        <span className="text-[10px] font-bold text-yellow-400">
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-                        <span className="flex-1">{sub}</span>
-                        <span className="text-yellow-400">↗</span>
-                      </a>
-                    ))}
+                  <div className="mobile-submenu-enter mb-4 overflow-hidden rounded-xl border border-[#D6AE55]/25 border-t-2 border-t-[#E9BC55] bg-[#101010]">
+                    <div className="border-b border-white/[0.08] bg-[#D6AE55]/[0.04] px-4 py-4">
+                      <div className="flex items-center gap-2">
+                        <span className="h-[2px] w-5 rounded-full bg-[#E9BC55]" />
+                        <p className="text-[10px] font-extrabold tracking-[0.18em] text-[#E9BC55]">
+                          {menuDescriptions[item.name]?.subtitle}
+                        </p>
+                      </div>
+
+                      <p className="mt-2 text-[11px] leading-5 text-[#99958C]">
+                        {menuDescriptions[item.name]?.description}
+                      </p>
+                    </div>
+
+                    <div className="space-y-1 p-2">
+                      {item.submenu.map((sub, index) => (
+                        <a
+                          key={sub}
+                          href={getSubmenuLink(item.name, sub)}
+                          onClick={closeMenus}
+                          className="group flex min-h-12 items-center gap-3 rounded-lg border border-transparent px-3 py-2.5 transition hover:border-[#D6AE55]/20 hover:bg-[#D6AE55]/[0.09]"
+                        >
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#D6AE55]/20 bg-[#D6AE55]/[0.08] text-[10px] font-extrabold text-[#E9BC55]">
+                            {String(index + 1).padStart(2, "0")}
+                          </span>
+
+                          <span className="min-w-0 flex-1 text-xs font-semibold text-[#D5D2CA] transition group-hover:text-white">
+                            {sub}
+                          </span>
+
+                          <span className="text-sm text-[#E9BC55] opacity-70">
+                            ↗
+                          </span>
+                        </a>
+                      ))}
+                    </div>
+
+                    <div className="border-t border-white/[0.08] px-4 py-3">
+                      <p className="text-[10px] text-[#AAA59B]">
+                        {menuDescriptions[item.name]?.footer}
+                      </p>
+                    </div>
                   </div>
                 )}
               </div>
@@ -408,7 +527,7 @@ function Header() {
           <a
             href="/contact"
             onClick={closeMenus}
-            className="mt-5 block rounded-lg bg-gradient-to-r from-yellow-300 to-yellow-500 px-5 py-4 text-center text-sm font-black text-black shadow-lg"
+            className="mt-5 block rounded-xl bg-gradient-to-r from-[#F4CE68] to-[#EFAF19] px-5 py-4 text-center text-sm font-black tracking-wide text-[#17120A] shadow-lg"
           >
             Get a Proposal ↗
           </a>

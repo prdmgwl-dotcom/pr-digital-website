@@ -4,37 +4,31 @@ const clients = [
   {
     name: "Karnataka Cafe",
     logo: "/images/clients/karnataka-cafe.png",
-    initials: "KC",
     color: "#e65b24",
   },
   {
     name: "Parth IAS Academy",
     logo: "/images/clients/parth-ias.png",
-    initials: "PI",
     color: "#d5a324",
   },
   {
     name: "Sparsh WebTech",
     logo: "/images/clients/sparsh-webtech.png",
-    initials: "SW",
     color: "#12C8F5",
   },
   {
     name: "Taste of Town",
     logo: "/images/clients/taste-of-town.png",
-    initials: "TT",
     color: "#dc6535",
   },
   {
     name: "Maa Bhawani Green Field Solar Energy",
     logo: "/images/clients/maa-bhawani-solar.png",
-    initials: "MB",
     color: "#23965a",
   },
   {
     name: "Vinodha Estates",
     logo: "/images/clients/vinodha-estates.png",
-    initials: "VE",
     color: "#c5a35a",
   },
 ];
@@ -43,27 +37,27 @@ const platforms = [
   {
     name: "WordPress",
     logo: "https://cdn.simpleicons.org/wordpress/21759B",
-    initials: "W",
+    color: "#21759B",
   },
   {
-    name: "AWS",
+    name: "AWS Partner",
     logo: "https://cdn.simpleicons.org/amazonaws/232F3E",
-    initials: "AWS",
+    color: "#232F3E",
   },
   {
-    name: "Shopify",
+    name: "Shopify Partners",
     logo: "https://cdn.simpleicons.org/shopify/7AB55C",
-    initials: "S",
+    color: "#7AB55C",
   },
   {
     name: "Hostinger",
     logo: "https://cdn.simpleicons.org/hostinger/673DE6",
-    initials: "H",
+    color: "#673DE6",
   },
   {
-    name: "Meta",
+    name: "Meta Business Partner",
     logo: "https://cdn.simpleicons.org/meta/0866FF",
-    initials: "M",
+    color: "#0866FF",
   },
 ];
 
@@ -71,31 +65,26 @@ const directories = [
   {
     name: "GwaliorOnline",
     logo: "/images/clients/gwalioronline.png",
-    initials: "GO",
     color: "#d6ad63",
   },
   {
     name: "Justdial",
     logo: "/images/clients/justdial.png",
-    initials: "JD",
     color: "#e4a900",
   },
   {
     name: "Trustpilot",
     logo: "/images/clients/trustpilot.png",
-    initials: "T",
     color: "#00a76f",
   },
   {
     name: "Sulekha",
     logo: "/images/clients/sulekha.png",
-    initials: "S",
     color: "#e44b43",
   },
   {
     name: "Clutch",
     logo: "/images/clients/clutch.png",
-    initials: "C",
     color: "#d6ad63",
   },
 ];
@@ -141,30 +130,20 @@ const capabilities = [
 function BrandLogo({ item }) {
   const [imageError, setImageError] = useState(false);
 
+  if (imageError || !item.logo) return null;
+
   return (
-    <div className="flex h-32 w-64 shrink-0 items-center justify-center px-8 md:w-80">
-      {imageError ? (
-        <div
-          className="flex h-16 w-16 items-center justify-center rounded-2xl text-xl font-black"
-          style={{
-            color: item.color || "#d6ad63",
-            backgroundColor: `${item.color || "#d6ad63"}18`,
-            border: `1px solid ${item.color || "#d6ad63"}55`,
-          }}
-          title={item.name}
-        >
-          {item.initials || item.name.slice(0, 2).toUpperCase()}
-        </div>
-      ) : (
+    <div className="flex h-[116px] w-[190px] shrink-0 items-center justify-center px-2 sm:w-[210px] sm:px-2.5">
+      <div className="group flex h-[94px] w-full items-center justify-center rounded-xl border border-slate-200/80 bg-white px-3 shadow-[0_4px_16px_rgba(15,23,42,0.045)] transition-all duration-300 hover:-translate-y-1 hover:border-[#d6ad63]/70 hover:shadow-[0_10px_24px_rgba(15,23,42,0.10)]">
         <img
           src={item.logo}
           alt={item.name}
           title={item.name}
           loading="lazy"
           onError={() => setImageError(true)}
-          className="h-auto max-h-16 w-auto max-w-[210px] object-contain transition duration-300 hover:scale-110"
+          className="h-[68px] w-[168px] object-contain transition-transform duration-300 group-hover:scale-[1.05]"
         />
-      )}
+      </div>
     </div>
   );
 }
@@ -187,7 +166,7 @@ function LogoTrack({ items, reverse = false }) {
 
 function LogoShowcase() {
   return (
-    <section className="overflow-hidden bg-white py-16">
+    <section className="overflow-hidden bg-gradient-to-b from-white via-[#fcfcfb] to-white py-16 md:py-20">
       <style>{`
         @keyframes logo-marquee {
           from { transform: translateX(0); }
@@ -220,7 +199,7 @@ function LogoShowcase() {
         </p>
       </div>
 
-      <div className="border-y border-gray-200 py-3">
+      <div className="border-y border-slate-200/80 bg-white py-4 md:py-5">
         <LogoTrack items={clients} />
       </div>
 
@@ -233,7 +212,7 @@ function LogoShowcase() {
         </h3>
       </div>
 
-      <div className="border-y border-gray-200 py-3">
+      <div className="border-y border-slate-200/80 bg-white py-4 md:py-5">
         <LogoTrack items={platforms} reverse />
       </div>
 
@@ -246,7 +225,7 @@ function LogoShowcase() {
         </h3>
       </div>
 
-      <div className="border-y border-gray-200 py-3">
+      <div className="border-y border-slate-200/80 bg-white py-4 md:py-5">
         <LogoTrack items={directories} />
       </div>
     </section>
