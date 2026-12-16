@@ -267,26 +267,192 @@ function TestimonialsSection() {
 }
 
 function ClientGrid() {
+  const [activeCategory, setActiveCategory] = useState("All");
+  const [currentPage, setCurrentPage] = useState(0);
+  const [showAll, setShowAll] = useState(false);
+
+  const pageSize = 6;
+
+  const categories = [
+    "All",
+    ...new Set(projects.map((client) => client.industry)),
+  ];
+
+  const filteredClients = useMemo(() => {
+    if (activeCategory === "All") return projects;
+
+    return projects.filter((client) => client.industry === activeCategory);
+  }, [activeCategory]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredClients.length / pageSize));
+
+  const visibleClients = showAll
+    ? filteredClients
+    : filteredClients.slice(
+        currentPage * pageSize,
+        currentPage * pageSize + pageSize,
+      );
+
+  const selectCategory = (category) => {
+    setActiveCategory(category);
+    setCurrentPage(0);
+    setShowAll(false);
+  };
+
+  const goToPrevious = () => {
+    setCurrentPage((page) => Math.max(0, page - 1));
+  };
+
+  const goToNext = () => {
+    setCurrentPage((page) => Math.min(totalPages - 1, page + 1));
+  };
+
   return (
-    <section className="bg-[#080808] px-5 py-16 text-white sm:px-8">
-      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-5 lg:grid-cols-3">
-        {projects.map((client) => (
-          <Link
-            key={client.slug}
-            to={`/clientele/success-stories/${client.slug}`}
-            className="group flex min-h-48 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#151515] p-6 text-center transition hover:-translate-y-1 hover:border-[#d9b75c]/60"
+    <section className="relative overflow-hidden bg-[#080808] px-4 py-14 text-white sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+      <div className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-[#d9b75c]/[0.07] blur-[100px]" />
+      <div className="pointer-events-none absolute -right-32 bottom-10 h-72 w-72 rounded-full bg-[#d9b75c]/[0.06] blur-[100px]" />
+
+      <div className="relative mx-auto max-w-7xl">
+        {/* Section heading */}
+        <div className="mb-9 text-center sm:mb-11">
+          <p className="text-[10px] font-extrabold uppercase tracking-[.3em] text-[#d9b75c] sm:text-xs">
+            Trusted By Businesses
+          </p>
+
+          <h2 className="mt-3 text-2xl font-black sm:text-3xl md:text-4xl">
+            OUR CLIENTS
+            <span className="text-[#e9c66c]">.</span>
+          </h2>
+
+          <p className="mx-auto mt-3 max-w-xl text-xs leading-6 text-white/50 sm:text-sm">
+            Brands and businesses we have had the opportunity to work with.
+          </p>
+        </div>
+
+        {/* Category filters */}
+        <div className="mb-8">
+          <div
+            className="flex flex-wrap items-center justify-center gap-2"
+            aria-label="Filter client logos by industry"
           >
-            <img
-              src={client.logo}
-              alt={`${client.name} logo`}
-              className="h-20 max-w-full object-contain"
-            />
-            <h2 className="mt-4 text-sm font-bold">{client.name}</h2>
-            <span className="mt-2 text-xs font-semibold text-[#d9b75c]">
-              View Case Study ↗
-            </span>
-          </Link>
-        ))}
+            {categories.map((category) => {
+              const selected = activeCategory === category;
+
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => selectCategory(category)}
+                  aria-pressed={selected}
+                  className={`rounded-full border px-3.5 py-2 text-[11px] font-semibold transition duration-200 sm:px-4 sm:text-xs ${
+                    selected
+                      ? "border-[#d9b75c] bg-[#d9b75c] text-[#111111] shadow-[0_5px_20px_rgba(217,183,92,.15)]"
+                      : "border-white/15 bg-white/[.035] text-white/65 hover:border-[#d9b75c]/60 hover:text-[#e9c66c]"
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Logo-only grid */}
+        {visibleClients.length > 0 ? (
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">
+            {visibleClients.map((client) => (
+              <div
+                key={client.slug}
+                className="group flex min-h-[126px] items-center justify-center rounded-2xl border border-white/10 bg-gradient-to-br from-[#191919] to-[#111111] p-4 shadow-[0_12px_35px_rgba(0,0,0,.18)] transition duration-300 hover:-translate-y-1 hover:border-[#d9b75c]/50 hover:bg-[#191811] sm:min-h-[158px] sm:rounded-[20px] sm:p-6 md:min-h-[175px]"
+                title={client.name}
+              >
+                <div className="flex h-[76px] w-full items-center justify-center overflow-hidden rounded-xl bg-white p-3 transition duration-300 group-hover:shadow-[0_0_24px_rgba(217,183,92,.10)] sm:h-[100px] sm:max-w-[260px] sm:p-4">
+                  <img
+                    src={client.logo}
+                    alt={`${client.name} logo`}
+                    loading="lazy"
+                    className="h-full w-full object-contain transition duration-300 group-hover:scale-[1.04]"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-2xl border border-white/10 bg-white/[.03] px-5 py-12 text-center text-sm text-white/55">
+            No client logos found in this category.
+          </div>
+        )}
+
+        {/* Pagination and View All controls */}
+        {filteredClients.length > 0 && (
+          <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:mt-10">
+            <div className="flex w-full flex-wrap items-center justify-center gap-3">
+              {!showAll && (
+                <>
+                  <button
+                    type="button"
+                    onClick={goToPrevious}
+                    disabled={currentPage === 0}
+                    aria-label="Previous client logos"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[.04] text-xl text-white transition hover:border-[#d9b75c] hover:bg-[#d9b75c] hover:text-black disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-white/15 disabled:hover:bg-white/[.04] disabled:hover:text-white sm:h-11 sm:w-11"
+                  >
+                    ‹
+                  </button>
+
+                  <span className="min-w-[76px] text-center text-xs font-semibold text-white/55">
+                    {currentPage + 1} / {totalPages}
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={goToNext}
+                    disabled={currentPage >= totalPages - 1}
+                    aria-label="Next client logos"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[.04] text-xl text-white transition hover:border-[#d9b75c] hover:bg-[#d9b75c] hover:text-black disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-white/15 disabled:hover:bg-white/[.04] disabled:hover:text-white sm:h-11 sm:w-11"
+                  >
+                    ›
+                  </button>
+                </>
+              )}
+
+              <button
+                type="button"
+                onClick={() => {
+                  setShowAll((value) => !value);
+                  setCurrentPage(0);
+                }}
+                aria-expanded={showAll}
+                className="rounded-full border border-[#d9b75c]/50 bg-[#d9b75c]/[.08] px-5 py-2.5 text-xs font-bold text-[#e9c66c] transition hover:border-[#d9b75c] hover:bg-[#d9b75c] hover:text-[#111111]"
+              >
+                {showAll ? "Show 6 at a Time" : "View All Logos"}
+              </button>
+            </div>
+
+            {!showAll && totalPages > 1 && (
+              <div className="flex items-center justify-center gap-1.5">
+                {Array.from({ length: totalPages }).map((_, index) => (
+                  <button
+                    key={index}
+                    type="button"
+                    onClick={() => setCurrentPage(index)}
+                    aria-label={`Go to logo page ${index + 1}`}
+                    aria-current={currentPage === index ? "page" : undefined}
+                    className={`h-1.5 rounded-full transition-all ${
+                      currentPage === index
+                        ? "w-7 bg-[#d9b75c]"
+                        : "w-1.5 bg-white/25 hover:bg-white/50"
+                    }`}
+                  />
+                ))}
+              </div>
+            )}
+
+            <p className="text-center text-[10px] text-white/35 sm:text-xs">
+              Showing {visibleClients.length} of {filteredClients.length} client
+              {filteredClients.length === 1 ? "" : "s"}
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );

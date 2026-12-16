@@ -133,15 +133,15 @@ function BrandLogo({ item }) {
   if (imageError || !item.logo) return null;
 
   return (
-    <div className="flex h-[116px] w-[190px] shrink-0 items-center justify-center px-2 sm:w-[210px] sm:px-2.5">
-      <div className="group flex h-[94px] w-full items-center justify-center rounded-xl border border-slate-200/80 bg-white px-3 shadow-[0_4px_16px_rgba(15,23,42,0.045)] transition-all duration-300 hover:-translate-y-1 hover:border-[#d6ad63]/70 hover:shadow-[0_10px_24px_rgba(15,23,42,0.10)]">
+    <div className="flex h-[142px] w-[250px] shrink-0 items-center justify-center px-4 sm:w-[285px] sm:px-6">
+      <div className="group flex h-[112px] w-full items-center justify-center rounded-2xl border border-slate-200/80 bg-white px-5 shadow-[0_5px_22px_rgba(15,23,42,0.055)] transition-all duration-300 hover:-translate-y-1 hover:border-[#d6ad63]/70 hover:shadow-[0_12px_30px_rgba(15,23,42,0.11)]">
         <img
           src={item.logo}
           alt={item.name}
           title={item.name}
           loading="lazy"
           onError={() => setImageError(true)}
-          className="h-[68px] w-[168px] object-contain transition-transform duration-300 group-hover:scale-[1.05]"
+          className="h-[76px] w-[190px] object-contain transition-transform duration-300 group-hover:scale-[1.06]"
         />
       </div>
     </div>

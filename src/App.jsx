@@ -6,6 +6,7 @@ import {
   useLocation,
 } from "react-router-dom";
 
+import Breadcrumbs from "./components/Breadcrumbs";
 import { useEffect } from "react";
 
 // Layout Components
@@ -19,6 +20,7 @@ import Testimonials from "./components/layout/Testimonials";
 import AcademySection from "./components/layout/Academy";
 import Clients from "./components/layout/Clients";
 import Footer from "./components/layout/Footer";
+import FloatingContactBar from "./components/layout/FloatingContactBar";
 
 // Main Pages
 import AgencyPage from "./pages/Agency";
@@ -111,7 +113,7 @@ function App() {
     <BrowserRouter>
       <ScrollToTop />
 
-      <div className="min-h-screen bg-[#080808] text-white">
+      <div className="min-h-screen bg-[#080808] pb-24 text-white md:pb-0">
         {/* GLOBAL HEADER */}
         <TopBar />
         <Header />
@@ -161,11 +163,14 @@ function App() {
 
           {/* PROJECTS */}
           <Route path="/projects" element={<ProjectsPage />} />
+
           <Route
             path="/projects/website-portfolio"
             element={<ProjectsPage />}
           />
+
           <Route path="/projects/ecommerce" element={<ProjectsPage />} />
+
           <Route
             path="/projects/marketing-case-studies"
             element={<ProjectsPage />}
@@ -200,6 +205,9 @@ function App() {
 
         {/* GLOBAL FOOTER */}
         <Footer />
+
+        {/* GLOBAL FLOATING CONTACT BAR */}
+        <FloatingContactBar />
       </div>
     </BrowserRouter>
   );
