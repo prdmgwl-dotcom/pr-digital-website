@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import AgencyMegaMenu from "./AgencyMegaMenu";
+import AcademyMegaMenu from "./AcademyMegaMenu";
 
 const navigation = [
   { name: "Home", link: "/" },
@@ -686,17 +687,42 @@ function Header() {
         }
       `}</style>
 
+        {/* PREMIUM EMAIL TOP STRIP: centered on desktop, compact on mobile */}
+        <div className="relative flex min-h-9 items-center justify-center border-b border-white/[0.06] bg-[#050505] px-3 py-2 sm:min-h-10">
+          <a
+            href="mailto:info@prdigitalmarketing.com"
+            className="inline-flex max-w-full items-center justify-center gap-2 rounded-full px-3 py-1 text-[10px] font-medium tracking-wide text-gray-300 transition hover:text-[#F2C45E] sm:text-xs"
+          >
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className="shrink-0 text-[#E9BC55]"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m4 7 8 6 8-6" />
+            </svg>
+            <span className="truncate">info@prdigitalmarketing.com</span>
+          </a>
+        </div>
+
         {/* HEADER BAR */}
         <div className="relative mx-auto flex max-w-[1450px] items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <Link
             to="/"
             onClick={closeMenus}
-            className="flex h-[58px] w-[145px] shrink-0 items-center sm:h-[70px] sm:w-[175px] lg:h-[86px] lg:w-[220px]"
+            className="flex h-[62px] w-[158px] shrink-0 items-center sm:h-[74px] sm:w-[190px] lg:h-[90px] lg:w-[230px]"
           >
             <img
               src="/images/pr-digital-logo.webp"
               alt="PR Digital Marketing Agency and Academy"
-              className="h-full w-full object-contain"
+              className="h-full w-full scale-[1.04] object-contain"
             />
           </Link>
 
@@ -719,7 +745,14 @@ function Header() {
                   <div className="flex items-center gap-1">
                     <Link
                       to={item.link}
-                      onClick={closeMenus}
+                      onClick={(event) => {
+                        if (item.name === "Academy") {
+                          event.preventDefault();
+                          toggleDesktopDropdown(item.name);
+                        } else {
+                          closeMenus();
+                        }
+                      }}
                       className={`relative py-5 text-[13px] font-bold transition ${
                         isOpen
                           ? "text-[#F2C45E]"
@@ -768,33 +801,43 @@ function Header() {
                     </div>
                   )}
 
-                  {/* OTHER DESKTOP DROPDOWNS */}
-                  {item.submenu && item.name !== "Agency" && isOpen && (
-                    <div className="premium-nav-dropdown absolute left-1/2 top-full z-[120] w-[320px] -translate-x-1/2 pt-3">
-                      <div className="overflow-hidden rounded-xl border border-[#D6AE55]/30 bg-[#101010] p-3 shadow-2xl">
-                        <p className="border-b border-white/10 px-3 pb-3 pt-2 text-[10px] font-bold uppercase tracking-[2px] text-[#E9BC55]">
-                          Explore {item.name}
-                        </p>
-
-                        {item.submenu.map((sub, index) => (
-                          <Link
-                            key={sub}
-                            to={getSubmenuLink(item.name, sub)}
-                            onClick={closeMenus}
-                            className="group flex items-center gap-3 rounded-lg px-3 py-3 text-xs text-gray-300 transition hover:translate-x-1 hover:bg-[#D6AE55]/10 hover:text-white"
-                          >
-                            <span className="text-[10px] font-bold text-[#E9BC55]">
-                              {String(index + 1).padStart(2, "0")}
-                            </span>
-                            <span className="flex-1">{sub}</span>
-                            <span className="text-[#E9BC55] opacity-0 group-hover:opacity-100">
-                              ↗
-                            </span>
-                          </Link>
-                        ))}
-                      </div>
+                  {/* DESKTOP ACADEMY DROPDOWN: SCREENSHOT-STYLE PANEL */}
+                  {item.name === "Academy" && isOpen && (
+                    <div className="premium-nav-dropdown absolute left-1/2 top-full z-[120] w-[min(320px,calc(100vw-24px))] -translate-x-1/2 pt-0">
+                      <AcademyMegaMenu onNavigate={closeMenus} />
                     </div>
                   )}
+
+                  {/* OTHER DESKTOP DROPDOWNS */}
+                  {item.submenu &&
+                    item.name !== "Agency" &&
+                    item.name !== "Academy" &&
+                    isOpen && (
+                      <div className="premium-nav-dropdown absolute left-1/2 top-full z-[120] w-[320px] -translate-x-1/2 pt-3">
+                        <div className="overflow-hidden rounded-xl border border-[#D6AE55]/30 bg-[#101010] p-3 shadow-2xl">
+                          <p className="border-b border-white/10 px-3 pb-3 pt-2 text-[10px] font-bold uppercase tracking-[2px] text-[#E9BC55]">
+                            Explore {item.name}
+                          </p>
+
+                          {item.submenu.map((sub, index) => (
+                            <Link
+                              key={sub}
+                              to={getSubmenuLink(item.name, sub)}
+                              onClick={closeMenus}
+                              className="group flex items-center gap-3 rounded-lg px-3 py-3 text-xs text-gray-300 transition hover:translate-x-1 hover:bg-[#D6AE55]/10 hover:text-white"
+                            >
+                              <span className="text-[10px] font-bold text-[#E9BC55]">
+                                {String(index + 1).padStart(2, "0")}
+                              </span>
+                              <span className="flex-1">{sub}</span>
+                              <span className="text-[#E9BC55] opacity-0 group-hover:opacity-100">
+                                ↗
+                              </span>
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                 </div>
               );
             })}
@@ -963,7 +1006,14 @@ function Header() {
                   <div className="flex items-center justify-between gap-2">
                     <Link
                       to={item.link}
-                      onClick={closeMenus}
+                      onClick={(event) => {
+                        if (item.name === "Academy") {
+                          event.preventDefault();
+                          toggleMobileSubmenu(item.name);
+                        } else {
+                          closeMenus();
+                        }
+                      }}
                       className="flex min-h-12 flex-1 items-center py-3 text-sm font-semibold text-white transition hover:text-[#E9BC55]"
                     >
                       {item.name}
@@ -1003,25 +1053,35 @@ function Header() {
                     </div>
                   )}
 
-                  {/* OTHER MOBILE SUBMENUS */}
-                  {item.submenu && item.name !== "Agency" && isExpanded && (
-                    <div className="mb-4 overflow-hidden rounded-xl border border-[#D6AE55]/25 bg-[#101010] p-2">
-                      {item.submenu.map((sub, index) => (
-                        <Link
-                          key={sub}
-                          to={getSubmenuLink(item.name, sub)}
-                          onClick={closeMenus}
-                          className="flex min-h-12 items-center gap-3 rounded-lg px-3 py-3 text-xs font-medium text-gray-300 transition hover:bg-[#D6AE55]/10 hover:text-white"
-                        >
-                          <span className="text-[10px] font-bold text-[#E9BC55]">
-                            {String(index + 1).padStart(2, "0")}
-                          </span>
-                          <span className="flex-1">{sub}</span>
-                          <span className="text-[#E9BC55]">↗</span>
-                        </Link>
-                      ))}
+                  {/* MOBILE ACADEMY DROPDOWN: TAP TO EXPAND */}
+                  {item.name === "Academy" && isExpanded && (
+                    <div className="premium-nav-dropdown mb-4 w-full">
+                      <AcademyMegaMenu onNavigate={closeMenus} mobile />
                     </div>
                   )}
+
+                  {/* OTHER MOBILE SUBMENUS */}
+                  {item.submenu &&
+                    item.name !== "Agency" &&
+                    item.name !== "Academy" &&
+                    isExpanded && (
+                      <div className="mb-4 overflow-hidden rounded-xl border border-[#D6AE55]/25 bg-[#101010] p-2">
+                        {item.submenu.map((sub, index) => (
+                          <Link
+                            key={sub}
+                            to={getSubmenuLink(item.name, sub)}
+                            onClick={closeMenus}
+                            className="flex min-h-12 items-center gap-3 rounded-lg px-3 py-3 text-xs font-medium text-gray-300 transition hover:bg-[#D6AE55]/10 hover:text-white"
+                          >
+                            <span className="text-[10px] font-bold text-[#E9BC55]">
+                              {String(index + 1).padStart(2, "0")}
+                            </span>
+                            <span className="flex-1">{sub}</span>
+                            <span className="text-[#E9BC55]">↗</span>
+                          </Link>
+                        ))}
+                      </div>
+                    )}
                 </div>
               );
             })}

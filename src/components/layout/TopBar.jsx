@@ -1,32 +1,29 @@
-function TopBar() {
-  return (
-    <div className="hidden border-b border-white/10 bg-[#050505] text-white md:block">
-      <div className="mx-auto grid max-w-[1300px] grid-cols-3 items-center px-6 py-3">
-        {/* Email */}
-        <div className="flex items-center gap-2 text-xs">
-          <span className="text-yellow-400">✉</span>
+import React from "react";
 
-          <a
-            href="mailto:info@prdigitalmarketing.com"
-            className="transition hover:text-yellow-400"
-          >
-            info@prdigitalmarketing.com
-          </a>
-        </div>
+export default function TopBar() {
+  return (
+    <div className="w-full border-b border-white/10 bg-black text-white">
+      <div className="mx-auto flex w-full max-w-[1450px] flex-wrap items-center justify-between gap-x-3 gap-y-2 px-3 py-2 sm:px-5 md:px-8">
+        {/* Email */}
+        <a
+          href="mailto:info@prdigitalmarketing.com"
+          className="flex items-center gap-1.5 text-[10px] text-white transition hover:text-yellow-400 sm:text-xs md:text-sm"
+        >
+          <span className="text-yellow-400">✉</span>
+          <span className="whitespace-nowrap">info@prdigitalmarketing.com</span>
+        </a>
 
         {/* Center Tagline */}
-        <div className="text-center text-[11px] font-bold tracking-widest text-yellow-400">
+        <div className="order-3 w-full text-center text-[9px] font-extrabold tracking-[1px] text-yellow-400 sm:order-none sm:w-auto sm:text-[10px] md:text-xs md:tracking-[2px]">
           DIGITAL GROWTH. REAL RESULTS.
         </div>
 
-        {/* Social */}
-        <div className="text-right text-xs">
-          <span className="mr-2 text-yellow-400">◎</span>
-          <span>Follow Us</span>
+        {/* Follow Us */}
+        <div className="flex items-center gap-1.5 text-[10px] sm:text-xs md:text-sm">
+          <span className="text-yellow-400">◎</span>
+          <span className="whitespace-nowrap">Follow Us</span>
         </div>
       </div>
     </div>
   );
 }
-
-export default TopBar;

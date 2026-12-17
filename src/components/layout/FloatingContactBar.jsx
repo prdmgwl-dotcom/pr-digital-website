@@ -13,17 +13,11 @@ function PhoneIcon() {
   return (
     <svg
       viewBox="0 0 24 24"
+      className="h-5 w-5 shrink-0"
+      fill="currentColor"
       aria-hidden="true"
-      className="h-[18px] w-[18px]"
-      fill="none"
     >
-      <path
-        d="M5.2 3.8h3.1l1.5 4-2 1.6a15.2 15.2 0 0 0 6.8 6.8l1.6-2 4 1.5v3.1c0 .8-.7 1.5-1.5 1.5C10 20.3 3.7 14 3.7 5.3c0-.8.7-1.5 1.5-1.5Z"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.56 3.57.56a1 1 0 011 1v3.5a1 1 0 01-1 1C10.61 21 3 13.39 3 4.5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.24.19 2.45.56 3.57a1 1 0 01-.24 1.02l-2.2 2.2z" />
     </svg>
   );
 }
@@ -32,21 +26,11 @@ function WhatsAppIcon() {
   return (
     <svg
       viewBox="0 0 24 24"
+      className="h-5 w-5 shrink-0"
+      fill="currentColor"
       aria-hidden="true"
-      className="h-[19px] w-[19px]"
-      fill="none"
     >
-      <path
-        d="M20 11.7a8.1 8.1 0 0 1-11.9 7.1L4 20l1.2-4A8.1 8.1 0 1 1 20 11.7Z"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M9 8.3c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.2.2-.2.4 0 .7.5.8 1.2 1.5 2 2 .3.2.5.2.7 0l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .4-.2 1-.6 1.3-.4.4-1 .6-1.6.5-1-.1-2.3-.8-3.6-2-1.3-1.2-2.1-2.5-2.3-3.5-.1-.7.1-1.3.5-1.8Z"
-        fill="currentColor"
-      />
+      <path d="M20.52 3.48A11.82 11.82 0 0012.1 0C5.55 0 .22 5.33.22 11.88c0 2.1.55 4.16 1.6 5.97L.12 24l6.3-1.65a11.85 11.85 0 005.68 1.45h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.23-6.15-3.47-8.44zM12.1 21.8a9.9 9.9 0 01-5.05-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.88 9.88 0 01-1.52-5.29c0-5.46 4.45-9.91 9.92-9.91 2.65 0 5.14 1.03 7.01 2.9a9.86 9.86 0 012.9 7.01c0 5.47-4.45 9.92-9.92 9.92zm5.44-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.09 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
     </svg>
   );
 }
@@ -55,16 +39,16 @@ function MailIcon() {
   return (
     <svg
       viewBox="0 0 24 24"
-      aria-hidden="true"
-      className="h-[17px] w-[17px]"
+      className="h-4 w-4 shrink-0"
       fill="none"
+      aria-hidden="true"
     >
       <rect
         x="3"
         y="5"
         width="18"
         height="14"
-        rx="2.2"
+        rx="2"
         stroke="currentColor"
         strokeWidth="1.7"
       />
@@ -79,27 +63,17 @@ function MailIcon() {
   );
 }
 
-function ActionLink({ href, label, icon, kind }) {
-  const isWhatsApp = kind === "whatsapp";
-
+function FlashButton({ href, label, icon, type }) {
   return (
     <a
       href={href}
       aria-label={label}
-      className={[
-        "group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full px-5",
-        "text-[13px] font-bold tracking-[.01em] shadow-[0_5px_18px_rgba(0,0,0,.18)]",
-        "transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_9px_26px_rgba(0,0,0,.28)]",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C66F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111]",
-        isWhatsApp
-          ? "bg-[#20C875] text-[#062014] hover:bg-[#39dc8b]"
-          : "bg-gradient-to-r from-[#F2D47F] to-[#D7AE50] text-[#191408] hover:brightness-105",
-      ].join(" ")}
+      className={`flash-contact-button ${type} group`}
     >
-      <span className="transition-transform duration-200 group-hover:scale-110">
-        {icon}
-      </span>
-      <span>{label}</span>
+      <span className="flash-icon">{icon}</span>
+      <span className="flash-divider" />
+      <span className="flash-label">{label}</span>
+      <span className="flash-arrow">→</span>
     </a>
   );
 }
@@ -107,72 +81,212 @@ function ActionLink({ href, label, icon, kind }) {
 export default function FloatingContactBar() {
   return (
     <>
-      {/* Desktop: compact floating contact dock, fixed to the viewport */}
+      <style>{`
+        .flash-contact-button {
+          position: relative;
+          isolation: isolate;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 9px;
+          min-width: 0;
+          min-height: 52px;
+          padding: 10px 14px;
+          border-radius: 9999px;
+          overflow: hidden;
+          text-decoration: none;
+          font-size: 14px;
+          font-weight: 800;
+          white-space: nowrap;
+          transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+        .flash-contact-button:hover {
+          transform: translateY(-2px);
+        }
+
+        .flash-contact-button::before {
+          content: "";
+          position: absolute;
+          inset: -2px;
+          z-index: -1;
+          background: linear-gradient(
+            110deg,
+            transparent 10%,
+            rgba(255,255,255,.08) 30%,
+            rgba(255,255,255,.95) 48%,
+            rgba(255,255,255,.2) 56%,
+            transparent 75%
+          );
+          transform: translateX(-150%);
+          animation: contactFlash 3s ease-in-out infinite;
+        }
+
+        .flash-contact-button::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          pointer-events: none;
+          z-index: -1;
+        }
+
+        .flash-call {
+          color: #fff;
+          background: linear-gradient(
+            135deg,
+            #182333,
+            #66758d,
+            #101722
+          );
+          border: 1px solid rgba(255,255,255,.85);
+          box-shadow:
+            0 0 8px rgba(255,255,255,.65),
+            0 0 20px rgba(198,218,255,.35),
+            inset 0 0 12px rgba(255,255,255,.16);
+        }
+
+        .flash-call::after {
+          box-shadow: inset 0 0 10px rgba(255,255,255,.35);
+        }
+
+        .flash-whatsapp {
+          color: #fff;
+          background: linear-gradient(
+            135deg,
+            #063e20,
+            #09a94e,
+            #032d18
+          );
+          border: 1px solid rgba(116,255,176,.95);
+          box-shadow:
+            0 0 8px rgba(0,255,110,.7),
+            0 0 22px rgba(0,255,110,.4),
+            inset 0 0 12px rgba(255,255,255,.15);
+        }
+
+        .flash-whatsapp::before {
+          background: linear-gradient(
+            110deg,
+            transparent 10%,
+            rgba(255,255,255,.12) 30%,
+            rgba(255,255,255,.95) 48%,
+            rgba(255,255,255,.25) 56%,
+            transparent 75%
+          );
+        }
+
+        .flash-icon {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .flash-divider {
+          width: 1px;
+          height: 24px;
+          background: rgba(255,255,255,.7);
+        }
+
+        .flash-label {
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .flash-arrow {
+          font-size: 19px;
+          line-height: 1;
+          opacity: .9;
+        }
+
+        @keyframes contactFlash {
+          0%, 15% {
+            transform: translateX(-150%);
+          }
+
+          65%, 100% {
+            transform: translateX(150%);
+          }
+        }
+
+        @media (max-width: 380px) {
+          .flash-contact-button {
+            gap: 6px;
+            min-height: 48px;
+            padding: 9px 8px;
+            font-size: 12px;
+          }
+
+          .flash-contact-button .flash-icon svg {
+            width: 17px;
+            height: 17px;
+          }
+
+          .flash-divider {
+            height: 20px;
+          }
+
+          .flash-arrow {
+            font-size: 16px;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .flash-contact-button::before {
+            animation: none;
+          }
+
+          .flash-contact-button {
+            transition: none;
+          }
+        }
+      `}</style>
+
+      {/* Desktop Contact Dock */}
       <aside
         aria-label="Quick contact"
-        className="fixed bottom-7 right-7 z-[90] hidden items-center gap-2 rounded-full border border-white/10 bg-[#101113]/90 p-2 shadow-[0_14px_45px_rgba(0,0,0,.38)] backdrop-blur-xl md:flex"
+        className="fixed bottom-6 right-6 z-[9999] hidden items-center gap-2 rounded-full border border-white/10 bg-[#101113]/95 p-2 shadow-[0_14px_45px_rgba(0,0,0,.45)] backdrop-blur-xl md:flex"
       >
-        <span className="ml-3 mr-1 hidden flex-col lg:flex">
-          <span className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#E7C36E]">
-            Connect with us
-          </span>
-          <span className="mt-0.5 text-[10px] text-white/55">
-            {PHONE_DISPLAY}
-          </span>
-        </span>
+        {/* Phone Number and Email Removed */}
 
-        <ActionLink
+        <FlashButton
           href={`tel:${PHONE_LINK}`}
           label="Call Now"
           icon={<PhoneIcon />}
-          kind="call"
-        />
-        <ActionLink
-          href={`https://wa.me/${WHATSAPP_LINK}?text=${whatsappMessage}`}
-          label="WhatsApp"
-          icon={<WhatsAppIcon />}
-          kind="whatsapp"
+          type="flash-call"
         />
 
-        <a
-          href={`mailto:${EMAIL}`}
-          aria-label={`Email ${EMAIL}`}
-          title={EMAIL}
-          className="mr-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[.07] text-white/75 transition hover:border-[#E7C36E]/50 hover:bg-white/[.13] hover:text-[#E7C36E]"
-        >
-          <MailIcon />
-        </a>
+        <FlashButton
+          href={`https://wa.me/${WHATSAPP_LINK}?text=${whatsappMessage}`}
+          label="WhatsApp Us"
+          icon={<WhatsAppIcon />}
+          type="flash-whatsapp"
+        />
       </aside>
 
-      {/* Mobile: fixed bottom bar; stays visible while the page scrolls */}
+      {/* Mobile Responsive Bottom Bar */}
       <nav
-        aria-label="Quick contact actions"
-        className="fixed inset-x-0 bottom-0 z-[90] border-t border-[#D8B45D]/25 bg-[#101113]/95 px-3 pt-2.5 shadow-[0_-10px_32px_rgba(0,0,0,.32)] backdrop-blur-xl md:hidden"
-        style={{ paddingBottom: "max(env(safe-area-inset-bottom), 10px)" }}
+        aria-label="Mobile contact actions"
+        className="fixed inset-x-0 bottom-0 z-[99999] block border-t border-white/15 bg-[#090b0e]/95 px-2.5 pt-3 shadow-[0_-8px_30px_rgba(0,0,0,.55)] backdrop-blur-xl md:hidden"
+        style={{
+          paddingBottom: "max(env(safe-area-inset-bottom), 10px)",
+        }}
       >
-        <div className="mx-auto grid max-w-xl grid-cols-2 gap-2">
-          <a
+        <div className="mx-auto grid w-full max-w-[500px] grid-cols-2 gap-2">
+          <FlashButton
             href={`tel:${PHONE_LINK}`}
-            className="flex min-h-[49px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#F2D47F] to-[#D7AE50] px-3 text-[12px] font-extrabold text-[#191408] shadow-lg transition active:scale-[.98]"
-          >
-            <PhoneIcon />
-            <span>Call Now</span>
-          </a>
-          <a
+            label="Call Now"
+            icon={<PhoneIcon />}
+            type="flash-call"
+          />
+
+          <FlashButton
             href={`https://wa.me/${WHATSAPP_LINK}?text=${whatsappMessage}`}
-            className="flex min-h-[49px] items-center justify-center gap-2 rounded-full bg-[#20C875] px-3 text-[12px] font-extrabold text-[#062014] shadow-lg transition active:scale-[.98]"
-          >
-            <WhatsAppIcon />
-            <span>WhatsApp</span>
-          </a>
+            label="WhatsApp Us"
+            icon={<WhatsAppIcon />}
+            type="flash-whatsapp"
+          />
         </div>
-        <a
-          href={`mailto:${EMAIL}`}
-          className="mx-auto mt-1.5 flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-medium text-white/60 transition hover:text-[#E7C36E]"
-        >
-          <MailIcon />
-          <span>{EMAIL}</span>
-        </a>
       </nav>
     </>
   );

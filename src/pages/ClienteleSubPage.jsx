@@ -1,296 +1,708 @@
-import { useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
+import { useMemo, useState } from "react";
 
-const reviews = [
+/* =========================================
+   CLIENT LOGOS
+========================================= */
+
+const clients = [
   {
-    name: "Dr Nikhil Chugh",
-    initial: "N",
-    time: "1 year ago",
-    review: "Very professional and creative web designer highly recommend",
+    name: "Karnataka Cafe",
+    logo: "/images/clients/karnataka-cafe.png",
+    category: "Food & Beverage",
+    industry: "Food & Beverage",
+    city: "Gwalior",
+    color: "#e65b24",
   },
   {
-    name: "Kajal Saini",
-    initial: "K",
-    time: "1 year ago",
-    review:
-      "As a digital marketer in Gwalior, Sparsh uses smart, data-driven strategies.",
+    name: "Parth IAS Academy",
+    logo: "/images/clients/parth-ias.png",
+    category: "Education",
+    industry: "Education & Coaching",
+    city: "Gwalior",
+    color: "#d5a324",
   },
   {
-    name: "Narender Saini",
-    initial: "N",
-    time: "1 year ago",
-    review:
-      "This digital marketing company in Gwalior takes a very personalized approach",
+    name: "Sparsh WebTech",
+    logo: "/images/clients/sparsh-webtech.png",
+    category: "Technology",
+    industry: "Technology & Web Development",
+    city: "Gwalior",
+    color: "#12C8F5",
   },
   {
-    name: "Arun Saini",
-    initial: "A",
-    time: "1 year ago",
-    review:
-      "For a website designer in Gwalior, Sparsh is highly skilled and easy to communicate with.",
+    name: "Taste of Town",
+    logo: "/images/clients/taste-of-town.png",
+    category: "Food & Beverage",
+    industry: "Restaurant",
+    city: "Damoh",
+    color: "#dc6535",
   },
   {
-    name: "Mukesh Kumar",
-    initial: "M",
-    time: "1 year ago",
-    review:
-      "As a digital marketer in Gwalior, Sparsh helped you to grow your website traffic.",
+    name: "Maa Bhawani Green Field Solar Energy",
+    logo: "/images/clients/maa-bhawani-solar.png",
+    category: "Others",
+    industry: "Solar & Renewable Energy",
+    city: "Gwalior",
+    color: "#23965a",
+  },
+  {
+    name: "Vinodha Estates",
+    logo: "/images/clients/vinodha-estates.png",
+    category: "Real Estate",
+    industry: "Real Estate",
+    city: "Gwalior",
+    color: "#c5a35a",
+  },
+  {
+    name: "Gro Media Agency",
+    category: "Technology",
+    industry: "Digital Media",
+    city: "Gwalior",
+    color: "#ffc900",
+  },
+  {
+    name: "Gravitas Edge Consulting",
+    category: "Professional Services",
+    industry: "Consulting",
+    city: "Hyderabad",
+    color: "#ffc900",
+  },
+  {
+    name: "Praction Networks",
+    category: "Technology",
+    industry: "Networking",
+    city: "Noida",
+    color: "#ffc900",
+  },
+  {
+    name: "Bit Fiber",
+    category: "Technology",
+    industry: "Technology",
+    city: "Noida",
+    color: "#ffc900",
+  },
+  {
+    name: "Pluss",
+    category: "Healthcare",
+    industry: "Healthcare",
+    city: "Noida",
+    color: "#ffc900",
+  },
+  {
+    name: "Qurvii",
+    category: "Others",
+    industry: "Business Partner",
+    city: "Noida",
+    color: "#ffc900",
+  },
+  {
+    name: "Rarra",
+    category: "Retail & Lifestyle",
+    industry: "Brand Partner",
+    city: "",
+    color: "#ffc900",
+  },
+  {
+    name: "Avnikk",
+    category: "Retail & Lifestyle",
+    industry: "Brand Partner",
+    city: "",
+    color: "#ffc900",
+  },
+  {
+    name: "Go Boujee Lifestyle",
+    category: "Retail & Lifestyle",
+    industry: "Lifestyle",
+    city: "Mumbai",
+    color: "#ffc900",
+  },
+  {
+    name: "Adrak Cha",
+    category: "Food & Beverage",
+    industry: "Food & Beverage",
+    city: "Gwalior",
+    color: "#ffc900",
+  },
+  {
+    name: "Royal Pet Mart",
+    category: "Retail & Lifestyle",
+    industry: "Pet Care",
+    city: "Gwalior",
+    color: "#ffc900",
+  },
+  {
+    name: "KLM Hospital",
+    category: "Healthcare",
+    industry: "Hospital",
+    city: "Gwalior",
+    color: "#ffc900",
+  },
+  {
+    name: "KLM Spine Clinic",
+    category: "Healthcare",
+    industry: "Clinic",
+    city: "Gwalior",
+    color: "#ffc900",
+  },
+  {
+    name: "KLM Eye Clinic",
+    category: "Healthcare",
+    industry: "Clinic",
+    city: "Gwalior",
+    color: "#ffc900",
+  },
+  {
+    name: "LN Hospital",
+    category: "Healthcare",
+    industry: "Hospital",
+    city: "Gwalior",
+    color: "#ffc900",
+  },
+  {
+    name: "Dr. Devaliya Clinic",
+    category: "Healthcare",
+    industry: "Clinic",
+    city: "Gwalior",
+    color: "#ffc900",
+  },
+  {
+    name: "WFCC – Dr. Yogita Verma",
+    category: "Healthcare",
+    industry: "Healthcare",
+    city: "Gwalior",
+    color: "#ffc900",
+  },
+  {
+    name: "K2 Farms",
+    category: "Others",
+    industry: "Agriculture",
+    city: "Gwalior",
+    color: "#ffc900",
+  },
+  {
+    name: "Udderly Fresh Dairy",
+    category: "Food & Beverage",
+    industry: "Dairy",
+    city: "Tekanpur",
+    color: "#ffc900",
+  },
+  {
+    name: "Shiv Siddh Park",
+    category: "Real Estate",
+    industry: "Real Estate",
+    city: "Gwalior",
+    color: "#ffc900",
+  },
+  {
+    name: "Krishnani Developers",
+    category: "Real Estate",
+    industry: "Real Estate",
+    city: "Guna",
+    color: "#ffc900",
+  },
+  {
+    name: "Shri Krishnani Sea View",
+    category: "Real Estate",
+    industry: "Real Estate",
+    city: "Gokarna, Karnataka",
+    color: "#ffc900",
+  },
+  {
+    name: "Shanti Heritage",
+    category: "Real Estate",
+    industry: "Real Estate",
+    city: "Guna",
+    color: "#ffc900",
+  },
+  {
+    name: "Shri Ramacharya Wellness",
+    category: "Healthcare",
+    industry: "Wellness",
+    city: "Mauranipur",
+    color: "#ffc900",
+  },
+  {
+    name: "PrintDeer 360",
+    category: "Retail & Lifestyle",
+    industry: "Corporate Gifting",
+    city: "Gwalior",
+    color: "#ffc900",
+  },
+  {
+    name: "Urban Ortho",
+    category: "Healthcare",
+    industry: "Orthopedics",
+    city: "Bhopal",
+    color: "#ffc900",
+  },
+  {
+    name: "Shri Ram Dental Depot",
+    category: "Healthcare",
+    industry: "Dental Supplies",
+    city: "Gwalior",
+    color: "#ffc900",
+  },
+  {
+    name: "Ved Trade Academy",
+    category: "Education",
+    industry: "Training",
+    city: "Gwalior",
+    color: "#ffc900",
+  },
+  {
+    name: "Future Line Trading Institute",
+    category: "Education",
+    industry: "Training",
+    city: "Gwalior",
+    color: "#ffc900",
+  },
+  {
+    name: "Zint",
+    category: "Retail & Lifestyle",
+    industry: "Brand Partner",
+    city: "Gwalior",
+    color: "#ffc900",
+  },
+  {
+    name: "Apresbath Products",
+    category: "Retail & Lifestyle",
+    industry: "Bathroom Products",
+    city: "Gwalior",
+    color: "#ffc900",
+  },
+  {
+    name: "Green Ways Infra",
+    category: "Real Estate",
+    industry: "Infrastructure",
+    city: "Malanpur, Gwalior",
+    color: "#ffc900",
+  },
+  {
+    name: "Healing Solutions",
+    category: "Healthcare",
+    industry: "Healthcare",
+    city: "Gwalior",
+    color: "#ffc900",
+  },
+  {
+    name: "Recruite Belief",
+    category: "Professional Services",
+    industry: "Recruitment",
+    city: "",
+    color: "#ffc900",
+  },
+  {
+    name: "Dunhill",
+    category: "Others",
+    industry: "Brand Partner",
+    city: "",
+    color: "#ffc900",
+  },
+  {
+    name: "SanskritiSetu",
+    category: "Education",
+    industry: "Education",
+    city: "",
+    color: "#ffc900",
+  },
+  {
+    name: "Ashi Sales",
+    category: "Retail & Lifestyle",
+    industry: "Sales & Distribution",
+    city: "",
+    color: "#ffc900",
+  },
+  {
+    name: "KH2 Digital",
+    category: "Technology",
+    industry: "Digital Services",
+    city: "Indore",
+    color: "#ffc900",
+  },
+  {
+    name: "Dim Dense",
+    category: "Others",
+    industry: "Brand Partner",
+    city: "Moradabad",
+    color: "#ffc900",
+  },
+  {
+    name: "Indicore",
+    category: "Technology",
+    industry: "Business",
+    city: "Gwalior",
+    color: "#ffc900",
+  },
+  {
+    name: "Ayansi Arts",
+    category: "Retail & Lifestyle",
+    industry: "Arts & Creative",
+    city: "Gwalior",
+    color: "#ffc900",
+  },
+  {
+    name: "Prime Arc",
+    category: "Professional Services",
+    industry: "Business",
+    city: "Chandigarh",
+    color: "#ffc900",
+  },
+  {
+    name: "Elite Canada",
+    category: "Professional Services",
+    industry: "Brand Partner",
+    city: "",
+    color: "#ffc900",
+  },
+  {
+    name: "Home Cleaning",
+    category: "Professional Services",
+    industry: "Home Services",
+    city: "Shivpuri",
+    color: "#ffc900",
+  },
+  {
+    name: "Vedixam",
+    category: "Education",
+    industry: "Education",
+    city: "Delhi",
+    color: "#ffc900",
+  },
+  {
+    name: "Very Essential",
+    category: "Retail & Lifestyle",
+    industry: "Retail",
+    city: "Indore",
+    color: "#ffc900",
+  },
+  {
+    name: "Think For Travel",
+    category: "Professional Services",
+    industry: "Travel",
+    city: "Indore",
+    color: "#ffc900",
+  },
+  {
+    name: "Mannu Walia Auto Repair",
+    category: "Professional Services",
+    industry: "Automobile",
+    city: "Gwalior",
+    color: "#ffc900",
+  },
+  {
+    name: "Kaam Wale Expert",
+    category: "Professional Services",
+    industry: "Home Services",
+    city: "Gwalior",
+    color: "#ffc900",
+  },
+  {
+    name: "Sankat Mochan Physiotherapy",
+    category: "Healthcare",
+    industry: "Physiotherapy",
+    city: "Gwalior",
+    color: "#ffc900",
+  },
+  {
+    name: "Trinity",
+    category: "Others",
+    industry: "Brand Partner",
+    city: "Gwalior",
+    color: "#ffc900",
+  },
+  {
+    name: "Junaid Traders",
+    category: "Retail & Lifestyle",
+    industry: "Trading",
+    city: "Hardoi",
+    color: "#ffc900",
+  },
+  {
+    name: "Shri Ramjanki Sanitary Wares",
+    category: "Retail & Lifestyle",
+    industry: "Sanitary Wares",
+    city: "Bhind",
+    color: "#ffc900",
   },
 ];
 
-const projects = [
+/* =========================================
+   INDUSTRIES
+========================================= */
+
+const industries = [
+  "Food & Restaurants",
+  "Education & Coaching",
+  "Real Estate",
+  "Solar & Renewable Energy",
+  "Retail & eCommerce",
+  "Professional Services",
+  "Healthcare",
+  "Technology & Software",
+];
+
+/* =========================================
+   SUCCESS STORIES DATA
+   Add verified results when available.
+========================================= */
+
+const successStories = [
   {
     slug: "karnataka-cafe",
     name: "Karnataka Cafe",
-    industry: "Food & Restaurant",
-    number: "01",
     logo: "/images/clients/karnataka-cafe.png",
-    summary:
+    industry: "Food & Restaurant",
+    overview:
       "A food and restaurant brand focused on presenting its South Indian food offerings through a clear digital identity and engaging online communication.",
+    feedback:
+      "The project focuses on creative presentation, consistent brand communication and making the restaurant's digital presence more engaging.",
     challenge:
-      "Present the restaurant's South Indian food range with a consistent and recognisable digital presence.",
+      "Presenting the restaurant's food offerings and brand identity consistently across digital platforms.",
     solution:
-      "A cohesive visual communication approach across social media, creative design and brand-led content.",
+      "A coordinated digital approach using creative content, social media communication and online brand presentation.",
     services: [
       "Social Media Marketing",
       "Creative Designing",
-      "Brand Communication",
+      "Brand Promotion",
+      "Digital Marketing",
     ],
-    scope: "Digital brand communication and social media presence.",
-    feedback: null,
   },
   {
-    slug: "parth-ias-academy",
+    slug: "parth-ias",
     name: "Parth IAS Academy",
-    industry: "Education & Coaching",
-    number: "02",
     logo: "/images/clients/parth-ias.png",
-    summary:
+    industry: "Education & Coaching",
+    overview:
       "An educational and coaching brand that needs a professional digital identity to communicate its academic offerings and connect with students.",
+    feedback:
+      "The project focuses on clear educational communication, professional creatives and a consistent digital brand presence.",
     challenge:
-      "Communicate academic offerings clearly and create a consistent identity for prospective students.",
+      "Communicating educational information in an organised, engaging and easy-to-understand format.",
     solution:
-      "Education-focused digital creatives and clear communication designed around the academy's programmes.",
+      "A structured digital communication approach with educational creatives, brand presentation and promotional content.",
     services: [
       "Digital Marketing",
       "Creative Designing",
-      "Education Promotion",
+      "Social Media Marketing",
+      "Brand Promotion",
     ],
-    scope: "Digital communication for an education and coaching brand.",
-    feedback: null,
   },
   {
     slug: "sparsh-webtech",
     name: "Sparsh WebTech",
-    industry: "Technology & Web Development",
-    number: "03",
     logo: "/images/clients/sparsh-webtech.png",
-    summary:
+    industry: "Technology & Web Development",
+    overview:
       "A technology and web development brand offering digital solutions, website development and online business services.",
+    feedback:
+      "The project highlights the importance of a professional online identity, clear service presentation and consistent digital communication.",
     challenge:
-      "Present a broad range of web and technology services through a clear, professional digital presence.",
+      "Presenting technical services in a professional way that is easy for potential customers to understand.",
     solution:
-      "A service-led digital presentation focused on website development, SEO and business solutions.",
-    services: ["Website Development", "SEO", "Digital Solutions"],
-    scope: "Website and digital service communication.",
-    feedback: null,
+      "A digital-first brand presentation with website-focused communication, service promotion and creative marketing.",
+    services: ["Website Development", "SEO", "Digital Marketing", "Branding"],
   },
   {
     slug: "taste-of-town",
     name: "Taste of Town",
-    industry: "Food & Restaurant",
-    number: "04",
     logo: "/images/clients/taste-of-town.png",
-    summary:
+    industry: "Food & Restaurant",
+    overview:
       "A food brand focused on promoting its menu, food offerings and restaurant identity through digital platforms.",
+    feedback:
+      "The project is centred on attractive food presentation, consistent promotional communication and a recognisable online presence.",
     challenge:
-      "Make menu items and food offerings easy to discover through engaging digital communication.",
+      "Making food products and restaurant offerings visually engaging for audiences across digital platforms.",
     solution:
-      "Food-focused creative communication and social media content that highlights the brand's offerings.",
+      "Creative food promotions, social media content and a consistent digital brand communication strategy.",
     services: [
       "Social Media Marketing",
       "Food Creative Designing",
       "Digital Promotion",
+      "Brand Awareness",
     ],
-    scope: "Restaurant-focused digital promotion.",
-    feedback: null,
   },
   {
-    slug: "maa-bhawani-green-field-solar",
+    slug: "maa-bhawani-solar",
     name: "Maa Bhawani Green Field Solar Energy",
-    industry: "Solar & Renewable Energy",
-    number: "05",
     logo: "/images/clients/maa-bhawani-solar.png",
-    summary:
+    industry: "Solar & Renewable Energy",
+    overview:
       "A solar energy business focused on communicating renewable energy solutions, solar panel offerings and customer awareness.",
+    feedback:
+      "The project focuses on presenting solar energy solutions through informative creatives and clear digital communication.",
     challenge:
-      "Explain solar solutions and related benefits in a clear, approachable way for potential customers.",
+      "Explaining solar energy solutions, product benefits and customer information in an accessible format.",
     solution:
-      "Information-led digital creatives and brand communication focused on solar energy awareness.",
-    services: ["Digital Marketing", "Creative Designing", "Solar Awareness"],
-    scope: "Digital communication for renewable energy solutions.",
-    feedback: null,
+      "Informative promotional creatives, solar-focused digital content and consistent brand communication.",
+    services: [
+      "Digital Marketing",
+      "Creative Designing",
+      "Lead Generation",
+      "Brand Promotion",
+    ],
   },
   {
     slug: "vinodha-estates",
     name: "Vinodha Estates",
-    industry: "Real Estate",
-    number: "06",
     logo: "/images/clients/vinodha-estates.png",
-    summary:
+    industry: "Real Estate",
+    overview:
       "A real estate brand focused on presenting property offerings and building a professional digital identity for prospective customers.",
+    feedback:
+      "The project highlights property presentation, visual communication and a consistent digital presence for the real estate brand.",
     challenge:
-      "Present property offerings with clear information and a professional brand presence.",
+      "Presenting property information and real estate offerings in a clear and visually appealing manner.",
     solution:
-      "Real-estate-focused digital creatives and promotional communication for property discovery.",
+      "Real estate promotional creatives, digital brand communication and property-focused marketing content.",
     services: [
       "Real Estate Marketing",
       "Digital Promotion",
-      "Creative Content",
+      "Creative Designing",
+      "Brand Awareness",
     ],
-    scope: "Digital promotion for real estate offerings.",
-    feedback: null,
   },
 ];
 
-function GoogleIcon() {
-  return (
-    <svg viewBox="0 0 48 48" className="h-7 w-7 shrink-0" aria-label="Google">
-      <path
-        fill="#4285F4"
-        d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15Z"
-      />
-      <path
-        fill="#34A853"
-        d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44Z"
-      />
-      <path
-        fill="#FBBC05"
-        d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.3H5.8a20 20 0 0 0 0 17.8l6.8-5.3Z"
-      />
-      <path
-        fill="#EA4335"
-        d="M24 11.9c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 5.9 29.5 4 24 4A20 20 0 0 0 5.8 15.1l6.8 5.3c1.6-4.9 6.1-8.5 11.4-8.5Z"
-      />
-    </svg>
-  );
-}
+/* =========================================
+   CLIENT TESTIMONIALS
+   Based on the review text shared by user.
+========================================= */
 
-function ReviewCard({ review }) {
-  return (
-    <article className="flex min-h-[285px] snap-start flex-col rounded-2xl bg-white p-5 text-[#202124] shadow-[0_16px_45px_rgba(0,0,0,.18)] transition duration-300 hover:-translate-y-1 sm:p-6">
-      <div className="flex items-center gap-4">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#1769aa] text-xl font-semibold text-white">
-          {review.initial}
-        </div>
-        <div className="min-w-0 flex-1">
-          <h3 className="truncate font-bold">{review.name}</h3>
-          <p className="mt-1 text-sm text-[#777]">{review.time}</p>
-        </div>
-        <GoogleIcon />
-      </div>
-      <div
-        className="mt-5 flex items-center gap-1 text-[23px] leading-none text-[#fbbc04]"
-        aria-label="5 out of 5 stars"
-      >
-        ★★★★★ <span className="ml-2 text-base text-[#4285f4]">✿</span>
-      </div>
-      <p className="mt-4 flex-1 text-[16px] leading-[1.7] text-[#202124]">
-        {review.review}
-      </p>
-      <div className="mt-5 border-t border-gray-100 pt-4 text-xs font-semibold text-[#777]">
-        Google Review
-      </div>
-    </article>
-  );
-}
+const testimonials = [
+  {
+    name: "Dr Nikhil Chugh",
+    time: "1 year ago",
+    feedback: "Very professional and creative web designer highly recommend",
+    initial: "N",
+  },
+  {
+    name: "Kajal Saini",
+    time: "1 year ago",
+    feedback:
+      "As a digital marketer in Gwalior, Sparsh uses smart, data-driven strategies.",
+    initial: "K",
+  },
+  {
+    name: "Narender Saini",
+    time: "1 year ago",
+    feedback:
+      "This digital marketing company in Gwalior takes a very personalized approach",
+    initial: "N",
+  },
+  {
+    name: "Arun Saini",
+    time: "1 year ago",
+    feedback:
+      "For a website designer in Gwalior, Sparsh is highly skilled and easy to communicate with.",
+    initial: "A",
+  },
+  {
+    name: "Mukesh Kumar",
+    time: "1 year ago",
+    feedback:
+      "As a digital marketer in Gwalior, Sparsh helped you to grow your website traffic.",
+    initial: "M",
+  },
+];
 
-function TestimonialsSection() {
-  const sliderRef = useRef(null);
-  const slide = (direction) =>
-    sliderRef.current?.scrollBy({
-      left: direction * sliderRef.current.clientWidth * 0.85,
-      behavior: "smooth",
-    });
+/* =========================================
+   PAGE CONTENT
+========================================= */
 
+const pageContent = {
+  clients: {
+    eyebrow: "Our Clientele",
+    title: "BRANDS WE WORK WITH.",
+    description:
+      "Meet the businesses and brands featured in our client showcase.",
+  },
+
+  industries: {
+    eyebrow: "Industries We Serve",
+    title: "DIFFERENT INDUSTRIES. ONE DIGITAL PARTNER.",
+    description:
+      "Digital marketing, web development and creative technology for businesses across multiple sectors.",
+  },
+
+  testimonials: {
+    eyebrow: "Client Testimonials",
+    title: "TRUST BUILDS. RELATIONSHIPS GROW.",
+    description:
+      "Explore feedback shared by customers about their digital experiences.",
+  },
+
+  success: {
+    eyebrow: "Success Stories",
+    title: "IDEAS INTO IMPACT. GROWTH INTO SUCCESS.",
+    description:
+      "Explore the brands, projects and digital experiences featured in our project portfolio.",
+  },
+};
+
+/* =========================================
+   COMMON PAGE INTRO
+========================================= */
+
+function PageIntro({ content }) {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-r from-[#173b43] via-[#24596a] to-[#28758a] px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
-      <div className="mx-auto max-w-[1800px]">
-        <div className="mb-10 text-center">
-          <p className="text-xs font-extrabold uppercase tracking-[0.3em] text-[#fbd56b]">
-            Client Testimonials
-          </p>
-          <h1 className="mt-4 text-3xl font-black text-white sm:text-5xl">
-            WHAT OUR CLIENTS SAY
-          </h1>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-white/75 sm:text-base">
-            Feedback shared by people who have worked with us.
-          </p>
-        </div>
-        <div className="relative">
-          <button
-            type="button"
-            onClick={() => slide(-1)}
-            aria-label="Previous reviews"
-            className="absolute -left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-2xl text-gray-700 shadow-lg transition hover:bg-[#fbd56b] sm:-left-5"
-          >
-            ‹
-          </button>
-          <div
-            ref={sliderRef}
-            className="grid grid-flow-col auto-cols-[88%] gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:auto-cols-[48%] lg:auto-cols-[calc((100%-80px)/5)]"
-          >
-            {reviews.map((review, index) => (
-              <ReviewCard key={`${review.name}-${index}`} review={review} />
-            ))}
-          </div>
-          <button
-            type="button"
-            onClick={() => slide(1)}
-            aria-label="Next reviews"
-            className="absolute -right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-2xl text-gray-700 shadow-lg transition hover:bg-[#fbd56b] sm:-right-5"
-          >
-            ›
-          </button>
-        </div>
-        <div className="mt-9 text-center">
-          <Link
-            to="/contact"
-            className="inline-flex rounded-lg bg-white px-7 py-3 font-bold text-[#174653] shadow-lg transition hover:-translate-y-1 hover:bg-[#fbd56b]"
-          >
-            Work With Us ↗
-          </Link>
-        </div>
+    <section className="relative overflow-hidden border-b border-[#c6a45c]/20 bg-gradient-to-br from-[#242117] via-[#11110e] to-[#080808] px-5 py-20 text-center sm:py-24 md:px-10 md:py-28">
+      <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-[#ffc900]/10 blur-[110px]" />
+
+      <div className="relative mx-auto max-w-4xl">
+        <p className="mb-5 text-xs font-extrabold uppercase tracking-[0.3em] text-[#d9b75c] sm:text-sm">
+          {content.eyebrow}
+        </p>
+
+        <h1 className="text-3xl font-black leading-tight text-white sm:text-4xl md:text-6xl">
+          {content.title}
+        </h1>
+
+        <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-gray-400 sm:text-base sm:leading-8">
+          {content.description}
+        </p>
+
+        <Link
+          to="/contact"
+          className="mt-8 inline-flex min-h-12 items-center justify-center rounded-lg bg-gradient-to-r from-[#e8ca76] to-[#bd963d] px-7 py-3 text-sm font-extrabold text-black shadow-lg transition hover:-translate-y-1"
+        >
+          Work With Us ↗
+        </Link>
       </div>
     </section>
   );
 }
 
+/* =========================================
+   CLIENT GRID
+========================================= */
+
 function ClientGrid() {
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [activeCategory, setActiveCategory] = useState("All Clients");
   const [currentPage, setCurrentPage] = useState(0);
   const [showAll, setShowAll] = useState(false);
-
   const pageSize = 6;
 
-  const categories = [
-    "All",
-    ...new Set(projects.map((client) => client.industry)),
-  ];
+  const categories = useMemo(
+    () => ["All Clients", ...new Set(clients.map((client) => client.category))],
+    [],
+  );
 
-  const filteredClients = useMemo(() => {
-    if (activeCategory === "All") return projects;
+  const filteredClients = useMemo(
+    () =>
+      activeCategory === "All Clients"
+        ? clients
+        : clients.filter((client) => client.category === activeCategory),
+    [activeCategory],
+  );
 
-    return projects.filter((client) => client.industry === activeCategory);
-  }, [activeCategory]);
-
-  const totalPages = Math.max(1, Math.ceil(filteredClients.length / pageSize));
-
+  const totalPages = Math.ceil(filteredClients.length / pageSize);
   const visibleClients = showAll
     ? filteredClients
     : filteredClients.slice(
         currentPage * pageSize,
-        currentPage * pageSize + pageSize,
+        (currentPage + 1) * pageSize,
       );
 
   const selectCategory = (category) => {
@@ -299,380 +711,580 @@ function ClientGrid() {
     setShowAll(false);
   };
 
-  const goToPrevious = () => {
-    setCurrentPage((page) => Math.max(0, page - 1));
-  };
-
-  const goToNext = () => {
-    setCurrentPage((page) => Math.min(totalPages - 1, page + 1));
+  const goToPage = (page) => {
+    setCurrentPage(Math.max(0, Math.min(page, totalPages - 1)));
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#080808] px-4 py-14 text-white sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-      <div className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-[#d9b75c]/[0.07] blur-[100px]" />
-      <div className="pointer-events-none absolute -right-32 bottom-10 h-72 w-72 rounded-full bg-[#d9b75c]/[0.06] blur-[100px]" />
-
-      <div className="relative mx-auto max-w-7xl">
-        {/* Section heading */}
-        <div className="mb-9 text-center sm:mb-11">
-          <p className="text-[10px] font-extrabold uppercase tracking-[.3em] text-[#d9b75c] sm:text-xs">
-            Trusted By Businesses
+    <div className="w-full">
+      {/* CLIENT LOGO DIRECTORY HEADER */}
+      <div className="mb-8 flex flex-col gap-5 lg:mb-10 lg:flex-row lg:items-end lg:justify-between">
+        <div className="max-w-2xl">
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.28em] text-[#d9b75c] sm:text-xs">
+            OUR TRUSTED NETWORK
           </p>
-
-          <h2 className="mt-3 text-2xl font-black sm:text-3xl md:text-4xl">
-            OUR CLIENTS
-            <span className="text-[#e9c66c]">.</span>
+          <h2 className="mt-3 text-2xl font-black text-white sm:text-3xl md:text-4xl">
+            Brands & Businesses
+            <span className="text-[#e8ca76]">.</span>
           </h2>
-
-          <p className="mx-auto mt-3 max-w-xl text-xs leading-6 text-white/50 sm:text-sm">
-            Brands and businesses we have had the opportunity to work with.
+          <p className="mt-3 max-w-xl text-sm leading-7 text-gray-400">
+            Explore our client community by industry. Select a category to view
+            the brands, or display the complete logo collection together.
           </p>
         </div>
 
-        {/* Category filters */}
-        <div className="mb-8">
-          <div
-            className="flex flex-wrap items-center justify-center gap-2"
-            aria-label="Filter client logos by industry"
-          >
-            {categories.map((category) => {
-              const selected = activeCategory === category;
-
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => selectCategory(category)}
-                  aria-pressed={selected}
-                  className={`rounded-full border px-3.5 py-2 text-[11px] font-semibold transition duration-200 sm:px-4 sm:text-xs ${
-                    selected
-                      ? "border-[#d9b75c] bg-[#d9b75c] text-[#111111] shadow-[0_5px_20px_rgba(217,183,92,.15)]"
-                      : "border-white/15 bg-white/[.035] text-white/65 hover:border-[#d9b75c]/60 hover:text-[#e9c66c]"
-                  }`}
-                >
-                  {category}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Logo-only grid */}
-        {visibleClients.length > 0 ? (
-          <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">
-            {visibleClients.map((client) => (
-              <div
-                key={client.slug}
-                className="group flex min-h-[126px] items-center justify-center rounded-2xl border border-white/10 bg-gradient-to-br from-[#191919] to-[#111111] p-4 shadow-[0_12px_35px_rgba(0,0,0,.18)] transition duration-300 hover:-translate-y-1 hover:border-[#d9b75c]/50 hover:bg-[#191811] sm:min-h-[158px] sm:rounded-[20px] sm:p-6 md:min-h-[175px]"
-                title={client.name}
-              >
-                <div className="flex h-[76px] w-full items-center justify-center overflow-hidden rounded-xl bg-white p-3 transition duration-300 group-hover:shadow-[0_0_24px_rgba(217,183,92,.10)] sm:h-[100px] sm:max-w-[260px] sm:p-4">
-                  <img
-                    src={client.logo}
-                    alt={`${client.name} logo`}
-                    loading="lazy"
-                    className="h-full w-full object-contain transition duration-300 group-hover:scale-[1.04]"
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="rounded-2xl border border-white/10 bg-white/[.03] px-5 py-12 text-center text-sm text-white/55">
-            No client logos found in this category.
-          </div>
-        )}
-
-        {/* Pagination and View All controls */}
-        {filteredClients.length > 0 && (
-          <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:mt-10">
-            <div className="flex w-full flex-wrap items-center justify-center gap-3">
-              {!showAll && (
-                <>
-                  <button
-                    type="button"
-                    onClick={goToPrevious}
-                    disabled={currentPage === 0}
-                    aria-label="Previous client logos"
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[.04] text-xl text-white transition hover:border-[#d9b75c] hover:bg-[#d9b75c] hover:text-black disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-white/15 disabled:hover:bg-white/[.04] disabled:hover:text-white sm:h-11 sm:w-11"
-                  >
-                    ‹
-                  </button>
-
-                  <span className="min-w-[76px] text-center text-xs font-semibold text-white/55">
-                    {currentPage + 1} / {totalPages}
-                  </span>
-
-                  <button
-                    type="button"
-                    onClick={goToNext}
-                    disabled={currentPage >= totalPages - 1}
-                    aria-label="Next client logos"
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[.04] text-xl text-white transition hover:border-[#d9b75c] hover:bg-[#d9b75c] hover:text-black disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-white/15 disabled:hover:bg-white/[.04] disabled:hover:text-white sm:h-11 sm:w-11"
-                  >
-                    ›
-                  </button>
-                </>
-              )}
-
-              <button
-                type="button"
-                onClick={() => {
-                  setShowAll((value) => !value);
-                  setCurrentPage(0);
-                }}
-                aria-expanded={showAll}
-                className="rounded-full border border-[#d9b75c]/50 bg-[#d9b75c]/[.08] px-5 py-2.5 text-xs font-bold text-[#e9c66c] transition hover:border-[#d9b75c] hover:bg-[#d9b75c] hover:text-[#111111]"
-              >
-                {showAll ? "Show 6 at a Time" : "View All Logos"}
-              </button>
-            </div>
-
-            {!showAll && totalPages > 1 && (
-              <div className="flex items-center justify-center gap-1.5">
-                {Array.from({ length: totalPages }).map((_, index) => (
-                  <button
-                    key={index}
-                    type="button"
-                    onClick={() => setCurrentPage(index)}
-                    aria-label={`Go to logo page ${index + 1}`}
-                    aria-current={currentPage === index ? "page" : undefined}
-                    className={`h-1.5 rounded-full transition-all ${
-                      currentPage === index
-                        ? "w-7 bg-[#d9b75c]"
-                        : "w-1.5 bg-white/25 hover:bg-white/50"
-                    }`}
-                  />
-                ))}
-              </div>
-            )}
-
-            <p className="text-center text-[10px] text-white/35 sm:text-xs">
-              Showing {visibleClients.length} of {filteredClients.length} client
-              {filteredClients.length === 1 ? "" : "s"}
-            </p>
-          </div>
-        )}
+        <button
+          type="button"
+          onClick={() => {
+            setActiveCategory("All Clients");
+            setCurrentPage(0);
+            setShowAll((previous) => !previous);
+          }}
+          aria-pressed={showAll}
+          className={`inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-full border px-5 py-3 text-xs font-extrabold transition duration-300 lg:self-auto ${
+            showAll
+              ? "border-[#e8ca76] bg-[#e8ca76] text-[#111] shadow-[0_8px_25px_rgba(232,202,118,0.15)]"
+              : "border-[#c6a45c]/45 bg-[#c6a45c]/[0.07] text-[#e8ca76] hover:border-[#e8ca76] hover:bg-[#c6a45c]/15"
+          }`}
+        >
+          {showAll ? "Show Paginated View" : "View All Logos"}
+          <span aria-hidden="true">↗</span>
+        </button>
       </div>
-    </section>
-  );
-}
 
-function IndustryGrid() {
-  const industries = [
-    "Food & Restaurants",
-    "Education & Coaching",
-    "Real Estate",
-    "Solar & Renewable Energy",
-    "Retail & eCommerce",
-    "Professional Services",
-    "Healthcare",
-    "Technology & Software",
-  ];
-  return (
-    <section className="bg-[#080808] px-5 py-16 text-white sm:px-8">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {industries.map((industry, index) => (
-          <article
-            key={industry}
-            className="rounded-2xl border border-white/10 bg-[#151515] p-7 transition hover:border-[#d9b75c]/50"
-          >
-            <p className="text-2xl font-black text-[#e9c66c]">
-              {String(index + 1).padStart(2, "0")}
-            </p>
-            <h2 className="mt-4 font-bold">{industry}</h2>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function SuccessStories() {
-  const [filter, setFilter] = useState("All");
-  const [search, setSearch] = useState("");
-  const categories = [
-    "All",
-    ...new Set(projects.map((project) => project.industry)),
-  ];
-  const filteredProjects = useMemo(
-    () =>
-      projects.filter(
-        (project) =>
-          (filter === "All" || project.industry === filter) &&
-          `${project.name} ${project.industry} ${project.services.join(" ")}`
-            .toLowerCase()
-            .includes(search.toLowerCase()),
-      ),
-    [filter, search],
-  );
-
-  return (
-    <main className="min-h-screen bg-[#080808] text-white">
-      <section className="relative overflow-hidden border-b border-[#c9a85a]/20 bg-[radial-gradient(ellipse_at_75%_0%,rgba(191,153,71,.19),transparent_42%),linear-gradient(135deg,#191811,#090909_65%)] px-5 py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl">
-          <p className="text-xs font-bold uppercase tracking-[.32em] text-[#d9b75c]">
-            PR Digital Marketing Agency · Our Work
-          </p>
-          <h1 className="mt-5 max-w-4xl text-4xl font-black leading-[1.08] sm:text-6xl">
-            GROWTH STORIES.
-            <br />
-            <span className="text-[#d9b75c]">BUILT WITH PURPOSE.</span>
-          </h1>
-          <p className="mt-6 max-w-2xl text-sm leading-7 text-white/60 sm:text-base">
-            Explore selected brands and the digital services delivered across
-            different industries. Open any project to explore its case-study
-            overview.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3 text-xs font-semibold text-white/75">
-            <span className="rounded-full border border-white/15 bg-white/5 px-4 py-2">
-              06 Featured Brands
-            </span>
-            <span className="rounded-full border border-white/15 bg-white/5 px-4 py-2">
-              Multiple Industries
-            </span>
-            <span className="rounded-full border border-white/15 bg-white/5 px-4 py-2">
-              Strategy · Creative · Digital
-            </span>
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-20">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p className="text-[10px] font-bold uppercase tracking-[.3em] text-[#d9b75c]">
-              Selected work
-            </p>
-            <h2 className="mt-3 text-3xl font-black sm:text-4xl">
-              Brands. Projects. Digital Experiences.
-            </h2>
-            <p className="mt-3 text-sm text-white/50">
-              Select a category or search to find a project.
-            </p>
-          </div>
-          <label className="w-full lg:max-w-xs">
-            <span className="sr-only">Search projects</span>
-            <input
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search projects..."
-              className="w-full rounded-xl border border-white/15 bg-[#14130f] px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/35 focus:border-[#d9b75c]/70"
-            />
-          </label>
-        </div>
-
-        <div className="mt-7 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {categories.map((category) => (
+      {/* INDUSTRY FILTERS */}
+      <div className="mb-7 flex flex-wrap gap-2 sm:mb-9">
+        {categories.map((category) => {
+          const selected = activeCategory === category;
+          return (
             <button
               key={category}
-              onClick={() => setFilter(category)}
-              className={`shrink-0 rounded-full border px-4 py-2 text-xs font-semibold transition ${filter === category ? "border-[#d9b75c] bg-[#d9b75c] text-[#111]" : "border-white/15 bg-white/[.03] text-white/65 hover:border-[#d9b75c]/60 hover:text-white"}`}
+              type="button"
+              onClick={() => selectCategory(category)}
+              aria-pressed={selected}
+              className={`rounded-full border px-4 py-2.5 text-[11px] font-bold transition duration-200 sm:px-5 sm:text-xs ${
+                selected
+                  ? "border-[#e8ca76] bg-gradient-to-r from-[#e8ca76] to-[#bd963d] text-black shadow-md"
+                  : "border-white/10 bg-white/[0.035] text-gray-300 hover:border-[#c6a45c]/60 hover:text-[#e8ca76]"
+              }`}
             >
               {category}
             </button>
-          ))}
-        </div>
+          );
+        })}
+      </div>
 
-        <div className="mt-9 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {filteredProjects.map((project) => (
-            <Link
-              key={project.slug}
-              to={`/clientele/success-stories/${project.slug}`}
-              className="group relative flex min-h-[430px] flex-col overflow-hidden rounded-[22px] border border-white/10 bg-gradient-to-br from-[#242219] via-[#171711] to-[#10100e] transition duration-500 hover:-translate-y-2 hover:border-[#d9b75c]/60 hover:shadow-[0_24px_70px_rgba(0,0,0,.42)]"
-            >
-              <div className="relative flex h-48 items-center justify-center overflow-hidden border-b border-white/10 bg-[radial-gradient(ellipse_at_center,rgba(214,184,112,.13),transparent_65%),#171713] p-8">
-                <div
-                  className="absolute inset-0 opacity-0 transition duration-500 group-hover:opacity-100"
-                  style={{
-                    background:
-                      "linear-gradient(120deg,transparent,rgba(217,183,92,.08),transparent)",
-                  }}
-                />
+      {/* LOGO GRID — SIX PER PAGE */}
+      <div
+        aria-live="polite"
+        className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:gap-5 lg:grid-cols-3"
+      >
+        {visibleClients.map((client) => (
+          <article
+            key={client.name}
+            title={client.name}
+            className="group flex min-h-[132px] items-center justify-center rounded-2xl border border-white/10 bg-gradient-to-br from-[#1b1b1b] to-[#111] p-4 shadow-[0_10px_30px_rgba(0,0,0,0.18)] transition duration-300 hover:-translate-y-1 hover:border-[#d9b75c]/55 hover:shadow-[0_14px_35px_rgba(198,164,92,0.09)] sm:min-h-[170px] sm:rounded-3xl sm:p-6"
+          >
+            <div className="flex h-[86px] w-full items-center justify-center overflow-hidden rounded-xl border border-black/5 bg-[#f4f1e9] p-3 transition duration-300 group-hover:bg-white sm:h-[112px] sm:rounded-2xl sm:p-5">
+              {client.logo ? (
                 <img
-                  src={project.logo}
-                  alt={`${project.name} logo`}
-                  className="relative z-10 max-h-24 max-w-[75%] object-contain transition duration-500 group-hover:scale-105"
+                  src={client.logo}
+                  alt={`${client.name} logo`}
+                  title={client.name}
+                  loading="lazy"
+                  className="max-h-full max-w-[92%] object-contain transition duration-300 group-hover:scale-105"
                 />
-                <span className="absolute right-5 top-5 text-xs font-bold tracking-widest text-[#d9b75c]/65">
-                  {project.number}
-                </span>
-              </div>
-              <div className="flex flex-1 flex-col p-6">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#d9b75c]">
-                    {project.industry}
-                  </span>
-                  <span className="h-px flex-1 bg-white/10" />
-                </div>
-                <h3 className="mt-4 text-xl font-bold text-white transition group-hover:text-[#e8ca76]">
-                  {project.name}
-                </h3>
-                <p className="mt-3 line-clamp-3 text-sm leading-7 text-white/55">
-                  {project.summary}
-                </p>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {project.services.slice(0, 2).map((service) => (
-                    <span
-                      key={service}
-                      className="rounded-full border border-[#d9b75c]/25 bg-[#d9b75c]/[.07] px-3 py-1.5 text-[10px] text-[#e5ca7a]"
-                    >
-                      {service}
-                    </span>
-                  ))}
-                </div>
-                <div className="mt-auto flex items-center justify-between border-t border-white/10 pt-5">
-                  <span className="text-xs font-bold text-[#e8ca76]">
-                    Explore Case Study
-                  </span>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#d9b75c]/40 text-[#e8ca76] transition group-hover:rotate-45 group-hover:bg-[#d9b75c] group-hover:text-black">
-                    ↗
+              ) : (
+                <div
+                  className="flex h-full w-full items-center justify-center px-2 text-center"
+                  aria-label={`${client.name} brand name`}
+                  title={client.name}
+                >
+                  <span className="break-words text-sm font-black leading-tight text-[#171717] sm:text-base">
+                    {client.name}
                   </span>
                 </div>
-              </div>
-            </Link>
-          ))}
-          {filteredProjects.length === 0 && (
-            <div className="col-span-full rounded-2xl border border-white/10 p-12 text-center text-white/60">
-              No projects match your search. Try another keyword or category.
+              )}
             </div>
-          )}
+          </article>
+        ))}
+      </div>
+
+      {visibleClients.length === 0 && (
+        <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-12 text-center text-sm text-gray-400">
+          No logos are available in this category yet.
+        </div>
+      )}
+
+      {/* PAGINATION CONTROLS */}
+      {!showAll && totalPages > 1 && (
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row">
+          <p className="text-xs text-gray-500">
+            Showing{" "}
+            <span className="font-bold text-gray-300">
+              {currentPage * pageSize + 1}–
+              {Math.min((currentPage + 1) * pageSize, filteredClients.length)}
+            </span>{" "}
+            of{" "}
+            <span className="font-bold text-gray-300">
+              {filteredClients.length}
+            </span>{" "}
+            logos
+          </p>
+
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => goToPage(currentPage - 1)}
+              disabled={currentPage === 0}
+              aria-label="Previous logos"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#c6a45c]/35 text-lg text-[#e8ca76] transition hover:bg-[#e8ca76] hover:text-black disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#e8ca76]"
+            >
+              ←
+            </button>
+
+            <span className="min-w-20 text-center text-xs font-bold text-gray-400">
+              {currentPage + 1} / {totalPages}
+            </span>
+
+            <button
+              type="button"
+              onClick={() => goToPage(currentPage + 1)}
+              disabled={currentPage >= totalPages - 1}
+              aria-label="Next logos"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#c6a45c]/35 text-lg text-[#e8ca76] transition hover:bg-[#e8ca76] hover:text-black disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#e8ca76]"
+            >
+              →
+            </button>
+          </div>
+        </div>
+      )}
+
+      {showAll && (
+        <p className="mt-6 text-center text-xs text-gray-500">
+          Showing all {filteredClients.length} client logos
+        </p>
+      )}
+    </div>
+  );
+}
+
+/* =========================================
+   INDUSTRY GRID
+========================================= */
+
+function IndustryGrid() {
+  return (
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {industries.map((industry, index) => (
+        <article
+          key={industry}
+          className="group rounded-2xl border border-[#c6a45c]/20 bg-gradient-to-br from-[#29251c] to-[#11100d] p-7 transition hover:-translate-y-1 hover:border-[#d9b75c]/70"
+        >
+          <span className="mb-5 block text-3xl font-black text-[#d9b75c]">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+
+          <h2 className="text-base font-bold text-white sm:text-lg">
+            {industry}
+          </h2>
+
+          <div className="mt-5 h-px w-10 bg-[#d9b75c]/60 transition-all group-hover:w-16" />
+        </article>
+      ))}
+    </div>
+  );
+}
+
+/* =========================================
+   TESTIMONIALS GRID
+========================================= */
+
+function TestimonialsGrid() {
+  return (
+    <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {testimonials.map((review) => (
+        <article
+          key={review.name}
+          className="rounded-2xl border border-[#c6a45c]/20 bg-gradient-to-br from-[#29251c] via-[#191811] to-[#11100d] p-7 shadow-lg transition duration-300 hover:-translate-y-1 hover:border-[#d9b75c]/60"
+        >
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#e8ca76] to-[#bd963d] text-lg font-black text-black">
+                {review.initial}
+              </div>
+
+              <div>
+                <h3 className="font-bold text-white">{review.name}</h3>
+
+                <p className="mt-1 text-xs text-gray-500">{review.time}</p>
+              </div>
+            </div>
+
+            <span className="text-2xl font-black text-[#d9b75c]">G</span>
+          </div>
+
+          <div className="mt-5 flex items-center gap-1 text-xl text-[#f5bd32]">
+            {"★★★★★"}
+          </div>
+
+          <p className="mt-5 text-sm leading-7 text-gray-300">
+            {review.feedback}
+          </p>
+
+          <div className="mt-6 border-t border-white/10 pt-4">
+            <span className="text-xs font-semibold text-[#d9b75c]">
+              Client Feedback
+            </span>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+/* =========================================
+   SUCCESS STORY CARDS
+   Entire card is clickable.
+========================================= */
+
+function SuccessStories() {
+  return (
+    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {successStories.map((project, index) => (
+        <Link
+          key={project.slug}
+          to={`/clientele/success-stories/${project.slug}`}
+          className="group block overflow-hidden rounded-2xl border border-[#c6a45c]/25 bg-gradient-to-br from-[#29251c] via-[#191811] to-[#10100e] shadow-xl transition duration-300 hover:-translate-y-2 hover:border-[#d9b75c]/70 hover:shadow-[#c6a45c]/10"
+        >
+          {/* LOGO AREA */}
+
+          <div className="flex h-44 items-center justify-center border-b border-[#c6a45c]/15 bg-gradient-to-br from-[#eee9dd] to-[#d9d0bc] p-8">
+            <img
+              src={project.logo}
+              alt={`${project.name} logo`}
+              loading="lazy"
+              className="max-h-full max-w-[80%] object-contain transition duration-500 group-hover:scale-110"
+            />
+          </div>
+
+          {/* CARD CONTENT */}
+
+          <div className="p-6">
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#d9b75c]">
+                {project.industry}
+              </span>
+
+              <span className="text-xs font-bold text-gray-500">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+            </div>
+
+            <h2 className="mt-4 text-xl font-black text-white transition group-hover:text-[#e8ca76]">
+              {project.name}
+            </h2>
+
+            <p className="mt-3 line-clamp-3 text-sm leading-7 text-gray-400">
+              {project.overview}
+            </p>
+
+            <div className="mt-5 flex flex-wrap gap-2">
+              {project.services.slice(0, 2).map((service) => (
+                <span
+                  key={service}
+                  className="rounded-full border border-[#c6a45c]/25 bg-[#c6a45c]/10 px-3 py-2 text-[10px] font-semibold text-[#e5ca7a]"
+                >
+                  {service}
+                </span>
+              ))}
+            </div>
+
+            <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-5">
+              <span className="text-xs font-bold text-[#d9b75c]">
+                Explore Case Study
+              </span>
+
+              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#c6a45c]/40 text-[#d9b75c] transition group-hover:bg-[#d9b75c] group-hover:text-black">
+                ↗
+              </span>
+            </div>
+          </div>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+/* =========================================
+   SUCCESS STORY DETAIL PAGE
+========================================= */
+
+function SuccessStoryDetail() {
+  const { slug } = useParams();
+
+  const project = successStories.find((item) => item.slug === slug);
+
+  if (!project) {
+    return (
+      <main className="flex min-h-[65vh] flex-col items-center justify-center bg-[#090909] px-5 text-center text-white">
+        <p className="text-sm font-bold uppercase tracking-[0.3em] text-[#d9b75c]">
+          Project Not Found
+        </p>
+
+        <h1 className="mt-5 text-3xl font-black sm:text-5xl">
+          Story Not Available
+        </h1>
+
+        <p className="mt-4 text-gray-400">
+          This success story could not be found.
+        </p>
+
+        <Link
+          to="/clientele/success-stories"
+          className="mt-8 rounded-lg bg-gradient-to-r from-[#e8ca76] to-[#bd963d] px-7 py-3 font-bold text-black"
+        >
+          ← Back to Success Stories
+        </Link>
+      </main>
+    );
+  }
+
+  return (
+    <main className="min-h-screen overflow-hidden bg-[#090909] text-white">
+      {/* DETAIL HERO */}
+
+      <section className="relative border-b border-[#c6a45c]/20 bg-gradient-to-br from-[#29251a] via-[#171610] to-[#090908] px-5 py-20 sm:py-28">
+        <div className="pointer-events-none absolute -right-20 top-0 h-80 w-80 rounded-full bg-[#d9b75c]/10 blur-[100px]" />
+
+        <div className="relative mx-auto max-w-7xl">
+          <Link
+            to="/clientele/success-stories"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#d9b75c] transition hover:text-white"
+          >
+            ← All Success Stories
+          </Link>
+
+          <div className="mt-14 grid items-center gap-12 md:grid-cols-[1.4fr_0.6fr]">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#d9b75c]">
+                {project.industry} · CASE STUDY
+              </p>
+
+              <h1 className="mt-6 max-w-4xl text-4xl font-black leading-tight sm:text-5xl md:text-6xl">
+                {project.name}
+              </h1>
+
+              <p className="mt-6 max-w-2xl text-base leading-8 text-gray-300">
+                {project.overview}
+              </p>
+
+              <Link
+                to="/contact"
+                className="mt-9 inline-flex rounded-lg bg-gradient-to-r from-[#e8ca76] to-[#bd963d] px-7 py-4 text-sm font-extrabold text-black shadow-lg transition hover:-translate-y-1"
+              >
+                Start Your Project ↗
+              </Link>
+            </div>
+
+            <div className="flex min-h-[220px] items-center justify-center rounded-3xl border border-[#c6a45c]/25 bg-gradient-to-br from-[#f3efe5] to-[#d9d0bc] p-10 shadow-2xl">
+              <img
+                src={project.logo}
+                alt={`${project.name} logo`}
+                className="max-h-40 max-w-full object-contain"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="border-y border-white/10 bg-[#11110e] px-5 py-16 text-center">
-        <p className="text-xs font-bold uppercase tracking-[.3em] text-[#d9b75c]">
-          Have a project in mind?
+      {/* MAIN CONTENT */}
+
+      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:py-20 lg:grid-cols-[1.5fr_0.7fr]">
+        <div className="space-y-12">
+          {/* OVERVIEW */}
+
+          <div>
+            <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-[#d9b75c]">
+              01 — Project Overview
+            </p>
+
+            <h2 className="mt-4 text-2xl font-black sm:text-3xl">
+              About This Project
+            </h2>
+
+            <p className="mt-5 text-sm leading-8 text-gray-400 sm:text-base">
+              {project.overview}
+            </p>
+          </div>
+
+          {/* CLIENT EXPERIENCE */}
+
+          <div className="rounded-3xl border border-[#c6a45c]/20 bg-gradient-to-br from-[#242117] to-[#11100d] p-7 sm:p-9">
+            <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-[#d9b75c]">
+              02 — Client Experience
+            </p>
+
+            <div className="mt-6 text-5xl text-[#d9b75c]">“</div>
+
+            <h2 className="text-2xl font-black">Project Experience</h2>
+
+            <p className="mt-5 text-base leading-8 text-gray-300">
+              {project.feedback}
+            </p>
+
+            <div className="mt-8 border-t border-white/10 pt-5">
+              <p className="font-bold text-white">{project.name}</p>
+
+              <p className="mt-1 text-xs text-gray-500">Project Profile</p>
+            </div>
+          </div>
+
+          {/* CHALLENGE & SOLUTION */}
+
+          <div>
+            <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-[#d9b75c]">
+              03 — Our Approach
+            </p>
+
+            <h2 className="mt-4 text-2xl font-black sm:text-3xl">
+              Challenge & Solution
+            </h2>
+
+            <div className="mt-7 grid gap-5 sm:grid-cols-2">
+              <div className="rounded-2xl border border-white/10 bg-[#171610] p-7 transition hover:border-[#c6a45c]/50">
+                <span className="text-2xl text-[#d9b75c]">01</span>
+
+                <h3 className="mt-5 text-lg font-bold">The Challenge</h3>
+
+                <p className="mt-4 text-sm leading-7 text-gray-400">
+                  {project.challenge}
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-[#c6a45c]/30 bg-gradient-to-br from-[#29251a] to-[#15130e] p-7 transition hover:border-[#d9b75c]/70">
+                <span className="text-2xl text-[#d9b75c]">02</span>
+
+                <h3 className="mt-5 text-lg font-bold">Our Solution</h3>
+
+                <p className="mt-4 text-sm leading-7 text-gray-300">
+                  {project.solution}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* PROJECT SIDEBAR */}
+
+        <aside className="h-fit rounded-3xl border border-[#c6a45c]/30 bg-gradient-to-br from-[#29251a] via-[#191811] to-[#11100d] p-7 shadow-2xl sm:p-8">
+          <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-[#d9b75c]">
+            Project Information
+          </p>
+
+          <div className="mt-8 border-b border-white/10 pb-6">
+            <p className="text-xs text-gray-500">Client Name</p>
+
+            <p className="mt-2 text-lg font-bold">{project.name}</p>
+          </div>
+
+          <div className="border-b border-white/10 py-6">
+            <p className="text-xs text-gray-500">Industry</p>
+
+            <p className="mt-2 font-bold">{project.industry}</p>
+          </div>
+
+          <div className="border-b border-white/10 py-6">
+            <p className="text-xs text-gray-500">Services Provided</p>
+
+            <div className="mt-4 flex flex-wrap gap-2">
+              {project.services.map((service) => (
+                <span
+                  key={service}
+                  className="rounded-full border border-[#c6a45c]/30 bg-[#c6a45c]/10 px-3 py-2 text-xs font-semibold text-[#e5ca7a]"
+                >
+                  {service}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="py-6">
+            <p className="text-xs text-gray-500">Author</p>
+
+            <p className="mt-2 text-base font-bold text-white">
+              PR Digital Marketing Agency
+            </p>
+          </div>
+
+          <Link
+            to="/contact"
+            className="flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-[#e8ca76] to-[#bd963d] px-5 py-4 text-sm font-extrabold text-black transition hover:-translate-y-1 hover:shadow-lg"
+          >
+            Discuss Your Project ↗
+          </Link>
+        </aside>
+      </section>
+
+      {/* BOTTOM CTA */}
+
+      <section className="border-t border-white/10 bg-gradient-to-br from-[#201d15] to-[#0c0c0b] px-5 py-16 text-center">
+        <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#d9b75c]">
+          Let's Build Something Great
         </p>
-        <h2 className="mx-auto mt-4 max-w-3xl text-3xl font-black sm:text-4xl">
-          LET'S BUILD YOUR NEXT SUCCESS STORY.
+
+        <h2 className="mx-auto mt-5 max-w-3xl text-3xl font-black sm:text-4xl">
+          Ready to Create Your Own Success Story?
         </h2>
+
         <Link
           to="/contact"
-          className="mt-8 inline-flex rounded-lg bg-gradient-to-r from-[#f0d889] to-[#bd963d] px-7 py-4 text-sm font-extrabold text-black transition hover:-translate-y-1"
+          className="mt-8 inline-flex rounded-lg bg-gradient-to-r from-[#e8ca76] to-[#bd963d] px-8 py-4 font-extrabold text-black"
         >
-          Discuss Your Project ↗
+          Get a Proposal ↗
         </Link>
       </section>
     </main>
   );
 }
 
+/* =========================================
+   MAIN CLIENTELE SUBPAGE
+========================================= */
+
 export default function ClienteleSubPage({ type = "clients" }) {
+  /* Individual Success Story Page */
+
+  if (type === "success-detail") {
+    return <SuccessStoryDetail />;
+  }
+
+  const content = pageContent[type] || pageContent.clients;
+
   return (
-    <main className="min-h-[60vh]">
-      {type === "clients" && <ClientGrid />}
-      {type === "industries" && <IndustryGrid />}
-      {type === "testimonials" && <TestimonialsSection />}
-      {type === "success" && <SuccessStories />}
-      <div className="bg-[#080808] px-5 py-8 text-center">
-        <Link
-          to="/clientele"
-          className="inline-flex rounded-lg border border-white/20 px-6 py-3 text-sm font-semibold text-white transition hover:border-[#e9c66c] hover:text-[#e9c66c]"
-        >
-          ← Back to Clientele Overview
-        </Link>
-      </div>
+    <main className="min-h-[65vh] overflow-hidden bg-[#080808] text-white">
+      <PageIntro content={content} />
+
+      <section className="px-4 py-14 sm:px-6 sm:py-16 md:px-10 md:py-20">
+        <div className="mx-auto max-w-7xl">
+          {type === "clients" && <ClientGrid />}
+
+          {type === "industries" && <IndustryGrid />}
+
+          {type === "testimonials" && <TestimonialsGrid />}
+
+          {type === "success" && <SuccessStories />}
+
+          <div className="mt-12 flex justify-center">
+            <Link
+              to="/clientele"
+              className="rounded-lg border border-white/15 px-6 py-3 text-sm font-semibold text-gray-300 transition hover:border-[#d9b75c]/60 hover:text-[#d9b75c]"
+            >
+              ← Back to Clientele Overview
+            </Link>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
