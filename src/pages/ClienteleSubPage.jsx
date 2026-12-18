@@ -645,34 +645,34 @@ const pageContent = {
    COMMON PAGE INTRO
 ========================================= */
 
-function PageIntro({ content }) {
-  return (
-    <section className="relative overflow-hidden border-b border-[#c6a45c]/20 bg-gradient-to-br from-[#242117] via-[#11110e] to-[#080808] px-5 py-20 text-center sm:py-24 md:px-10 md:py-28">
-      <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-[#ffc900]/10 blur-[110px]" />
+// function PageIntro({ content }) {
+//   return (
+//     // <section className="relative overflow-hidden border-b border-[#c6a45c]/20 bg-gradient-to-br from-[#242117] via-[#11110e] to-[#080808] px-5 py-20 text-center sm:py-24 md:px-10 md:py-28">
+//     //   <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-[#ffc900]/10 blur-[110px]" />
 
-      <div className="relative mx-auto max-w-4xl">
-        <p className="mb-5 text-xs font-extrabold uppercase tracking-[0.3em] text-[#d9b75c] sm:text-sm">
-          {content.eyebrow}
-        </p>
+//     //   <div className="relative mx-auto max-w-4xl">
+//     //     <p className="mb-5 text-xs font-extrabold uppercase tracking-[0.3em] text-[#d9b75c] sm:text-sm">
+//     //       {content.eyebrow}
+//     //     </p>
 
-        <h1 className="text-3xl font-black leading-tight text-white sm:text-4xl md:text-6xl">
-          {content.title}
-        </h1>
+//     //     <h1 className="text-3xl font-black leading-tight text-white sm:text-4xl md:text-6xl">
+//     //       {content.title}
+//     //     </h1>
 
-        <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-gray-400 sm:text-base sm:leading-8">
-          {content.description}
-        </p>
+//     //     <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-gray-400 sm:text-base sm:leading-8">
+//     //       {content.description}
+//     //     </p>
 
-        <Link
-          to="/contact"
-          className="mt-8 inline-flex min-h-12 items-center justify-center rounded-lg bg-gradient-to-r from-[#e8ca76] to-[#bd963d] px-7 py-3 text-sm font-extrabold text-black shadow-lg transition hover:-translate-y-1"
-        >
-          Work With Us ↗
-        </Link>
-      </div>
-    </section>
-  );
-}
+//     //     {/* <Link
+//     //       to="/contact"
+//     //       className="mt-8 inline-flex min-h-12 items-center justify-center rounded-lg bg-gradient-to-r from-[#e8ca76] to-[#bd963d] px-7 py-3 text-sm font-extrabold text-black shadow-lg transition hover:-translate-y-1"
+//     //     >
+//     //       Work With Us ↗
+//     //     </Link> */}
+//     //   </div>
+//     // </section>
+//   );
+// }
 
 /* =========================================
    CLIENT GRID
@@ -1263,7 +1263,7 @@ export default function ClienteleSubPage({ type = "clients" }) {
 
   return (
     <main className="min-h-[65vh] overflow-hidden bg-[#080808] text-white">
-      <PageIntro content={content} />
+      {/* <PageIntro content={content} /> */}
 
       <section className="px-4 py-14 sm:px-6 sm:py-16 md:px-10 md:py-20">
         <div className="mx-auto max-w-7xl">

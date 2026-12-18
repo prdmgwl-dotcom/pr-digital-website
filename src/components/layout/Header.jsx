@@ -688,7 +688,7 @@ function Header() {
       `}</style>
 
         {/* PREMIUM EMAIL TOP STRIP: centered on desktop, compact on mobile */}
-        <div className="relative flex min-h-9 items-center justify-center border-b border-white/[0.06] bg-[#050505] px-3 py-2 sm:min-h-10">
+        <div className="hidden relative flex min-h-9 items-center justify-center border-b border-white/[0.06] bg-[#050505] px-3 py-2 sm:min-h-10">
           <a
             href="mailto:info@prdigitalmarketing.com"
             className="inline-flex max-w-full items-center justify-center gap-2 rounded-full px-3 py-1 text-[10px] font-medium tracking-wide text-gray-300 transition hover:text-[#F2C45E] sm:text-xs"
@@ -713,11 +713,11 @@ function Header() {
         </div>
 
         {/* HEADER BAR */}
-        <div className="relative mx-auto flex max-w-[1450px] items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+        <div className="relative mx-auto flex max-w-[1450px] items-center justify-between gap-3 px-1 py-3 sm:px-4 lg:px-6">
           <Link
             to="/"
             onClick={closeMenus}
-            className="flex h-[62px] w-[158px] shrink-0 items-center sm:h-[74px] sm:w-[190px] lg:h-[90px] lg:w-[230px]"
+            className="flex h-[62px] w-[158px] shrink-0 items-center sm:h-[74px] sm:w-[190px] lg:h-[90px] lg:w-[230px] lg:-ml-[100px] max-lg:-ml-3"
           >
             <img
               src="/images/pr-digital-logo.webp"

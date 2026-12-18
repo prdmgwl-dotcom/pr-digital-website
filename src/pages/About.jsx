@@ -90,6 +90,116 @@ function About() {
         </div>
       </section>
 
+      {/* SPARSH VENTURES — PARENT BRAND */}
+      <section className="relative overflow-hidden bg-[#dfe1e6] px-5 py-20 text-[#111111] md:px-10 md:py-28">
+        <div className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-[#ffc900]/12 blur-[100px]" />
+        <div className="pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-[#123d70]/12 blur-[100px]" />
+
+        <div className="relative mx-auto max-w-7xl">
+          <div className="mx-auto mb-12 max-w-3xl text-center md:mb-16">
+            <p className="mb-4 text-xs font-extrabold uppercase tracking-[0.32em] text-[#9b7830] sm:text-sm">
+              A Group of Digital Businesses
+            </p>
+            <h2 className="text-3xl font-black tracking-tight sm:text-4xl md:text-6xl">
+              SPARSH <span className="text-[#b88a24]">VENTURES</span>
+            </h2>
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-gray-600 md:text-xl md:leading-8">
+              Building Brands. Creating Digital Growth.
+            </p>
+            <div className="mx-auto mt-6 h-1.5 w-20 rounded-full bg-gradient-to-r from-[#b88a24] to-[#f4d36b]" />
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-2">
+            {/* PR DIGITAL */}
+            <article className="group relative overflow-hidden rounded-[2rem] border border-white bg-white p-6 shadow-[0_18px_55px_rgba(20,20,20,0.08)] transition duration-500 hover:-translate-y-2 hover:shadow-[0_28px_70px_rgba(20,20,20,0.14)] sm:p-9 md:p-10">
+              <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#c91d25] via-[#ffc900] to-[#c91d25]" />
+              <div className="flex flex-col items-center text-center">
+                <div className="mb-6 flex h-24 w-24 items-center justify-center rounded-3xl bg-gradient-to-br from-[#fff5e8] to-[#fffaf3] ring-1 ring-[#f0dfc8] shadow-sm transition duration-500 group-hover:scale-105 sm:h-28 sm:w-28">
+                  <span className="text-4xl font-black tracking-tight text-[#c51f27] sm:text-5xl">
+                    <span className="text-[#e8b923]">P</span>R
+                  </span>
+                </div>
+                <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#a27c2b]">
+                  Digital Marketing Agency & Academy
+                </p>
+                <h3 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">
+                  PR Digital Marketing
+                </h3>
+                <span className="mt-4 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-4 py-1.5 text-sm font-bold text-emerald-700 ring-1 ring-emerald-100">
+                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                  Google Ranked #1
+                </span>
+                <p className="mt-5 max-w-xl text-sm leading-7 text-gray-600 sm:text-base">
+                  Digital Marketing · SEO · Social Media · Performance Ads ·
+                  Website Development
+                </p>
+                <div className="mt-8 flex w-full flex-col justify-center gap-3 sm:flex-row">
+                  <a
+                    href="https://www.prdigitalmarketing.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center rounded-xl bg-[#c51f27] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-red-900/10 transition hover:bg-[#a91820] focus:outline-none focus:ring-2 focus:ring-[#c51f27] focus:ring-offset-2"
+                  >
+                    Visit Website <span className="ml-2">↗</span>
+                  </a>
+                  <a
+                    href="/agency"
+                    className="inline-flex items-center justify-center rounded-xl border border-[#e8d9bd] bg-[#fffaf0] px-6 py-3.5 text-sm font-bold text-[#6e5017] transition hover:border-[#c49a3b] hover:bg-[#fff2d3]"
+                  >
+                    Explore Agency <span className="ml-2">↗</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            {/* SPARSH WEBTECH */}
+            <article className="group relative overflow-hidden rounded-[2rem] border border-white bg-white p-6 shadow-[0_18px_55px_rgba(20,20,20,0.08)] transition duration-500 hover:-translate-y-2 hover:shadow-[0_28px_70px_rgba(20,20,20,0.14)] sm:p-9 md:p-10">
+              <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#123d70] via-[#12c8f5] to-[#123d70]" />
+              <div className="flex flex-col items-center text-center">
+                <div className="mb-6 flex h-24 w-24 items-center justify-center rounded-3xl bg-gradient-to-br from-[#eaf3ff] to-[#f5f9ff] ring-1 ring-[#d8e7fa] shadow-sm transition duration-500 group-hover:scale-105 sm:h-28 sm:w-28">
+                  <span className="text-4xl font-black tracking-tight text-[#174b86] sm:text-5xl">
+                    SW
+                  </span>
+                </div>
+                <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#27659b]">
+                  IT & Web Design Company
+                </p>
+                <h3 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">
+                  Sparsh WebTech
+                </h3>
+                <span className="mt-4 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-4 py-1.5 text-sm font-bold text-emerald-700 ring-1 ring-emerald-100">
+                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                  Google Ranked #1
+                </span>
+                <p className="mt-5 max-w-xl text-sm leading-7 text-gray-600 sm:text-base">
+                  Web Design · Development · eCommerce · Shopify · IT Solutions
+                </p>
+                <div className="mt-8 flex w-full flex-col justify-center gap-3 sm:flex-row">
+                  <a
+                    href="https://sparshwebtech.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center rounded-xl bg-[#174b86] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-900/10 transition hover:bg-[#123d70] focus:outline-none focus:ring-2 focus:ring-[#174b86] focus:ring-offset-2"
+                  >
+                    Visit Website <span className="ml-2">↗</span>
+                  </a>
+                  <a
+                    href="/contact"
+                    className="inline-flex items-center justify-center rounded-xl border border-[#d5e5f5] bg-[#f3f8ff] px-6 py-3.5 text-sm font-bold text-[#174b86] transition hover:border-[#12c8f5] hover:bg-[#e8f5ff]"
+                  >
+                    Explore WebTech <span className="ml-2">↗</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <p className="mt-10 text-center text-xs font-semibold uppercase tracking-[0.16em] text-gray-500 sm:text-sm">
+            Two Companies. One Vision. Infinite Possibilities.
+          </p>
+        </div>
+      </section>
+
       {/* COMPANY INTRODUCTION */}
       <section className="bg-[#101010] px-5 py-24 md:px-10">
         <div className="mx-auto grid max-w-7xl items-center gap-14 md:grid-cols-2">
