@@ -8,7 +8,7 @@ import {
 } from "react-router-dom";
 
 import Breadcrumbs from "./components/Breadcrumbs";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Layout Components
 import TopBar from "./components/layout/TopBar";
@@ -110,14 +110,14 @@ function SparshVentures() {
 
               {/* Buttons */}
               <div className="mt-auto flex w-full flex-col gap-2 pt-5 sm:pt-7">
-                <a
+                {/* <a
                   href="https://www.prdigitalmarketing.com"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex min-h-8 items-center justify-center gap-1 rounded-lg bg-gradient-to-r from-[#c91d25] to-[#9f111b] px-2 py-2 text-[9px] font-extrabold text-white shadow-[0_5px_20px_rgba(201,29,37,0.25)] transition hover:brightness-110 sm:min-h-10 sm:gap-2 sm:rounded-xl sm:px-4 sm:text-xs md:text-sm"
                 >
                   Visit Website <span>↗</span>
-                </a>
+                </a> */}
 
                 <a
                   href="/agency"
@@ -169,17 +169,17 @@ function SparshVentures() {
                   href="https://sparshwebtech.com"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-8 items-center justify-center gap-1 rounded-lg bg-gradient-to-r from-[#174b86] to-[#075acb] px-2 py-2 text-[9px] font-extrabold text-white shadow-[0_5px_20px_rgba(18,200,245,0.15)] transition hover:brightness-110 sm:min-h-10 sm:gap-2 sm:rounded-xl sm:px-4 sm:text-xs md:text-sm"
+                  className="inline-flex min-h-8 items-center justify-center gap-1 rounded-lg border border-[#12c8f5]/30 bg-[#12c8f5]/5 px-2 py-2 text-[9px] font-bold text-[#8beaff] transition hover:bg-[#12c8f5]/10 sm:min-h-10 sm:gap-2 sm:rounded-xl sm:px-4 sm:text-xs md:text-sm"
                 >
                   Visit Website <span>↗</span>
                 </a>
 
-                <a
+                {/* <a
                   href="/contact"
                   className="inline-flex min-h-8 items-center justify-center gap-1 rounded-lg border border-[#12c8f5]/30 bg-[#12c8f5]/5 px-2 py-2 text-[9px] font-bold text-[#8beaff] transition hover:bg-[#12c8f5]/10 sm:min-h-10 sm:gap-2 sm:rounded-xl sm:px-4 sm:text-xs md:text-sm"
                 >
                   Explore WebTech <span>↗</span>
-                </a>
+                </a> */}
               </div>
             </div>
           </article>
@@ -194,21 +194,109 @@ function SparshVentures() {
   );
 }
 
+// REUSABLE SCROLL REVEAL
+function ScrollReveal({
+  children,
+  direction = "up",
+  delay = 0,
+  className = "",
+}) {
+  const revealRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const element = revealRef.current;
+    if (!element) return;
+
+    // Accessibility: disable motion when the user prefers reduced motion.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setIsVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(element);
+        }
+      },
+      {
+        threshold: 0.08,
+        rootMargin: "0px 0px -30px 0px",
+      },
+    );
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  const hiddenTransform =
+    {
+      up: "translate3d(0, 40px, 0)",
+      down: "translate3d(0, -40px, 0)",
+      left: "translate3d(40px, 0, 0)",
+      right: "translate3d(-40px, 0, 0)",
+      zoom: "scale(0.96)",
+    }[direction] || "translate3d(0, 40px, 0)";
+
+  return (
+    <div
+      ref={revealRef}
+      className={className}
+      style={{
+        opacity: isVisible ? 1 : 0,
+        transform: isVisible
+          ? "translate3d(0, 0, 0) scale(1)"
+          : hiddenTransform,
+        transition:
+          "opacity 700ms ease, transform 800ms cubic-bezier(0.22, 1, 0.36, 1)",
+        transitionDelay: `${delay}ms`,
+        willChange: isVisible ? "auto" : "opacity, transform",
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
 // HOME PAGE
 function Home() {
   return (
     <>
-      <Hero />
-      <Services />
-      <WhyChooseUs />
-      <Portfolio />
-      <Testimonials />
-      <AcademySection />
+      {/* Home page sections reveal as they enter the viewport */}
+      <ScrollReveal direction="up" delay={0}>
+        <Hero />
+      </ScrollReveal>
+
+      <ScrollReveal direction="up" delay={80}>
+        <Services />
+      </ScrollReveal>
+
+      <ScrollReveal direction="left" delay={100}>
+        <WhyChooseUs />
+      </ScrollReveal>
+
+      <ScrollReveal direction="up" delay={120}>
+        <Portfolio />
+      </ScrollReveal>
+
+      <ScrollReveal direction="right" delay={100}>
+        <Testimonials />
+      </ScrollReveal>
+
+      <ScrollReveal direction="up" delay={80}>
+        <AcademySection />
+      </ScrollReveal>
 
       {/* SPARSH VENTURES - ABOVE OUR CLIENTS */}
-      <SparshVentures />
+      <ScrollReveal direction="zoom" delay={100}>
+        <SparshVentures />
+      </ScrollReveal>
 
-      <Clients />
+      <ScrollReveal direction="up" delay={80}>
+        <Clients />
+      </ScrollReveal>
     </>
   );
 }

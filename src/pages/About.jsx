@@ -159,14 +159,14 @@ function About() {
 
                 {/* Buttons */}
                 <div className="mt-auto flex w-full flex-col gap-2 pt-5 sm:pt-7">
-                  <a
+                  {/* <a
                     href="https://www.prdigitalmarketing.com"
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex min-h-8 items-center justify-center gap-1 rounded-lg bg-gradient-to-r from-[#c91d25] to-[#9f111b] px-2 py-2 text-[9px] font-extrabold text-white shadow-[0_5px_20px_rgba(201,29,37,0.25)] transition hover:brightness-110 sm:min-h-10 sm:gap-2 sm:rounded-xl sm:px-4 sm:text-xs md:text-sm"
                   >
                     Visit Website <span>↗</span>
-                  </a>
+                  </a> */}
 
                   <a
                     href="/agency"
@@ -218,17 +218,17 @@ function About() {
                     href="https://sparshwebtech.com"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex min-h-8 items-center justify-center gap-1 rounded-lg bg-gradient-to-r from-[#174b86] to-[#075acb] px-2 py-2 text-[9px] font-extrabold text-white shadow-[0_5px_20px_rgba(18,200,245,0.15)] transition hover:brightness-110 sm:min-h-10 sm:gap-2 sm:rounded-xl sm:px-4 sm:text-xs md:text-sm"
+                    className="inline-flex min-h-8 items-center justify-center gap-1 rounded-lg border border-[#12c8f5]/30 bg-[#12c8f5]/5 px-2 py-2 text-[9px] font-bold text-[#8beaff] transition hover:bg-[#12c8f5]/10 sm:min-h-10 sm:gap-2 sm:rounded-xl sm:px-4 sm:text-xs md:text-sm"
                   >
                     Visit Website <span>↗</span>
                   </a>
 
-                  <a
+                  {/* <a
                     href="/contact"
                     className="inline-flex min-h-8 items-center justify-center gap-1 rounded-lg border border-[#12c8f5]/30 bg-[#12c8f5]/5 px-2 py-2 text-[9px] font-bold text-[#8beaff] transition hover:bg-[#12c8f5]/10 sm:min-h-10 sm:gap-2 sm:rounded-xl sm:px-4 sm:text-xs md:text-sm"
                   >
                     Explore WebTech <span>↗</span>
-                  </a>
+                  </a> */}
                 </div>
               </div>
             </article>

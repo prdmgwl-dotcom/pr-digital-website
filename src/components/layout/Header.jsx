@@ -713,16 +713,16 @@ function Header() {
         </div>
 
         {/* HEADER BAR */}
-        <div className="relative mx-auto flex max-w-[1450px] items-center justify-between gap-3 px-1 py-3 sm:px-4 lg:px-6">
+        <div className="relative mx-auto flex w-full max-w-[1600px] items-center justify-between gap-2 px-4 py-3 sm:px-5 md:px-6 lg:px-8">
           <Link
             to="/"
             onClick={closeMenus}
-            className="flex h-[62px] w-[158px] shrink-0 items-center sm:h-[74px] sm:w-[190px] lg:h-[90px] lg:w-[230px] lg:-ml-[100px] max-lg:-ml-3"
+            className="-ml-9 flex h-[62px] w-[158px] shrink-0 items-center sm:-ml-9 sm:h-[74px] sm:w-[190px] lg:-ml-12 lg:h-[90px] lg:w-[230px]"
           >
             <img
               src="/images/pr-digital-logo.webp"
               alt="PR Digital Marketing Agency and Academy"
-              className="h-full w-full scale-[1.04] object-contain"
+              className="h-full w-full object-contain"
             />
           </Link>
 
